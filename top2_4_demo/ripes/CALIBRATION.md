@@ -54,6 +54,23 @@ addi a2, a0, 5
 - 結論:第一次跳轉前後兩邊完全一致;差距只在不跳轉的 `bne` 處理上,與 TOP2_4 的計算無關。
 - 比較時,WebRISC-V 的 cycles 對這類迴圈可能多估 1 週期,報告時需說明。
 
-## 待確認
+## 差距來源(已確認)
 
-- WebRISC-V 不跳轉的 `bne` 為什麼多 1 週期(wrong-path 的 `addi a2` 是否仍被取指)。需要時再查 WebRISC-V 的分支處理程式碼。
+WebRISC-V 的 hazard 單元(`www/src/engine.php` 第 453 行起,"hazard: R,I->SB")會在 `bne` 讀取的暫存器剛被前一條 ALU 指令寫入時 stall 1 週期,不論跳不跳轉。分支判斷在 EX 階段,只有跳轉才會 flush(第 701 行 `IF_scarta`)。因此:
+
+- WebRISC-V:跳轉代價 = stall 1 + flush 1 = 2;不跳轉 = stall 1。
+- Ripes:跳轉代價 = 2;不跳轉 = 0。
+
+測試程式(`bne_nt_hazard.elf` / `bne_nt_nohazard.elf`,WebRISC-V 組語在 `*_webriscv.txt`):
+
+| 程式 | 動態指令 | WebRISC-V | Ripes | 結果 |
+|---|---:|---:|---:|---|
+| bne_nt_hazard(RAW 冒險,不跳轉) | 4 | 9 | 8 | 差 1(WebRISC-V 的 stall) |
+| bne_nt_nohazard(無冒險,不跳轉) | 5 | 9 | 9 | 一致 |
+
+整體校準的數字也一致:Ripes = 33 + 4 + 9×2 = 55;WebRISC-V = 33 + 4 + 9×2 + 1 = 56。
+
+## 後續
+
+- 比較 TOP2_4 時,WebRISC-V 的 cycles 對這類迴圈會多估 1 週期(最後一次不跳轉的 `bne`)。
+- 若要 WebRISC-V 與 Ripes 完全對齊,需要修改 WebRISC-V 的 hazard 單元,讓不跳轉的 `bne` 不 stall;目前沒有修改。
