@@ -8,3 +8,8 @@ __pycache__/
 
 # FPGA build outputs
 fpga/top2_4/build/
+
+# Midterm exam materials: keep out of the repo
+before-mid-term/exam_*
+before-mid-term/answer_key_*
+before-mid-term/retake*

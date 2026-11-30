@@ -65,6 +65,51 @@
 +----------+-------+-------+------+-------+---------+
 ```
 
+### funct3 / funct7 / opcode 總表
+
+以下總表與 `before-mid-term/custom0_encoding_plan.csv`(分配表)一致,為本課程自訂指令的唯一編碼依據。
+
+| funct3 | funct7 | opcode | 指令 | 類別 | 機器碼範例 | STATUS |
+|---|---|---|---|---|---|---|
+| 000 | 0000000 | 0001011 | THRESHOLD | compare_select | 0x00B5050B | CP3 已關閉(未合併)[#3,#12,#13,#26,#42] |
+| 000 | 0000001 | 0001011 | CLIP | compare_select | 0x0205050B | CP1 已關閉(未合併)[#1] |
+| 000 | 0000010 | 0001011 | CLAMP | compare_select | 0x04C5850B | 未繳交 |
+| 000 | 0000011 | 0001011 | ReLU6 | compare_select | 0x0605850B | 未繳交 |
+| 000 | 0000100 | 0001011 | Leaky_ReLU | compare_select | 0x08C5850B | 未繳交 |
+| 001 | 0000000 | 0001011 | CLZ | unary | 0x0005950B | CP3 已關閉(未合併)[#2,#14,#16,#27,#29,#30,#31] |
+| 001 | 0000001 | 0001011 | BITREV | unary | 0x0205150B | CP3 已關閉(未合併)[#7,#17,#20,#24,#28,#33] |
+| 001 | 0000010 | 0001011 | ABS | unary | 0x0405150B | CP4 開啟中[#45];CP1–3 已關閉[#8,#23,#37] |
+| 001 | 0000011 | 0001011 | POPCOUNT | unary | 0x0605950B | 未繳交 |
+| 010 | 0000000 | 0001011 | MIN | binary_arith | 0x00B5250B | CP3 已關閉(未合併)[#10,#15,#22,#25,#44] |
+| 010 | 0000001 | 0001011 | ABSDIFF | binary_arith | 0x02B5250B | CP2–3 已關閉(未合併)[#5,#32] |
+| 010 | 0000010 | 0001011 | AVG | binary_arith | 0x04C5A50B | CP3 已關閉(未合併)[#6,#40,#41] |
+| 010 | 0000011 | 0001011 | ADDSAT | binary_arith | 0x06C5A50B | 未繳交 |
+| 011 | 0000000 | 0001011 | FINDZERO | search | 0x0005B50B | 未繳交 |
+| 100 | 0000000 | 0001011 | SAD | accumulate | 0x00D5428B | CP3 已關閉(未合併)[#9,#18,#34,#35,#39] |
+| 101 | 0000000 | 0001011 | ROTL | shift_rotate | 0x00C5D50B | CP3 已關閉(未合併)[#4,#19,#21,#36,#38] |
+| 110 | 0000000 | 0001011 | TOP2_4(示範題) | packed_network | 0x0005E50B | 教師示範題(不計繳交) |
+| 110 | 0000001 | 0001011 | MAXPIX | packed_network | 0x02C5E50B | CP3 已關閉(未合併)[#11,#43] |
+| 110 | 0000010 | 0001011 | NETMASK | packed_network | 0x04C5E50B | 未繳交 |
+| 110 | 0000011 | 0001011 | CSUM16 | packed_network | 0x0605E50B | 未繳交 |
+
+- 機器碼範例的暫存器為 rd = a0、rs1 = a1、rs2 = a2;單輸入指令 rs2 = x0。
+- **未分配**:funct3 = 111 全部;funct3 = 011 中 funct7 ≠ 0000000 的部分;其餘各組未列出的 funct7。學生不可自行選用未分配的組合。
+- 本表以分配表為準;`before-mid-term/instruction_design.csv` 的 funct3/funct7 若與分配表衝突,以分配表為準。
+- **STATUS 欄**:依 GitHub PR 清單(截至查詢時)整理。PR 狀態皆為「已關閉、未合併」(`CLOSED`),表示教師已關閉,不代表已合併;「已關閉」是否計為有效繳交,以教師公告為準。`#n` 為 PR 編號。ABS 的 CP4(PR #45)仍在開啟中。
+- #30 由子代理依改動路徑判斷為 CP2(標題與內容不完整,需教師確認)。
+
+**繳交統計**(查詢時間 2026-12-01 07:21,來源:GitHub PR 清單)
+
+| 項目 | 數量 |
+|---|---:|
+| PR 總數 | 45 |
+| 已關閉、未合併 | 44 |
+| 開啟中 | 1(#45,ABS CP4) |
+| 已合併 | 0 |
+| 已有繳交的指令 | 11(THRESHOLD、CLIP、CLZ、BITREV、ABS、MIN、ABSDIFF、AVG、SAD、ROTL、MAXPIX) |
+| 尚未繳交的指令 | 8(CLAMP、ReLU6、Leaky_ReLU、POPCOUNT、ADDSAT、FINDZERO、NETMASK、CSUM16) |
+| 示範題(TOP2_4) | 1(不計繳交) |
+
 ## 行事曆
 
 | 週次 / 日期 | 課程主題 | 專題 Checkpoint |
