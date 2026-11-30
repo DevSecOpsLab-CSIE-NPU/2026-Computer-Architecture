@@ -74,14 +74,38 @@
 
 > 課程不直接提供映像檔。每位同學要用自己修改後的 `www/` 建置映像檔,再匯出成 `webrisc-v-app.tar`。映像檔只含 PHP 執行環境與你的 `www/`,不含其他人的程式碼。
 
-**1. 取得原始碼**
+**1. 從 GitHub 取得上游原始碼(必須自行 clone,並固定版本)**
 
 ```bash
 git clone https://github.com/Mariotti94/WebRISC-V.git
 cd WebRISC-V
+git checkout ea0d51f        # 作業指定的版本,不要使用其他 commit
+git checkout -b my-custom-isa
 ```
 
-**2. 修改 `www/src/functions.php`**(你的自訂指令實作,例如 TOP2_4 的六個位置:解碼、ALU 控制碼、ALU 運算、指令型別、指令名稱、組譯器)。
+- 請在你自己的分支(`my-custom-isa`)上修改,不要在 `main` 上直接改。
+- 課程 repo 中的 `top2_4_demo/webriscv/www/src/` 是同一版本的 PHP 原始碼(未修改),可用來比對你的檔案是否被誤改:
+  ```bash
+  # 假設課程 repo 與 WebRISC-V 位於同一上層目錄
+  diff -r ../2026-Computer-Architecture/top2_4_demo/webriscv/www/src www/src
+  ```
+  除了你刻意修改的檔案外,應該沒有其他差異。
+
+**2. 自行實作你的指令於 `www/src/functions.php`**
+
+需要修改的位置(說明只列出位置與功能,不提供程式碼):
+
+| 位置 | 功能 |
+|---|---|
+| `ctrlUnit()` | 解碼:這個 opcode 要用哪一組 EX / MEM / WB 控制碼 |
+| `ctrlAlu()` | 指派 ALU 控制碼 |
+| `ALU()` | 實作運算的結果 |
+| `instrType()` | 指令型別(否則流水線可能在這條指令停止) |
+| `instrName()` | 顯示名稱 |
+| `decInstr()` | 組譯器:把組合語言轉成機器碼 |
+
+- 每改完一處,都要用 `php -l` 檢查語法,並用 PHP CLI 單獨測試 `ALU()` 與 `decInstr()`。
+- 完成後用 `git diff` 檢查你改了哪些行,並把 diff 附在報告中。
 
 **3. 建立 `Dockerfile`**(放在 `WebRISC-V/` 根目錄;原始版本沒有 `COPY` 那一行,必須加上,否則映像檔裡沒有你的程式碼):
 
