@@ -70,15 +70,72 @@
 
 ## WebRISC-V 操作指南(CP5 必讀)
 
-### 一、啟動
+### 一、啟動:自行建置 `webrisc-v-app.tar`
 
-1. 取得課程提供的映像檔或 zip(內含 `webrisc-v-app.tar` 與 `WebRISC-V/` 原始碼)。
-2. 載入並執行:
-   ```bash
-   docker load -i webrisc-v-app.tar
-   docker run -d --name webriscv_app -p 80:80 webrisc-v-app:latest
-   ```
-3. 在瀏覽器開啟 `http://localhost/`。
+> 課程不直接提供映像檔。每位同學要用自己修改後的 `www/` 建置映像檔,再匯出成 `webrisc-v-app.tar`。映像檔只含 PHP 執行環境與你的 `www/`,不含其他人的程式碼。
+
+**1. 取得原始碼**
+
+```bash
+git clone https://github.com/Mariotti94/WebRISC-V.git
+cd WebRISC-V
+```
+
+**2. 修改 `www/src/functions.php`**(你的自訂指令實作,例如 TOP2_4 的六個位置:解碼、ALU 控制碼、ALU 運算、指令型別、指令名稱、組譯器)。
+
+**3. 建立 `Dockerfile`**(放在 `WebRISC-V/` 根目錄;原始版本沒有 `COPY` 那一行,必須加上,否則映像檔裡沒有你的程式碼):
+
+```dockerfile
+FROM php:8.0-apache
+
+RUN apt-get update && \
+    apt-get -y install libgmp-dev && \
+    docker-php-ext-install gmp
+
+COPY www/ /var/www/html/
+```
+
+**4. 建置映像檔**
+
+```bash
+docker build -t webrisc-v-app:latest .
+```
+
+**5. 啟動並測試**(容器內若沒有你的程式碼,網頁會是 Apache 預設頁面)
+
+```bash
+docker run -d --name webriscv_app -p 80:80 webrisc-v-app:latest
+```
+
+開啟 `http://localhost/`。測試通過後,先停止並移除容器:
+
+```bash
+docker rm -f webriscv_app
+```
+
+**6. 匯出 tar**
+
+```bash
+docker save -o webrisc-v-app.tar webrisc-v-app:latest
+```
+
+繳交時附上 `webrisc-v-app.tar`、`Dockerfile`,以及你修改的 `www/src/functions.php`。
+
+**注意**:
+
+- 每次修改 `www/` 後都要重新 `docker build`,舊映像檔不會自動更新。
+- 不要把 `docker-compose.yml` 的 `volume` 寫法當成交付物;交付物必須是包含程式碼的映像檔。
+- 驗證 tar 能用:在另一個目錄執行 `docker load -i webrisc-v-app.tar` 後重新 `docker run`,確認頁面可開啟,而且你的指令可以執行。
+
+**替代方式(僅供開發時使用)**:若只想快速測試、不想每次 build,可以用 volume 掛載 `www/`:
+
+```bash
+docker run -d --name webriscv_app -p 80:80 -v "$PWD/www":/var/www/html webrisc-v-app:latest
+```
+
+這種方式不能作為繳交的映像檔。
+
+開啟 `http://localhost/`。
 
 ### 二、輸入程式
 
