@@ -40,15 +40,24 @@
 
 ## 第 1 段:Ripes 的 baseline 數值
 
-1. 以 `baseline.c` 產生 `baseline.elf`,並確認輸出與黃金模型一致。
+0. **產生你的個人輸入資料**:輸入資料以你的**完整學號**作為隨機種子,每位同學不同。
+   ```bash
+   cd top2_4_demo/ripes
+   python3 gen_input.py <你的學號>      # 例如 python3 gen_input.py 1114405003
+   ```
+   會產生 `in_buf_<學號>.h`(輸入資料)與 `expected_<學號>.txt`(`out_buf` 的預期值)。
+   把 `baseline.c` 中的 `in_buf[]` 陣列換成 `in_buf_<學號>.h` 的內容,其餘程式不變。
+1. 以你修改後的 `baseline.c` 產生 `baseline.elf`(`riscv64-elf-gcc -march=rv32i -mabi=ilp32 -nostdlib -Wl,-Ttext=0x0`,結束方式依 Ripes 的說明)。
 2. 在 Ripes 中選擇 5 級流水線、RV32I,記錄 forwarding 與分支處理方式。
 3. 執行至結束,記錄 cycles、instrs.retired、CPI、IPC。
-4. 檢查輸出:`out_buf` 的值必須與黃金模型一致(抽查至少三個位址)。
+4. 檢查輸出:`out_buf` 的值必須與 `expected_<學號>.txt` 一致(抽查至少三個位址)。
+
+**注意**:cycles 與 instrs.retired 不會因輸入資料而改變(這段迴圈沒有依資料而分歧的分支),所以只比對數值無法辨別抄襲。**一定要提交你自己的 `out_buf` 值與 `expected_<學號>.txt` 的對應結果。**
 
 **交付**:
 - Ripes 設定的截圖(流水線、forwarding、分支處理)。
 - 數值表(cycles、instrs.retired、CPI、IPC)。
-- 輸出檢查的截圖或數值。
+- 輸出檢查的截圖或數值,並附上你的 `in_buf_<學號>.h` 與 `expected_<學號>.txt`(或它們的前三筆值)。
 
 ---
 
