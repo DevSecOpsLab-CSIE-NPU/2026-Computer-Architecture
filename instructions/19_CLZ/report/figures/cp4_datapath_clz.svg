@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1400" height="700" viewBox="0 0 1400 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333333"/>
+    </marker>
+    <style>
+      .stage-box { fill:#e8f4fd; stroke:#2c5f8a; stroke-width:2; rx:8; ry:8; }
+      .stage-label { font-family:sans-serif; font-size:16px; font-weight:bold; fill:#2c5f8a; }
+      .stage-sub { font-family:sans-serif; font-size:11px; fill:#555555; }
+      .module-box { fill:#ffffff; stroke:#4a4a4a; stroke-width:1.5; rx:5; ry:5; }
+      .module-label { font-family:sans-serif; font-size:12px; fill:#333333; }
+      .module-sub { font-family:sans-serif; font-size:10px; fill:#666666; }
+      .clz-box { fill:#fff3cd; stroke:#d4a017; stroke-width:2.5; rx:5; ry:5; }
+      .clz-label { font-family:sans-serif; font-size:12px; font-weight:bold; fill:#8a6d1b; }
+      .clz-sub { font-family:sans-serif; font-size:10px; fill:#8a6d1b; }
+      .mux-box { fill:#d4edda; stroke:#28a745; stroke-width:2; rx:5; ry:5; }
+      .mux-label { font-family:sans-serif; font-size:11px; font-weight:bold; fill:#1e7e34; }
+      .data-line { stroke:#2c5f8a; stroke-width:2.5; marker-end:url(#arrowhead); }
+      .ctrl-line { stroke:#dc3545; stroke-width:2; stroke-dasharray:6,4; marker-end:url(#arrowhead); }
+      .ctrl-box { fill:#f8d7da; stroke:#721c24; stroke-width:1.5; rx:6; ry:6; }
+      .ctrl-label { font-family:sans-serif; font-size:10px; fill:#721c24; }
+      .sem-box { fill:#ffffff; stroke:#4a4a4a; stroke-width:1.5; rx:6; ry:6; }
+      .sem-label { font-family:sans-serif; font-size:12px; fill:#333333; }
+      .sem-sub { font-family:sans-serif; font-size:10px; fill:#666666; }
+      .title { font-family:sans-serif; font-size:18px; font-weight:bold; fill:#2c5f8a; }
+      .subtitle { font-family:sans-serif; font-size:12px; fill:#555555; }
+    </style>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="700" y="35" text-anchor="middle" class="title">CLZ Custom Instruction — 5-Stage Pipeline Datapath</text>
+  <text x="700" y="55" text-anchor="middle" class="subtitle">資料路徑與控制訊號分期圖；CLZ 運算邏輯在 EX 階段</text>
+
+  <!-- IF Stage -->
+  <rect x="50" y="80" width="200" height="140" class="stage-box"/>
+  <text x="150" y="108" text-anchor="middle" class="stage-label">IF</text>
+  <text x="150" y="126" text-anchor="middle" class="stage-sub">Instruction Fetch</text>
+  <rect x="80" y="145" width="140" height="50" class="module-box"/>
+  <text x="150" y="173" text-anchor="middle" class="module-label">Program Counter (PC)</text>
+  <text x="150" y="188" text-anchor="middle" class="module-sub">current instruction address</text>
+  <rect x="80" y="210" width="140" height="50" class="module-box"/>
+  <text x="150" y="238" text-anchor="middle" class="module-label">Instruction Memory</text>
+  <text x="150" y="253" text-anchor="middle" class="module-sub">fetch 32-bit instruction</text>
+
+  <!-- ID Stage -->
+  <rect x="300" y="80" width="200" height="140" class="stage-box"/>
+  <text x="400" y="108" text-anchor="middle" class="stage-label">ID</text>
+  <text x="400" y="126" text-anchor="middle" class="stage-sub">Instruction Decode</text>
+  <rect x="330" y="145" width="140" height="50" class="module-box"/>
+  <text x="400" y="173" text-anchor="middle" class="module-label">Register File</text>
+  <text x="400" y="188" text-anchor="middle" class="module-sub">read rs1, read rs2 when needed</text>
+  <rect x="330" y="210" width="140" height="50" class="module-box"/>
+  <text x="400" y="238" text-anchor="middle" class="module-label">Decoder + Control</text>
+  <text x="400" y="253" text-anchor="middle" class="module-sub">decode opcode / funct3 / funct7</text>
+
+  <!-- EX Stage -->
+  <rect x="550" y="60" width="300" height="200" class="stage-box"/>
+  <text x="700" y="88" text-anchor="middle" class="stage-label">EX</text>
+  <text x="700" y="106" text-anchor="middle" class="stage-sub">Execute</text>
+  <rect x="580" y="120" width="100" height="50" class="module-box"/>
+  <text x="630" y="148" text-anchor="middle" class="module-label">ALU</text>
+  <text x="630" y="163" text-anchor="middle" class="module-sub">standard ops</text>
+  <rect x="720" y="120" width="100" height="50" class="clz-box"/>
+  <text x="770" y="148" text-anchor="middle" class="clz-label">CLZ Unit</text>
+  <text x="770" y="163" text-anchor="middle" class="clz-sub">leading-zero count</text>
+  <rect x="610" y="190" width="120" height="50" class="mux-box"/>
+  <text x="670" y="218" text-anchor="middle" class="mux-label">Result MUX</text>
+  <text x="670" y="233" text-anchor="middle" class="module-sub">select ALU / CLZ</text>
+
+  <!-- MEM Stage -->
+  <rect x="900" y="80" width="200" height="140" class="stage-box"/>
+  <text x="1000" y="108" text-anchor="middle" class="stage-label">MEM</text>
+  <text x="1000" y="126" text-anchor="middle" class="stage-sub">Memory Access</text>
+  <rect x="930" y="145" width="140" height="50" class="module-box"/>
+  <text x="1000" y="173" text-anchor="middle" class="module-label">Data Memory</text>
+  <text x="1000" y="188" text-anchor="middle" class="module-sub">CLZ: does not access memory</text>
+
+  <!-- WB Stage -->
+  <rect x="1150" y="80" width="200" height="140" class="stage-box"/>
+  <text x="1250" y="108" text-anchor="middle" class="stage-label">WB</text>
+  <text x="1250" y="126" text-anchor="middle" class="stage-sub">Write Back</text>
+  <rect x="1180" y="145" width="140" height="50" class="mux-box"/>
+  <text x="1250" y="173" text-anchor="middle" class="mux-label">Write-back MUX</text>
+  <text x="1250" y="188" text-anchor="middle" class="module-sub">select result for rd</text>
+  <rect x="1180" y="210" width="140" height="50" class="module-box"/>
+  <text x="1250" y="238" text-anchor="middle" class="module-label">Register File</text>
+  <text x="1250" y="253" text-anchor="middle" class="module-sub">write result to rd</text>
+
+  <!-- Data flow arrows -->
+  <line x1="150" y1="220" x2="300" y2="220" class="data-line"/>
+  <line x1="400" y1="160" x2="580" y2="145" class="data-line"/>
+  <line x1="400" y1="200" x2="770" y2="145" class="data-line"/>
+  <line x1="670" y1="240" x2="900" y2="170" class="data-line"/>
+  <line x1="1000" y1="190" x2="1150" y2="190" class="data-line"/>
+
+  <!-- Control flow arrows -->
+  <line x1="150" y1="290" x2="400" y2="290" class="ctrl-line"/>
+  <line x1="500" y1="160" x2="580" y2="160" class="ctrl-line"/>
+  <line x1="770" y1="170" x2="770" y2="190" class="ctrl-line"/>
+
+  <!-- Bottom: CLZ Control Signals -->
+  <rect x="300" y="360" width="800" height="70" class="ctrl-box"/>
+  <text x="700" y="385" text-anchor="middle" class="ctrl-label">CLZ 控制訊號：clz_en = 1 · mem_read = 0 · mem_write = 0 · reg_write = 1</text>
+
+  <!-- Bottom Left: CLZ Semantics -->
+  <rect x="50" y="360" width="230" height="70" class="sem-box"/>
+  <text x="70" y="385" class="sem-label">CLZ 語意</text>
+  <text x="70" y="402" class="sem-sub">rd = CLZ(rs1)，rs2 不使用</text>
+
+  <!-- Notes -->
+  <text x="50" y="670" class="text-note">Data path: solid blue | Control path: dashed red</text>
+  <text x="50" y="685" class="text-note">CLZ reuses PC, Instruction Memory, Decoder, Register File. Adds CLZ Unit in EX. No MEM access.</text>
+</svg>
