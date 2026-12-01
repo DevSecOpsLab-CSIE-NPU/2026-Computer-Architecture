@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1500" height="750" viewBox="0 0 1500 750" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333333"/>
+    </marker>
+    <style>
+      .common-box { fill:#e8f4fd; stroke:#2c5f8a; stroke-width:2; rx:8; ry:8; }
+      .common-label { font-family:sans-serif; font-size:15px; font-weight:bold; fill:#2c5f8a; }
+      .common-sub { font-family:sans-serif; font-size:11px; fill:#555555; }
+      .path-box { fill:#ffffff; stroke:#4a4a4a; stroke-width:1.5; rx:6; ry:6; }
+      .path-label { font-family:sans-serif; font-size:14px; font-weight:bold; fill:#2c5f8a; }
+      .module-box { fill:#e8f4fd; stroke:#2c5f8a; stroke-width:1.5; rx:5; ry:5; }
+      .module-label { font-family:sans-serif; font-size:12px; fill:#333333; }
+      .module-sub { font-family:sans-serif; font-size:10px; fill:#666666; }
+      .clz-box { fill:#fff3cd; stroke:#d4a017; stroke-width:2.5; rx:5; ry:5; }
+      .clz-label { font-family:sans-serif; font-size:12px; font-weight:bold; fill:#8a6d1b; }
+      .clz-sub { font-family:sans-serif; font-size:10px; fill:#8a6d1b; }
+      .mac-box { fill:#f8d7da; stroke:#721c24; stroke-width:2.5; rx:5; ry:5; }
+      .mac-label { font-family:sans-serif; font-size:12px; font-weight:bold; fill:#721c24; }
+      .mac-sub { font-family:sans-serif; font-size:10px; fill:#721c24; }
+      .wb-box { fill:#d4edda; stroke:#28a745; stroke-width:2; rx:5; ry:5; }
+      .wb-label { font-family:sans-serif; font-size:11px; font-weight:bold; fill:#1e7e34; }
+      .data-line { stroke:#2c5f8a; stroke-width:2.5; marker-end:url(#arrowhead); }
+      .text-note { font-family:sans-serif; font-size:10px; fill:#555555; }
+      .title { font-family:sans-serif; font-size:18px; font-weight:bold; fill:#2c5f8a; }
+      .subtitle { font-family:sans-serif; font-size:12px; fill:#555555; }
+      .section-title { font-family:sans-serif; font-size:16px; font-weight:bold; fill:#2c5f8a; }
+    </style>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="750" y="35" text-anchor="middle" class="title">Datapath Path Comparison — Different Instruction Types</text>
+  <text x="750" y="55" text-anchor="middle" class="subtitle">共同前端 (IF / ID) 之後，依指令類型分為不同執行路徑</text>
+
+  <!-- 共同前端 IF -->
+  <rect x="50" y="80" width="260" height="90" class="common-box"/>
+  <text x="180" y="108" text-anchor="middle" class="common-label">IF — Instruction Fetch</text>
+  <text x="180" y="125" text-anchor="middle" class="common-sub">PC + Instruction Memory</text>
+  <text x="180" y="140" text-anchor="middle" class="module-sub">fetch 32-bit instruction</text>
+
+  <!-- 共同前端 ID -->
+  <rect x="50" y="190" width="260" height="90" class="common-box"/>
+  <text x="180" y="218" text-anchor="middle" class="common-label">ID — Instruction Decode</text>
+  <text x="180" y="235" text-anchor="middle" class="common-sub">Decoder + Register File Read</text>
+  <text x="180" y="250" text-anchor="middle" class="module-sub">opcode / funct3 / funct7 / rs1 / rs2 / rd</text>
+
+  <!-- 分支點 -->
+  <line x1="310" y1="125" x2="350" y2="125" class="data-line"/>
+  <line x1="310" y1="235" x2="350" y2="235" class="data-line"/>
+
+  <!-- CLZ 路徑 -->
+  <rect x="370" y="80" width="240" height="200" class="path-box"/>
+  <text x="490" y="108" text-anchor="middle" class="path-label">CLZ — Unary / Register-only</text>
+  <rect x="410" y="130" width="160" height="50" class="clz-box"/>
+  <text x="490" y="158" text-anchor="middle" class="clz-label">CLZ Unit</text>
+  <text x="490" y="173" text-anchor="middle" class="clz-sub">leading-zero encoder</text>
+  <rect x="410" y="220" width="160" height="40" class="wb-box"/>
+  <text x="490" y="243" text-anchor="middle" class="wb-label">Write Back</text>
+  <text x="490" y="258" text-anchor="middle" class="module-sub">write result to rd</text>
+  <line x1="350" y1="125" x2="370" y2="155" class="data-line"/>
+
+  <!-- ALU 路徑 -->
+  <rect x="640" y="80" width="240" height="200" class="path-box"/>
+  <text x="760" y="108" text-anchor="middle" class="path-label">ALU — Binary / Register-only</text>
+  <rect x="680" y="130" width="160" height="50" class="module-box"/>
+  <text x="760" y="158" text-anchor="middle" class="module-label">ALU</text>
+  <text x="760" y="173" text-anchor="middle" class="module-sub">add / sub / and / or</text>
+  <rect x="680" y="220" width="160" height="40" class="wb-box"/>
+  <text x="760" y="243" text-anchor="middle" class="wb-label">Write Back</text>
+  <text x="760" y="258" text-anchor="middle" class="module-sub">write result to rd</text>
+  <line x1="350" y1="125" x2="640" y2="155" class="data-line"/>
+
+  <!-- LW/SW 路徑 -->
+  <rect x="910" y="80" width="240" height="240" class="path-box"/>
+  <text x="1030" y="108" text-anchor="middle" class="path-label">LW / SW — Memory Access</text>
+  <rect x="950" y="130" width="160" height="50" class="module-box"/>
+  <text x="1030" y="158" text-anchor="middle" class="module-label">ALU</text>
+  <text x="1030" y="173" text-anchor="middle" class="module-sub">calculate memory address</text>
+  <rect x="950" y="200" width="160" height="50" class="module-box"/>
+  <text x="1030" y="228" text-anchor="middle" class="module-label">Data Memory</text>
+  <text x="1030" y="243" text-anchor="middle" class="module-sub">read / write</text>
+  <rect x="950" y="270" width="160" height="40" class="wb-box"/>
+  <text x="1030" y="293" text-anchor="middle" class="wb-label">Write Back</text>
+  <text x="1030" y="308" text-anchor="middle" class="module-sub">LW only</text>
+  <line x1="350" y1="125" x2="910" y2="155" class="data-line"/>
+
+  <!-- MAC 路徑 -->
+  <rect x="370" y="310" width="240" height="280" class="path-box"/>
+  <text x="490" y="338" text-anchor="middle" class="path-label">MAC — Multiply-Accumulate</text>
+  <rect x="410" y="370" width="160" height="50" class="mac-box"/>
+  <text x="490" y="398" text-anchor="middle" class="mac-label">Multiplier</text>
+  <text x="490" y="413" text-anchor="middle" class="mac-sub">rs1 × rs2</text>
+  <rect x="410" y="440" width="160" height="50" class="mac-box"/>
+  <text x="490" y="468" text-anchor="middle" class="mac-label">Accumulator</text>
+  <text x="490" y="483" text-anchor="middle" class="mac-sub">rd = rd + product</text>
+  <rect x="410" y="510" width="160" height="40" class="wb-box"/>
+  <text x="490" y="533" text-anchor="middle" class="wb-label">Write Back</text>
+  <text x="490" y="548" text-anchor="middle" class="module-sub">write result to rd</text>
+  <line x1="350" y1="235" x2="370" y2="400" class="data-line"/>
+
+  <!-- Hardware Reuse / New Hardware 區塊 -->
+  <rect x="640" y="310" width="520" height="340" fill="#f8f9fa" stroke="#6c757d" stroke-width="1.5" rx="6" ry="6"/>
+  <text x="900" y="338" text-anchor="middle" class="section-title">Hardware Reuse / New Hardware</text>
+
+  <rect x="660" y="360" width="240" height="200" fill="#ffffff" stroke="#4a4a4a" stroke-width:1; rx:4; ry:4;/>
+  <text x="780" y="385" text-anchor="middle" class="section-title">共同使用</text>
+  <text x="675" y="405" class="text-note">• PC</text>
+  <text x="675" y="420" class="text-note">• Instruction Memory</text>
+  <text x="675" y="435" class="text-note">• Decoder</text>
+  <text x="675" y="450" class="text-note">• Register File</text>
+
+  <rect x="920" y="360" width="240" height="200" fill="#ffffff" stroke="#4a4a4a" stroke-width:1; rx:4; ry:4;/>
+  <text x="1040" y="385" text-anchor="middle" class="section-title">新硬體</text>
+  <text x="935" y="405" class="text-note">• MAC: 新增 Multiplier + Accumulator</text>
+  <text x="935" y="420" class="text-note">• MAC 的乘法器可能形成較長的 critical path</text>
+  <text x="935" y="435" class="text-note">• CLZ 新增：CLZ Unit 計算並直接回寫 rd</text>
+  <text x="935" y="450" class="text-note">• LW / SW: 使用 ALU 計算位址，並存取 Data Memory</text>
+
+  <!-- 路徑連線到 WB -->
+  <line x1="490" y1="180" x2="490" y2="220" class="data-line"/>
+  <line x1="760" y1="180" x2="760" y2="220" class="data-line"/>
+  <line x1="1030" y1="250" x2="1030" y2="270" class="data-line"/>
+  <line x1="490" y1="420" x2="490" y2="510" class="data-line"/>
+
+  <!-- 底部註解 -->
+  <text x="50" y="725" class="text-note">CLZ reuses PC, Instruction Memory, Decoder, Register File. Adds CLZ Unit in EX. No MEM access.</text>
+  <text x="50" y="740" class="text-note">MAC reuses frontend but adds Multiplier and Accumulator; higher critical-path risk than CLZ.</text>
+</svg>

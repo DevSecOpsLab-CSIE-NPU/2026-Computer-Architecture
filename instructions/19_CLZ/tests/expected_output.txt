@@ -1,0 +1,13 @@
+Test  1: CLZ(0x80000000) = 0 (expected 0) PASS  bit 31 = 1
+Test  2: CLZ(0x40000000) = 1 (expected 1) PASS  one leading zero
+Test  3: CLZ(0x20000000) = 2 (expected 2) PASS  two leading zeros
+Test  4: CLZ(0x10000000) = 3 (expected 3) PASS  nibble boundary (bit 28)
+Test  5: CLZ(0x08000000) = 4 (expected 4) PASS  bit 27, four leading zeros
+Test  6: CLZ(0x01000000) = 7 (expected 7) PASS  byte boundary (bit 24)
+Test  7: CLZ(0x00100000) = 11 (expected 11) PASS  bit 20
+Test  8: CLZ(0x00010000) = 15 (expected 15) PASS  16-bit boundary
+Test  9: CLZ(0x00000001) = 31 (expected 31) PASS  lowest bit is one
+Test 10: CLZ(0x00000000) = 32 (expected 32) PASS  zero boundary
+Test 11: CLZ(0x00F00000) = 8 (expected 8) PASS  multiple adjacent ones
+Test 12: CLZ(0x0000FFFF) = 16 (expected 16) PASS  low 16 bits are all ones
+12/12 tests passed.
