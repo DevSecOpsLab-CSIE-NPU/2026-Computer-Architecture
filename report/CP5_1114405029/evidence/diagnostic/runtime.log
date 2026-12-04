@@ -16,8 +16,8 @@ WSManStackVersion: 3.0
 PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
-已啟動轉譯，輸出檔為 C:\Users\[local-user]\Desktop\CP5\CP5_TOP2_DIAGNOSTIC\run-20261204-200444-6880872\runtime.log
-Successfully copied 3.51kB (transferred 5.12kB) to C:\Users\[local-user]\Desktop\CP5\CP5_TOP2_DIAGNOSTIC\run-20261204-200444-688
+已啟動轉譯，輸出檔為 <workspace>/runtime.log
+Successfully copied 3.51kB (transferred 5.12kB) to <workspace>/run-20261204-200444-688
 0872\build\init.original.php
 
 [+] Building 0.9s (7/7) FINISHED                                                                   docker:[local-host]
