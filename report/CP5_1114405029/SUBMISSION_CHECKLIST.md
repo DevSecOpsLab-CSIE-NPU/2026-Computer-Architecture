@@ -12,19 +12,15 @@
 
 ## 還原 Release 附件與驗證
 
-下載 `webrisc-v-app.tar`（179,524,096 bytes），放入 `report/CP5_1114405029/`，與 `SHA256SUMS.txt` 同層。TAR SHA-256 為 `11144b88b7a104ce04ea45ce052231ba19f4db87080714fb44ba76d83177aebb`。原始 Git checkout 在下載前有 569 個交付檔，放回附件後共有 570 個交付檔。於提交資料夾執行下列 PowerShell，可驗證全部 569 筆雜湊。
+在 Git 交付目錄中，將 Release 的原始 `webrisc-v-app.tar` 放到 `SHA256SUMS.txt` 同層，也就是 `report/CP5_1114405029/`。V5 完整候選已包含此原檔。TAR 大小為 179,524,096 bytes，SHA-256 為 `11144b88b7a104ce04ea45ce052231ba19f4db87080714fb44ba76d83177aebb`。
+
+使用 Python 3.11 以上，在完整交付目錄執行：
 
 ```powershell
-$entries = Get-Content -LiteralPath SHA256SUMS.txt -Encoding UTF8
-if ($entries.Count -ne 569) { throw "Unexpected manifest count" }
-foreach ($entry in $entries) {
-    $hash, $path = $entry -split "  ", 2
-    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256 -ErrorAction Stop).Hash -ine $hash) {
-        throw "SHA-256 mismatch: $path"
-    }
-}
-"PASS: 569 SHA-256 entries"
+python -B .\verify_delivery.py
 ```
+
+驗證範圍是交付目錄內的所有檔案。程式以該版本的清單核對缺檔、多檔、重複路徑、無效路徑及 SHA-256，並獨立鎖定原始 TAR 的容量及摘要。將重現輸出放在交付目錄之外。驗證通過後，可用 `docker load -i webrisc-v-app.tar` 載入原始 2000 週期映像，診斷環境另按 [重現步驟](evidence/diagnostic/REPRODUCE.md) 建立。若需由來源驗證建置流程，在含 Dockerfile 和完整 www 的目錄執行 `docker build -t cp5-webriscv-review:local .`，使用獨立標籤。評閱使用原 TAR 時不需重建。2026-12-05 已從獨立目錄以原 TAR 完成載入、PHP/GMP、來源比對、2000 週期設定、HTTP 與 MIN 回歸及容器清理。 [原生驗證摘要](evidence/docker-native-verification.json)
 
 ## 正式交付與重現索引
 

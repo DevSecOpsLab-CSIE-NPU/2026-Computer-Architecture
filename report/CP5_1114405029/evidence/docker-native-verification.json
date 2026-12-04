@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-05 Asia/Taipei",
+  "executed_by": "Student, Windows PowerShell 5.1",
+  "engine_os": "linux",
+  "image_tag": "webrisc-v-app:latest",
+  "image_id": "sha256:2a498bfbd721dfd971b406dc33abdc4513fa69c3d40fc07d9bf51142a4ac667b",
+  "tar_bytes": 179524096,
+  "tar_sha256": "11144b88b7a104ce04ea45ce052231ba19f4db87080714fb44ba76d83177aebb",
+  "functions_php_sha256": "e3ab7e25847dde55412161077ffdfe4970f0a442c700f5838eea4354d2f4c246",
+  "php_cli": "8.0.30",
+  "gmp_loaded": true,
+  "functions_php_lint": "No syntax errors detected",
+  "maxCycle": 2000,
+  "http_readiness": "PASS (loopback)",
+  "temporary_container": "Verified matching ID and run label, stop succeeded; started with --rm",
+  "process_exit_codes": [
+    {
+      "step": "verify-manifest",
+      "exit_code": 0
+    },
+    {
+      "step": "python-dependencies",
+      "exit_code": 0
+    },
+    {
+      "step": "curl-preflight",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-info",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-image",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-load",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-image",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-run",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-port",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-inspect",
+      "exit_code": 0
+    },
+    {
+      "step": "http-readiness",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-exec",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-exec",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-exec",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-exec",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-exec",
+      "exit_code": 0
+    },
+    {
+      "step": "http-regression",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-container",
+      "exit_code": 0
+    },
+    {
+      "step": "docker-stop",
+      "exit_code": 0
+    }
+  ],
+  "stderr_nonempty_steps": [],
+  "regression": [
+    {
+      "test": "rv32i-regression",
+      "expected": {
+        "a0": -4,
+        "a1": 7,
+        "a2": 3,
+        "a3": -11,
+        "a4": 1,
+        "a5": 5,
+        "a6": -11,
+        "a7": 19,
+        "t0": 5
+      },
+      "actual_bits": {
+        "a0": 4294967292,
+        "a1": 7,
+        "a2": 3,
+        "a3": 4294967285,
+        "a4": 1,
+        "a5": 5,
+        "a6": 4294967285,
+        "a7": 19,
+        "t0": 5
+      }
+    },
+    {
+      "test": "personal-baseline",
+      "verified_words": 32
+    },
+    {
+      "test": "edge-baseline",
+      "verified_words": 64
+    },
+    {
+      "test": "register-cases",
+      "expected": {
+        "x0": 0,
+        "a0": -9,
+        "a1": -9,
+        "a2": -9,
+        "a3": -9,
+        "a4": 0,
+        "a5": 3,
+        "a6": -6,
+        "a7": 12,
+        "t3": 1,
+        "t4": 7
+      },
+      "actual_bits": {
+        "x0": 0,
+        "a0": 4294967287,
+        "a1": 4294967287,
+        "a2": 4294967287,
+        "a3": 4294967287,
+        "a4": 0,
+        "a5": 3,
+        "a6": 4294967290,
+        "a7": 12,
+        "t3": 1,
+        "t4": 7
+      }
+    },
+    {
+      "test": "personal-custom",
+      "verified_words": 32
+    },
+    {
+      "test": "edge-custom",
+      "verified_words": 64
+    },
+    {
+      "test": "reject-threshold",
+      "rejected": true
+    }
+  ]
+}

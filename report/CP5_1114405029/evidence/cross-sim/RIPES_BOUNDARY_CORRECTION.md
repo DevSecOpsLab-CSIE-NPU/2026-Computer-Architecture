@@ -1,8 +1,8 @@
-﻿# Ripes MIN 退休界線更正
+# Ripes MIN 退休界線更正
 
 ## 原始證據及更正原因
 
-原畫面 min-ripes-body-boundary.jpg 顯示 cycle 375、退休 245、GUI IPC 約 0.653。先前以「倒退三個週期」定位三條退出指令，並套入由程式主體算出的 243，未按當前退休計數逐步確認。Ripes 的 retirement counter 在退出尾端並非每個週期增加一條。爭議畫面、含退出畫面及原始 min-ripes.json 均保留原位。工作區 CP5_BOUNDARY_ORIGINAL_20261204 另保存修訂前報告、清單、原圖、ELF、量測紀錄與 ORIGINAL-HASHES.txt。
+本機封存的歷史畫面顯示 cycle 375、退休 245、GUI IPC 約 0.653。先前以「倒退三個週期」定位三條退出指令，並套入由程式主體算出的 243，未按當前退休計數逐步確認。Ripes 的 retirement counter 在退出尾端並非每個週期增加一條。歷史畫面保留於原件封存；本交付保留含退出畫面與原始 min-ripes.json。工作區 CP5_BOUNDARY_ORIGINAL_20261204 另保存修訂前報告、清單、原圖、ELF、量測紀錄與 ORIGINAL-HASHES.txt。
 
 ## 原 ELF 正向單步
 
@@ -13,7 +13,7 @@
 | 372 | 242 | [前一步原圖](min-ripes-cycle-372.jpg) |
 | 373 | 243 | [主體退休界線原圖](min-ripes-cycle-373.jpg) |
 | 374 | 244 | [後一步原圖](min-ripes-cycle-374.jpg) |
-| 375 | 245 | [原爭議圖，已更正解讀](min-ripes-body-boundary.jpg) |
+| 375 | 245 | 歷史停點，僅供說明誤判 |
 | 378 | 246 | [原退出完成圖](min-ripes-completion.jpg) |
 
 用 GNU objdump 檢查 ELF，再獨立解碼機器字並重播其架構執行順序。三條初始化加 32×7 條固定迴圈指令與 16 條實際執行的條件搬移。第 243 條是 PC 0x28 的最後一次 bne，退出指令位於 0x2C、0x30、0x34。11 個靜態主體機器字與 Web 的載入紀錄一致，重播的 243 個 PC 和助記符與 Web 動態對齊表一致。從 ELF 讀出的 64 個輸入字與提交 header 相同，重播結果與獨立 signed MIN 和 Ripes 讀回檔 32/32 相符。架構重播只用來驗證指令順序及輸出，週期來自 GUI 的直接觀測。

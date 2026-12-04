@@ -1,6 +1,6 @@
 # CP5｜客製 MIN 的流水線量測
 
-學號 1114405029　｜　技術證據已驗收，課程例外仍待確認
+學號 1114405029　｜　計算機組織 CP5
 
 ## AI 使用揭露
 
@@ -41,30 +41,43 @@
 | 2026-12-04（Asia/Taipei） | OpenAI Codex | GitHub 交付準備與公開前驗證 | 建立獨立提交分支，核對 CP3 歷史、容量限制與敏感資訊 | 依原始清單逐檔核對並複製成果；核對本機 CP3 Git 物件與課程規範；在提交副本遮蔽診斷日誌的本機帳號、主機名與個人路徑，保留測量及建置證據。複核所有 SHA-256、表格與連結；未執行遠端提交或上傳。 |
 | 2026-12-04（Asia/Taipei） | OpenAI Codex | 正式 GitHub 交付與 LFS 續跑準備 | 依使用者在原生 PowerShell 核對的 fork、上游及基準，準備指定提交、保留原 TAR 並核對 PR 說明 | 在獨立副本更新 AI 紀錄及 SHA-256，核對內容、連結與檔案大小，將原版 TAR 指定為唯一 LFS 路徑。Codex 環境的 GitHub 遠端查詢仍受代理阻擋；原生續跑須從遠端下載完整內容並核對 SHA-256 後才建立 PR。 |
 | 2026-12-04（Asia/Taipei） | OpenAI Codex | GitHub Release 交付調整 | 公開 fork 拒收新 LFS 物件後，保留 Docker TAR，改用 Release 附件 | 採用使用者回報的 LFS 失敗紀錄，保留既有本機提交；驗證原 TAR 大小及 SHA-256，更新報告、清單、重現步驟及 PR 草稿。以原生腳本規劃上傳後匿名下載與全套雜湊核對；本次在本機準備階段，遠端結果待續跑。 |
+| 2026-12-04（Asia/Taipei） | OpenAI Codex | V2 交付必要性稽核 | 依官方規範與逐檔依賴找出可省略檔案 | 採用 91 件排除判定。逐頁比對 HTML 記憶體與 TSV、核對近似模板及相同起始頁；以原始 SHA-256 保留原件。 |
+| 2026-12-04（Asia/Taipei） | OpenAI Codex | V3 定向覆核 | 比對固定上游 www 與 C 類衍生證據 | 採用完整 www 和新增 7 件排除。逐檔驗證 186 個上游 blobs、換行與實作 diff，並從完整管線重建前十週期 TSV。 |
+| 2026-12-04（Asia/Taipei） | OpenAI Codex | V4 內容與圖片驗收 | 重讀官方規範、重算數值並目視交付圖 | 採用從原始 Web 表重數 W、Ripes ELF 解譯、輸出位址驗證及圖像判讀，據此更正候選清單的固定條目數，並以校準完整圖與 373／243 證據為主。 |
+| 2026-12-05（Asia/Taipei） | OpenAI Codex | V5 正式候選修正 | 解決驗證指令缺陷、確認官方差異、整理核心證據並保全原件 | 採用逐檔驗證程式、精簡報告導覽與五張歷史或重疊圖的封存。複核原始雜湊、正式題目與既有數值、圖像及附檔；實跑清單驗證及拒錯案例。Docker daemon 權限限制下保留既有重載證據，未重建或重測模擬。 |
+| 2026-12-05（Asia/Taipei） | OpenAI Codex | 原生 Docker 驗證與交付審閱 | 修復 PowerShell 5.1 的原生程序啟動，核對獨立載入與回歸結果 | 修正驗證腳本的引數及多重執行檔路徑處理。由學生在一般 PowerShell 執行，Codex 核對 19 條命令的退出碼與輸出、映像及程式雜湊、上限、暫存器、獨立有號模型的四組記憶體輸出及容器清理，將摘要納入報告。 |
+| 2026-12-05（Asia/Taipei） | OpenAI Codex | V5 發布準備 | 以已驗收成果更新既有 PR，保留原始資料及 Docker Release | 採用獨立副本、PR 導覽與驗證流程；以本機雜湊、連結及檔案清單覆核，遠端結果另以獨立 checkout 與匿名下載驗證。 |
 
 ChatGPT 補登依可見的排錯建議與使用者提供的檢核、審閱摘要整理。日期為登記日，部分獨立對話的逐字內容與時間未留存。
+
+## 證據導覽
+
+- [Ripes 設定](evidence/ripes/ripes-config.png) · [Ripes 量測](evidence/ripes/ripes-metrics-full.png) · [64 筆輸出](evidence/ripes/out_buf_verification.tsv)
+- [Web 基準首十週期](evidence/diagnostic/full-baseline/pipeline-first-ten.png) · [基準最終 W](evidence/diagnostic/full-baseline/pipeline-final-W.png) · [基準輸出](evidence/diagnostic/full-baseline/outputs.tsv)
+- [Web MIN 首十週期](evidence/diagnostic/full-custom/pipeline-first-ten.png) · [MIN 最終 W](evidence/diagnostic/full-custom/pipeline-final-W.png) · [MIN 輸出](evidence/diagnostic/full-custom/outputs.tsv)
+- [驗證交付](SUBMISSION_CHECKLIST.md) · [Docker 診斷重現](evidence/diagnostic/REPRODUCE.md)
 
 ## 1. 來源與指令
 
 課程來源 `DevSecOpsLab-CSIE-NPU/2026-Computer-Architecture`，本機查核提交 `46c099c29b5bc51fe7b33edc4db2b33c392ac9b1`。作業依 `top2_4_demo/ripes/ASSIGNMENT.md`。Web-RISC-V 上游 `Mariotti94/WebRISC-V` 固定於 `ea0d51f9142775d56925bd46160734771f7aadc9`，實驗分支 `cp5/min-1114405029`。組別歷史來源為課程 PR #44，`ce2b8be3736edc3e200ea60584d964ec892e1b84`，規格見該提交 `instructions/MIN/README.md`；編碼見 `report/CP3.md`。
 
-MIN 是 R-type，有號 32 位元二補數比較，`rd = min(rs1, rs2)`。相等時寫回共同值。兩個來源在寫回前讀取，允許 rd 與來源重疊。x0 讀出 0，寫入無效。組別編碼 opcode=0x0B、funct3=000、funct7=0000000，`min a0,a0,a1` 為 `0x00B5050B`。公開表的 MIN funct3=010，小組 tuple 與公開 THRESHOLD 同碼。本實驗沿用原組編碼以維持 CP3 至 CP5 的實作連貫性。目前尚無可獨立查核的書面例外核准。此映像只解碼小組 MIN，拒絕 THRESHOLD 助記符。
+MIN 是 R-type，有號 32 位元二補數比較，`rd = min(rs1, rs2)`。相等時寫回共同值。兩個來源在寫回前讀取，允許 rd 與來源重疊。x0 讀出 0，寫入無效。組別編碼 opcode=0x0B、funct3=000、funct7=0000000，`min a0,a0,a1` 為 `0x00B5050B`，延續原 CP3 的實作。
 
 `ctrlUnit` 產生 EX 運算及 WB 訊號，`ctrlAlu` 對應 MIN 控制碼，`ALU` 用 GMP 正規化有號 32 位元並比較，`instrType` 指定 R 型欄位，`instrName` 顯示 min，`decInstr` 編碼三個暫存器。IF 取指，ID 解碼並讀 rs1／rs2，EX 選出較小值，MEM 階段無資料存取，WB 寫回 rd。保留原模擬器、forwarding、分支處理與計數行為。 [functions.php](www/src/functions.php) · [Git diff](source/implementation.diff)
 
 ## 2. 官方 TOP2_4 Ripes 個人基準
 
-官方生成器以完整學號執行 `python gen_input.py 1114405029`，產生 [原始輸入](inputs/in_buf_1114405029.h) 與 [官方預期](inputs/expected_1114405029.txt)。複本替換個人輸入後以 GCC 15.2.0、`-O2 -march=rv32i -mabi=ilp32 -nostdlib -Wl,-Ttext=0x0,--no-relax` 編譯。Ripes 2.2.6 選 RV32_5S、M/C 關閉、forwarding 開啟。此模型循 PC+4 取指，taken 分支在 EX 轉向並清除較年輕的指令。退出 ecall 退休後量測 **2696 cycles、1996 retired、CPI 1.350701、IPC 0.740356**。編譯產物含資料相依 bge，故正式記錄使用本批實際計數。64 筆全部符合官方預期，位址 0x000011B0–0x000012AC。 [個人 C 原始碼](source/baseline.c) · [實測 ELF](source/baseline-norelax.elf) · [64 筆比對](evidence/ripes/out_buf_verification.tsv)
+官方生成器以完整學號執行 `python gen_input.py 1114405029`，產生 [原始輸入](inputs/in_buf_1114405029.h) 與 [官方預期](inputs/expected_1114405029.txt)。複本替換個人輸入後以 GCC 15.2.0、`-O2 -march=rv32i -mabi=ilp32 -nostdlib -Wl,-Ttext=0x0,--no-relax` 編譯。Ripes 2.2.6 選 RV32_5S、M/C 關閉、forwarding 開啟。此模型循 PC+4 取指，taken 分支在 EX 轉向並清除較年輕的指令。程式在 GUI 顯示正常退出時記錄（含退出序列） **2696 cycles、1996 retired、CPI 1.350701、IPC 0.740356**。編譯產物含資料相依 bge，故正式記錄使用本批實際計數。64 筆全部符合官方預期，位址 0x000011B0–0x000012AC。 [個人 C 原始碼](source/baseline.c) · [實測 ELF](source/baseline-norelax.elf) · [64 筆比對](evidence/ripes/out_buf_verification.tsv)
 
 ![Ripes 五級處理器設定](evidence/ripes/ripes-config.png)
 
-RV32_5S 的分支政策固定於模型。順序取指使用 PC+4，EX 判定 taken 時改取分支目標並清除 IF/ID 與 ID/EX 的較年輕指令。已查閱本機選擇處理器對話框，沒有獨立的 branch policy 設定欄。 [模型原始碼與介面說明](evidence/cross-sim/RIPES_BOUNDARY_CORRECTION.md)
+RV32_5S 的分支政策固定於模型。順序取指使用 PC+4，EX 判定 taken 時改取分支目標並清除 IF/ID 與 ID/EX 的較年輕指令。已查閱本機選擇處理器對話框，沒有獨立的 branch policy 設定欄，故以同一模型的分支路徑佐證設定。 [模型原始碼與介面說明](evidence/cross-sim/RIPES_BOUNDARY_CORRECTION.md)
 
 ![Ripes 四項量測](evidence/ripes/ripes-metrics-full.png)
 
 [前八筆位址與值](evidence/ripes/ripes-out-0-7.png) · [第 63 筆位址與值](evidence/ripes/ripes-out-63.png)
 
-## 3. TOP2_4 全程診斷
+## 3. Web TOP2_4 全程量測（4096 週期隔離診斷）
 
 ### 3.1 共同主體與計數
 
@@ -84,7 +97,7 @@ CPI = cycles ÷ 完成指令數，IPC = 完成指令數 ÷ cycles。Web 自訂�
 
 前十週期的完整階段事件一致。第一輪迴圈的 bne 在基準第 45 週期、MIN 版第 41 週期到達 W。全程 bge 從 512 減為 320，新增 192 個 MIN，addi 從 583 減為 430；兩版仍各完成 64 個 lw、sw、迴圈 bne。187 個週期的減幅可寫成 **153 個完成指令 + 34 個無 W 週期**。兩版完成指令數與總週期幾乎等比例下降，因此 CPI 幾乎相同。只出現 F 的列由 252 減至 149，這些列可能與其他指令的 W 重疊，不能把列數差當作節省的週期，也不能把所有無 W 週期都當作 hazard stall。
 
-Web 基準與 Ripes 的迴圈同為 1988 條動態指令。Web 有三條初始化、在最後 bne 的 W 停止；Ripes 有五條初始化與三條退出指令，計至 ecall 退休。原始總數差 263 cycles／5 條指令，包含不同起訖界線及模擬器時序。現有證據無法據此推算 Ripes 主體週期或分配全部差值。校準為 Ripes 55／33、Web 56／33，不能套用固定一週期補償。
+Web 基準與 Ripes 的迴圈同為 1988 條動態指令。Web 有三條初始化、在最後 bne 的 W 停止；Ripes 有五條初始化與三條退出指令，使用 GUI 的正常退出界線。原始總數差 263 cycles／5 條指令，包含不同起訖界線及模擬器時序。現有證據無法據此推算 Ripes 主體週期或分配全部差值。校準為 Ripes 55／33、Web 56／33，不能套用固定一週期補償。
 
 ![Web TOP2_4 衍生基準前十週期](evidence/diagnostic/full-baseline/pipeline-first-ten.png)
 
@@ -95,7 +108,7 @@ Web 基準與 Ripes 的迴圈同為 1988 條動態指令。Web 有三條初始�
 | 衍生基準 | [完成／暫存器](evidence/diagnostic/full-baseline/completion-registers.png) · [設定](evidence/diagnostic/full-baseline/settings.png) · [最終 W=2433](evidence/diagnostic/full-baseline/pipeline-final-W.png) | [0500–053C](evidence/diagnostic/full-baseline/output-0500-053c.png) · [0540–057C](evidence/diagnostic/full-baseline/output-0540-057c.png) · [0580–05BC](evidence/diagnostic/full-baseline/output-0580-05bc.png) · [05C0–05FC](evidence/diagnostic/full-baseline/output-05c0-05fc.png) |
 | 自訂 MIN | [完成／暫存器](evidence/diagnostic/full-custom/completion-registers.png) · [設定](evidence/diagnostic/full-custom/settings.png) · [最終 W=2246](evidence/diagnostic/full-custom/pipeline-final-W.png) | [0500–053C](evidence/diagnostic/full-custom/output-0500-053c.png) · [0540–057C](evidence/diagnostic/full-custom/output-0540-057c.png) · [0580–05BC](evidence/diagnostic/full-custom/output-0580-05bc.png) · [05C0–05FC](evidence/diagnostic/full-custom/output-05c0-05fc.png) |
 
-16 張原圖已查看。最後 W 與兩個完成頁一致，八張記憶體圖共覆蓋兩版各 64 個地址，畫面採十進位 1280–1532。設定頁與保存的 HTML 一致。 [基準完整流水線 TSV](evidence/diagnostic/full-baseline/complete-pipeline.tsv) · [MIN 完整流水線 TSV](evidence/diagnostic/full-custom/complete-pipeline.tsv)
+最後 W 與兩個完成頁一致，八張記憶體圖共覆蓋兩版各 64 個地址，畫面採十進位 1280–1532。設定頁與保存的 HTML 一致。 [基準完整流水線 TSV](evidence/diagnostic/full-baseline/complete-pipeline.tsv) · [MIN 完整流水線 TSV](evidence/diagnostic/full-custom/complete-pipeline.tsv)
 
 
 ## 4. 補充實驗：32 對 signed INT32 MIN
@@ -109,7 +122,7 @@ Web 基準與 Ripes 的迴圈同為 1988 條動態指令。Web 有三條初始�
 
 CPI = cycles ÷ retired，IPC = retired ÷ cycles。週期少 64（64 ÷ 358 = 17.8771%），動態指令少 16（16 ÷ 243 = 6.5844%），週期加速比 358 ÷ 294 = 1.217687。基準在 32 輪中有 16 次搬移實際完成，自訂版每輪完成一條 MIN。兩版最後一條指令皆為迴圈 bne，完成後 x0=0、t0=t2=1280、t1=1408、a0=a1=195295306。
 
-兩版前十週期皆先初始化三個暫存器，再載入兩個來源。比較位置在基準出現 blt 及可能被沖刷的搬移，在自訂版出現 min。cycles 減去完成指令數所得差額從 115 降到 67，涵蓋填充、排空與其它沒有指令完成的週期。這是從總數得到的差額，個別原因留待 CP6。 [基準原始 HTTP 表](evidence/web/baseline-pipeline.html) · [MIN 原始 HTTP 表](evidence/web/custom-pipeline.html) · [離線閱讀說明](evidence/RAW_HTTP_EVIDENCE.md) · [精確重算](evidence/web/acceptance-recheck.log)
+兩版前十週期皆先初始化三個暫存器，再載入兩個來源。比較位置在基準出現 blt 及可能被沖刷的搬移，在自訂版出現 min。cycles 減去完成指令數所得差額從 115 降到 67，涵蓋填充、排空與其它沒有指令完成的週期。總數差額無法單獨辨認各週期的成因。 [基準原始 HTTP 表](evidence/web/baseline-pipeline.html) · [MIN 原始 HTTP 表](evidence/web/custom-pipeline.html) · [離線閱讀說明](evidence/RAW_HTTP_EVIDENCE.md) · [精確重算](evidence/web/acceptance-recheck.log)
 
 ![基準版前十週期](evidence/web/baseline-first-ten.png)
 
@@ -137,33 +150,25 @@ CPI = cycles ÷ retired，IPC = retired ÷ cycles。週期少 64（64 ÷ 358 = 1
 
 ### 5.1 TOP2_4 移植與執行上限
 
-教師 TOP2_4 ELF 與 Web 移植版的 35 條迴圈指令逐位元相同。兩個 Web 執行入口均檢查 2,000 週期上限，完整 64 筆未能完成。兩個分段各自初始化及排空，合計 64 筆值皆與官方預期和 Ripes 一致。分段結果用於診斷，原版上限內沒有全程數值；4096 隔離版的不中斷結果見第 3 節。11 張原始截圖已驗收，涵蓋全程上限、兩段首十週期、完成畫面及全部輸出。 [移植與比較紀錄](evidence/cross-sim/CROSS_SIM_REPORT.md) · [診斷截圖與逐筆驗收](evidence/cross-sim/TOP2_WEB_GUI_ACCEPTANCE.md)
+Ripes 實測 TOP2_4 ELF 與 Web 移植版的 35 條迴圈指令逐位元相同。兩個 Web 執行入口均檢查 2,000 週期上限，完整 64 筆未能完成。兩個分段各自初始化及排空，合計 64 筆值皆與官方預期和 Ripes 一致。分段結果用於診斷，原版上限內沒有全程數值；4096 隔離版的不中斷結果見第 3 節。11 張原始截圖已驗收，涵蓋全程上限、兩段首十週期、完成畫面及全部輸出。 [移植與比較紀錄](evidence/cross-sim/CROSS_SIM_REPORT.md) · [診斷截圖與逐筆驗收](evidence/cross-sim/TOP2_WEB_GUI_ACCEPTANCE.md)
 
 ### 5.2 同一 MIN 主體與共同校準
 
 共同 MIN 主體在兩個模擬器使用相同的 32 對 signed INT32 輸入、指令字與記憶體配置，輸出逐位元一致。Ripes 以原 ELF 重現含退出的 378／246。回到 372／242 後正向單步，直接觀察到 373／243，再一步為 374／244。主體第 243 條是 PC 0x28 的最後一次 bne，其後為退出序列。Web 的最後 W 是 358，且完成 243 條。官方 TOP2_4 使用四個 signed INT8 lane。MIN 的 1.217687× 週期加速比只使用 Web 的同組基準與自訂版。獨立校準的完成指令數同為 33，週期差為 1，其數值未納入該比值。 [Ripes 主體界線原圖](evidence/cross-sim/min-ripes-cycle-373.jpg) · [停點更正與驗證資料](evidence/cross-sim/RIPES_BOUNDARY_CORRECTION.md) · [Web 校準首十週期](evidence/calibration/web-calibration-first-ten.jpg) · [校準完整表](evidence/calibration/web-calibration-full-pipeline.jpg) · [校準原始 HTTP 管線表](evidence/calibration/web-calibration-pipeline-raw.html)
 
-## 6. 補充 MIN 逐週期行為與效能差異
+## 6. Docker 與重現
 
-共用 MIN 靜態主體的 11 個機器字相同。由輸入推導的 243 條動態路徑逐一對上 Web W，Ripes 可匯出的前 66 個 WB 也逐一吻合。第 1 輪 blt 在 Ripes 第 11 週期、Web 第 12 週期，兩邊到 sw 又同為第 14 週期。第 2 輪第一條 lw 在 Ripes 第 20、Web 第 19 週期，第 8 輪 bne 則為第 96／94 週期。主體最後退休界線為 373／358，等退休數差 15 週期。第 8 輪差 2 週期，與最終界線的差值相差 13 週期。這只比較兩個觀測點。Ripes 中間尚未匯出的逐欄紀錄不作逐指令歸因。
-
-Web MIN 加速把 cycles − W 從 115 降至 67。兩版前四週期均未退休；首末 W 之間無 W 的週期由 111 降至 63。基準的 16 列只出現 F 的條件搬移都與別條指令的 W 同週期，不能把沖刷列數當成週期數。總減幅 64 週期可分成 16 條退休指令及 48 個區間內無退休週期。CPI 降低 12.09%，IPC 增加 13.75%，週期加速比 1.217687×。
-
-## 7. 修改版映像重載驗證
-
-webrisc-v-app.tar 共 179,524,096 bytes，獨立計算的 SHA-256 為 11144b88b7a104ce04ea45ce052231ba19f4db87080714fb44ba76d83177aebb。TAR 標籤、OCI 索引雜湊、內嵌 functions.php 均核對一致。一般 Windows PowerShell 已重載並以獨立容器實測，PHP 8.0.30、GMP、HTTP 與 MIN 均通過。RV32I 暫存器 9/9、重疊及 x0 11/11，兩版個人 32/32、邊界 64/64。THRESHOLD 助記符實際遭拒。 [Release 映像下載](https://github.com/d14405029-hub/2026-Computer-Architecture/releases/download/cp5-1114405029-docker/webrisc-v-app.tar) · [重載日誌](evidence/docker-reload-2c0ea65755b748669e96c8bf3f195ed1/load.log) · [功能測試](evidence/docker-reload-2c0ea65755b748669e96c8bf3f195ed1/functional-http.log) · [覆核日誌](evidence/final-delivery-verification.log) · [提交清單](SUBMISSION_CHECKLIST.md)
+webrisc-v-app.tar 共 179,524,096 bytes，獨立計算的 SHA-256 為 11144b88b7a104ce04ea45ce052231ba19f4db87080714fb44ba76d83177aebb。TAR 標籤、OCI 索引雜湊、內嵌 functions.php 均核對一致。2026-12-05 在一般 Windows PowerShell 5.1 從獨立目錄載入原 TAR，以映像 ID 啟動獨立 loopback 容器。PHP 8.0.30 CLI、GMP、容器內 functions.php 雜湊與 lint、2000 週期設定和 HTTP 就緒均通過。RV32I 暫存器 9/9、重疊及 x0 11/11，兩版個人 32/32、邊界 64/64。THRESHOLD 助記符依本實作配置遭拒。19 條命令均以 0 結束，臨時容器核對歸屬後已停止。 [本次原生驗證摘要](evidence/docker-native-verification.json) · [Release 映像下載](https://github.com/d14405029-hub/2026-Computer-Architecture/releases/download/cp5-1114405029-docker/webrisc-v-app.tar) · [重載日誌](evidence/docker-reload-2c0ea65755b748669e96c8bf3f195ed1/load.log) · [功能測試](evidence/docker-reload-2c0ea65755b748669e96c8bf3f195ed1/functional-http.log) · [覆核日誌](evidence/final-delivery-verification.log) · [提交清單](SUBMISSION_CHECKLIST.md)
 
 GitHub 版的 TAR 由個人 fork 的 Release 附件提供。請下載原檔名 `webrisc-v-app.tar`（179,524,096 bytes）並放入 `report/CP5_1114405029/`，與 `SHA256SUMS.txt` 同層，再依 [提交清單](SUBMISSION_CHECKLIST.md) 驗證完整交付。
 
-## 8. 實驗結論與適用限制
+## 7. 實驗結論與適用限制
 
-使用官方 64 筆 TOP2_4 個人輸入與 expected，Ripes 基準、Web 衍生基準及 Web MIN 版均為 64/64 正確。在 4096 週期隔離環境中，Web MIN 版由 2433 降至 2246 cycles，減少 187 cycles（7.685984%），加速比為 1.083259 倍。動態完成指令由 1991 降至 1838，減少 153 條（7.684581%）；其餘差額為 34 個無 W 週期。總週期與完成指令數以近乎相同的比例下降，因此 CPI 僅由 1.221998995 降至 1.221980413。此加速比只適用於相同設定下的兩次 Web TOP2_4 全程診斷。
+在兩版 Web 診斷使用相同資料、迴圈及模擬器設定下，MIN 工作負載用較少動態指令完成相同的 64 筆輸出。減少的 187 週期中，153 對應完成指令數減少，34 是無 W 週期的淨差。兩版 CPI 近乎相同，因此主要改善是減少動態指令；32 對 signed INT32 MIN 另列為補充。
 
-補充的 32 對 signed INT32 MIN 實驗中，兩個 Web 版本均為 32/32 正確，完成指令由 243 降至 227，週期由 358 降至 294。同一基準主體在 Ripes 與 Web 均完成 243 條，分別為 373 與 358 cycles。
+教師指定的 Web 原始基準未取得，本文採用已驗證的 ELF 迴圈移植。原本 2000 週期版的完整執行未完成，4096 週期全程量測出自隔離環境。CP3 的 funct3=000 與公開 MIN 的 010 不同，並與公開 THRESHOLD 同碼。三項差異均未有可查核的書面例外。
 
-三項課程規格差異仍須揭露。原組 MIN 的 funct3=000 與公開 MIN 的 funct3=010 不同，且與公開 THRESHOLD 同碼。Web 基準是已驗證的 Ripes ELF 迴圈移植，教師指定來源仍未取得。原版 Web 完整執行觸及 2000 週期上限，全程結果使用 4096 週期隔離環境。這三項均尚無可獨立查核的書面例外核准。32 對 MIN 的暫定輸入配對僅列為補充證據。 [作業規格與驗證證據](evidence/rubric/RUBRIC_AUDIT.md)
-
-## 9. 提交清單
+## 8. 提交清單
 
 | 官方要求 | 驗收狀態 |
 |---|---|
@@ -176,4 +181,4 @@ GitHub 版的 TAR 由個人 fork 的 Release 附件提供。請下載原檔名 `
 | Dockerfile、functions.php、修改版 webrisc-v-app.tar | Dockerfile 與 functions.php 位於 Git；原 TAR 透過 Release 附件交付，放回本目錄即可驗證。獨立容器重載驗證通過。 |
 | 編碼配置與課程確認 | 組別編碼與碰撞已披露；書面例外與配對待確認 |
 
-[逐檔提交清單](SUBMISSION_CHECKLIST.md) · [官方作業原文](evidence/ASSIGNMENT.md) · [匯出及重載腳本](export-and-verify.ps1) · [檔案雜湊](SHA256SUMS.txt)
+[逐檔提交清單](SUBMISSION_CHECKLIST.md) · [官方作業原文](evidence/ASSIGNMENT.md) · [檔案雜湊](SHA256SUMS.txt)
