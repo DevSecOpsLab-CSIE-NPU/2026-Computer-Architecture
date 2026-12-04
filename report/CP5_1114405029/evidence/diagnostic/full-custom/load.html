@@ -1,0 +1,1675 @@
+<html>
+<head>
+  <title>WebRISC-V - RISC-V PIPELINED DATAPATH SIMULATION ONLINE</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <link href="../css/main.css" rel="stylesheet" type="text/css">
+  <script language='JavaScript' type='text/JavaScript'>
+    window.onload = function() {
+      //RESIZE FLOATING BOX
+      var counter=top.frames[1].document.getElementById('counter');
+      var destraTop=top.frames[1].document.getElementById('destraTop');
+      counter.style.marginTop=-(counter.offsetHeight+1);
+      destraTop.style.marginTop=(counter.offsetHeight+1);
+      //DEACTIVATE BUTTONS
+      var backButton=top.frames[0].document.getElementById('backButton');
+      var stepButton=top.frames[0].document.getElementById('stepButton');
+      var allButton=top.frames[0].document.getElementById('allButton');
+      if (true) {
+        backButton.getElementsByTagName('a')[0].setAttribute('class','link4disabled');
+      }
+      else {
+        backButton.getElementsByTagName('a')[0].setAttribute('class','link4');
+      }
+      if (false) {
+        stepButton.getElementsByTagName('a')[0].setAttribute('class','link4disabled');
+        allButton.getElementsByTagName('a')[0].setAttribute('class','link4disabled');
+      }
+      else {
+        stepButton.getElementsByTagName('a')[0].setAttribute('class','link4');
+        allButton.getElementsByTagName('a')[0].setAttribute('class','link4');
+      }
+      //INSTRUCTION MEMORY: SCROLL INSTRUCTIONS INTO VIEW
+      if (top.frames[1].document.getElementById('memIstr')) {
+        if (top.frames[1].document.getElementById('ifStage')) {
+          top.frames[1].document.getElementById('ifStage').scrollIntoView({block: 'center'});
+          top.frames[1].scrollBy(0,-(window.innerHeight/5));
+        } else if (top.frames[1].document.getElementById('idStage')) {
+          top.frames[1].document.getElementById('idStage').scrollIntoView({block: 'center'});
+          top.frames[1].scrollBy(0,-(window.innerHeight/5));
+        } else if (top.frames[1].document.getElementById('exStage')) {
+          top.frames[1].document.getElementById('exStage').scrollIntoView({block: 'center'});
+          top.frames[1].scrollBy(0,-(window.innerHeight/5));
+        } else if (top.frames[1].document.getElementById('memStage')) {
+          top.frames[1].document.getElementById('memStage').scrollIntoView({block: 'center'});
+          top.frames[1].scrollBy(0,-(window.innerHeight/5));
+        } else if (top.frames[1].document.getElementById('wbStage')) {
+          top.frames[1].document.getElementById('wbStage').scrollIntoView({block: 'center'});
+          top.frames[1].scrollBy(0,-(window.innerHeight/5));
+        }
+      }
+    };
+  </script>
+  <meta name="robots" content="noindex">
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" bgcolor="#d4d0c8">
+<table cellpadding="0" cellspacing="0" width="100%" border="0" align="center" id="counter">
+  <tr>
+    <td width="50%" style="padding: 4px 0px 4px 16px;" class="testoGrande" id="asmNameTd">full-custom.s</td>
+    <td align="right" width="50%" style="padding: 4px 16px 4px 0px;" class="testoGrande">current cycle: <span id="cycleCount">-</span></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" colspan="2">
+      <table width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+      <td align="center" width="50%" style="padding: 0px 3px 0px 6px;">
+      <a class="link5" style="padding: 2px 5px;" href="javascript:void(0);" onclick="javascript:window.open('pipeTable.php','','width=600,height=400');">EXECUTION TABLE</a>
+      </td>
+      <td align="center" width="50%" style="padding: 0px 6px 0px 3px;">
+      <a class="link5" style="padding: 2px 37px 2px 38px;" href="javascript:void(0);" onclick="javascript:window.open('console.php','','width=600,height=400');">CONSOLE</a>
+      </td>
+      </tr>
+      </table>
+    </td>
+  </tr>
+
+  
+    <tr>
+    <td><img src="../img/layout/x.gif" width="2"></td>
+  </tr>
+    <tr>
+    <td><img src="../img/layout/x.gif" width="2"></td>
+  </tr>
+  
+  <tr>
+    <td><img src="../img/layout/x.gif" width="2"></td>
+  </tr>
+
+  <tr>
+    <td align="center" valign="middle" bgcolor="black" colspan="2">
+    <font size="2" face="arial" color="#00ff00">Empty IF stage<br></font><font size="2" face="arial" color="#00ff00">Empty ID stage<br></font><font size="2" face="arial" color="#00ff00">Empty EX stage<br></font><font size="2" face="arial" color="#00ff00">Empty MEM stage<br></font><font size="2" face="arial" color="#00ff00">Empty WB stage<br></font>    </td>
+  </tr>
+
+</table>
+
+<table cellpadding="0" cellspacing="0" width="100%" border="0" align="center" bgcolor="#7b869a" id="destraTop">
+
+  <tr>
+    <td background="../img/layout/bg_left.gif"><img src="../img/layout/x.gif"></td>
+    <td align="center" width="33%">
+              <table cellpadding="0" cellspacing="0" width="100%" border="0" align="center" bgcolor="#d4d0c8">
+          <tr>
+            <td width="5"><img src="../img/layout/bg_active1.gif"></td>
+            <td valign="middle" align="center" background="../img/layout/bg_active3.gif">
+              <a href="leftPanel.php" class="link3"><b>Instruction<br>Memory</b></a></td>
+            <td width="19" style="background: #7b869a;"><img src="../img/layout/bg_active2.gif"></td>
+          </tr>
+        </table>
+          </td>
+    <td align="center" width="33%" valign="middle">
+              <table cellpadding="0" cellspacing="0" border="0" align="center">
+          <tr>
+            <td valign="middle" align="center">
+              <a href="leftPanel.php?dst=dati" class="link">Data<br>Memory</a></td>
+          </tr>
+        </table>
+          </td>
+    <td align="center" width="33%">
+              <a href="leftPanel.php?dst=registri" class="link">Registers</a>
+          </td>
+  </tr>
+  <tr>
+    <td width="7" bgcolor="white"><img src="../img/layout/x.gif"></td>
+    <td bgcolor="#d4d0c8"><img src="../img/layout/x.gif"></td>
+    <td bgcolor="white"><img src="../img/layout/x.gif"></td>
+    <td bgcolor="white"><img src="../img/layout/x.gif"></td>
+  </tr>
+</table>
+
+
+<div id="memIstr"></div>    <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 0 (0x0)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a0, x0, 1024</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>01000000000000000000010100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">1024</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">10</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">010000000000</font></td>
+                <td width="15%" align="center"><font size="1">00000</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01010</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 4 (0x4)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi t1, x0, 1280</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>01010000000000000000001100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">1280</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">6</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">010100000000</font></td>
+                <td width="15%" align="center"><font size="1">00000</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">00110</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 8 (0x8)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a7, x0, 1280</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>01010000000000000000100010010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">1280</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">17</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">010100000000</font></td>
+                <td width="15%" align="center"><font size="1">00000</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">10001</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 12 (0xc)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>lw a3, 0(a0)</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000001010010011010000011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">10</font></td>
+                <td width="15%" align="center"><font size="1">2</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="20%" align="center"><font size="1">3</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01010</font></td>
+                <td width="15%" align="center"><font size="1">010</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="20%" align="center"><font size="1">0000011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 16 (0x10)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>slli a4, a3, 16</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000001000001101001011100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">16</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">1</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000010000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">001</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 20 (0x14)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>slli a5, a3, 24</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000001100001101001011110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">24</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">1</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000011000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">001</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 24 (0x18)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>srai a5, a5, 24</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>10000001100001111101011110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">24</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000011000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 28 (0x1c)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>srai a6, a4, 24</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>10000001100001110101100000010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">24</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="15%" align="center"><font size="1">16</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000011000</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="15%" align="center"><font size="1">10000</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 32 (0x20)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>slli a4, a3, 8</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000100001101001011100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">8</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">1</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000001000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">001</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 36 (0x24)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>srai a2, a4, 24</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>10000001100001110101011000010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">24</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="15%" align="center"><font size="1">12</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000011000</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="15%" align="center"><font size="1">01100</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 40 (0x28)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>srai a3, a3, 24</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>10000001100001101101011010010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">24</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000011000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 44 (0x2c)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a4, a5, 0</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000001111000011100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 48 (0x30)</b><br>
+            SB-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>bge a5, a6, 56</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000001000001111101010001100011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                                    <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">4</font></td>
+                <td width="15%" align="center"><font size="1">16</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="20%" align="center"><font size="1">99</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000100</font></td>
+                <td width="15%" align="center"><font size="1">10000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="20%" align="center"><font size="1">1100011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                      </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 52 (0x34)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a4, a6, 0</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000010000000011100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">16</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">10000</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 56 (0x38)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a1, a2, 0</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000001100000010110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">12</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">11</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01100</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01011</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 60 (0x3c)</b><br>
+            SB-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>bge a2, a3, 68</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000110101100101010001100011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                                    <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">4</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">12</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="20%" align="center"><font size="1">99</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000100</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">01100</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="20%" align="center"><font size="1">1100011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                      </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 64 (0x40)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a1, a3, 0</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000001101000010110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">11</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01011</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 68 (0x44)</b><br>
+            R-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>min a5, a5, a6</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000001000001111000011110001011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                      <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="20%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">16</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">11</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">0000000</font></td>
+                <td width="15%" align="center"><font size="1">10000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0001011</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">FUNCT7</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                                    </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 72 (0x48)</b><br>
+            R-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>min a2, a2, a3</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000110101100000011000001011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                      <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="20%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">12</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">12</font></td>
+                <td width="20%" align="center"><font size="1">11</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">0000000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">01100</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01100</font></td>
+                <td width="20%" align="center"><font size="1">0001011</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">FUNCT7</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                                    </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 76 (0x4c)</b><br>
+            SB-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>bge a5, a2, 84</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000110001111101010001100011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                                    <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">4</font></td>
+                <td width="15%" align="center"><font size="1">12</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="20%" align="center"><font size="1">99</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000100</font></td>
+                <td width="15%" align="center"><font size="1">01100</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="20%" align="center"><font size="1">1100011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                      </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 80 (0x50)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a5, a2, 0</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000001100000011110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">12</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01100</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 84 (0x54)</b><br>
+            R-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>min a3, a4, a1</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000101101110000011010001011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                      <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="20%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">11</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="20%" align="center"><font size="1">11</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">0000000</font></td>
+                <td width="15%" align="center"><font size="1">01011</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="20%" align="center"><font size="1">0001011</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">FUNCT7</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                                    </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 88 (0x58)</b><br>
+            SB-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>bge a5, a3, 96</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000110101111101010001100011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                                    <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">4</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="20%" align="center"><font size="1">99</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000100</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="20%" align="center"><font size="1">1100011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                      </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 92 (0x5c)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a5, a3, 0</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000001101000011110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">13</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01101</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 96 (0x60)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>andi a5, a5, 255</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00001111111101111111011110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">255</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">7</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000011111111</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">111</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 100 (0x64)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>slli a5, a5, 8</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000100001111001011110010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">8</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">1</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000001000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">001</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 104 (0x68)</b><br>
+            SB-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>bge a4, a1, 112</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000101101110101010001100011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                                    <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">4</font></td>
+                <td width="15%" align="center"><font size="1">11</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="15%" align="center"><font size="1">5</font></td>
+                <td width="20%" align="center"><font size="1">99</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000100</font></td>
+                <td width="15%" align="center"><font size="1">01011</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="15%" align="center"><font size="1">101</font></td>
+                <td width="20%" align="center"><font size="1">1100011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                      </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 108 (0x6c)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a4, a1, 0</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000000001011000011100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">11</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01011</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 112 (0x70)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>andi a4, a4, 255</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00001111111101110111011100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">255</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="15%" align="center"><font size="1">7</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000011111111</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="15%" align="center"><font size="1">111</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 116 (0x74)</b><br>
+            R-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>or a5, a5, a4</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000111001111110011110110011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                      <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="20%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">14</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">6</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="20%" align="center"><font size="1">51</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">0000000</font></td>
+                <td width="15%" align="center"><font size="1">01110</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">110</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="20%" align="center"><font size="1">0110011</font></td>
+              </tr>
+              <tr>
+                <td width="20%" align="center"><font size="1">FUNCT7</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                                    </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 120 (0x78)</b><br>
+            S-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>sw a5, 0(a7)</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000111110001010000000100011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                          <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">15</font></td>
+                <td width="15%" align="center"><font size="1">17</font></td>
+                <td width="15%" align="center"><font size="1">2</font></td>
+                <td width="20%" align="center"><font size="1">35</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000000</font></td>
+                <td width="15%" align="center"><font size="1">01111</font></td>
+                <td width="15%" align="center"><font size="1">10001</font></td>
+                <td width="15%" align="center"><font size="1">010</font></td>
+                <td width="20%" align="center"><font size="1">0100011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 124 (0x7c)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a0, a0, 4</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000010001010000010100010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">4</font></td>
+                <td width="15%" align="center"><font size="1">10</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">10</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000100</font></td>
+                <td width="15%" align="center"><font size="1">01010</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">01010</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 128 (0x80)</b><br>
+            I-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>addi a7, a7, 4</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>00000000010010001000100010010011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">4</font></td>
+                <td width="15%" align="center"><font size="1">17</font></td>
+                <td width="15%" align="center"><font size="1">0</font></td>
+                <td width="15%" align="center"><font size="1">17</font></td>
+                <td width="20%" align="center"><font size="1">19</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">000000000100</font></td>
+                <td width="15%" align="center"><font size="1">10001</font></td>
+                <td width="15%" align="center"><font size="1">000</font></td>
+                <td width="15%" align="center"><font size="1">10001</font></td>
+                <td width="20%" align="center"><font size="1">0010011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="15%" align="center"><font size="1">RD</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                                          </td>
+      </tr>
+    </table>
+        <br>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+
+          <tr>
+        <td width="40%" align="center" valign="middle" bgcolor="white">
+          <font size="1" face="arial">
+            <b>Address 132 (0x84)</b><br>
+            SB-type Instruction:<br>
+          </font>
+          <font face="arial" style="font-size: 16px; display: block; margin-top: 1px; margin-bottom: -1px;">
+            <b>bne t1, a0, 12</b>
+          </font>
+          <font face="arial" style="font-size: 14px;">
+            <b>11111000101000110001010011100011</b>
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td width="60%" bgcolor="#cccccc" valign="top" align="center">
+                                                    <table width="280" cellpadding="2" cellspacing="0" style="border:1px solid #666666">
+              <tr>
+                <td width="35%" align="center"><font size="1">-60</font></td>
+                <td width="15%" align="center"><font size="1">10</font></td>
+                <td width="15%" align="center"><font size="1">6</font></td>
+                <td width="15%" align="center"><font size="1">1</font></td>
+                <td width="20%" align="center"><font size="1">99</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">111111000100</font></td>
+                <td width="15%" align="center"><font size="1">01010</font></td>
+                <td width="15%" align="center"><font size="1">00110</font></td>
+                <td width="15%" align="center"><font size="1">001</font></td>
+                <td width="20%" align="center"><font size="1">1100011</font></td>
+              </tr>
+              <tr>
+                <td width="35%" align="center"><font size="1">IMMEDIATE</font></td>
+                <td width="15%" align="center"><font size="1">RS2</font></td>
+                <td width="15%" align="center"><font size="1">RS1</font></td>
+                <td width="15%" align="center"><font size="1">FUNCT3</font></td>
+                <td width="20%" align="center"><font size="1">OP</font></td>
+              </tr>
+            </table>
+                                      </td>
+      </tr>
+    </table>
+    
+
+</body>
+</html>
+

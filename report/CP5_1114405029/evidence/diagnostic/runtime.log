@@ -1,0 +1,56 @@
+﻿**********************
+Windows PowerShell 轉譯開始
+開始時間: 20261204200444
+使用者名稱: [local-account]
+RunAs 使用者: [local-account]
+設定名稱: 
+電腦: [local-host] (Microsoft Windows NT 10.0.26200.0)
+主應用程式: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+處理序識別碼: 21160
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已啟動轉譯，輸出檔為 <workspace>/runtime.log
+Successfully copied 3.51kB (transferred 5.12kB) to <workspace>/run-20261204-200444-688
+0872\build\init.original.php
+
+[+] Building 0.9s (7/7) FINISHED                                                                   docker:[local-host]
+ => [internal] load build definition from Dockerfile                                                               0.1s
+ => => transferring dockerfile: 106B                                                                               0.0s
+ => [internal] load metadata for docker.io/library/webrisc-v-app:latest                                            0.1s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [internal] load build context                                                                                  0.1s
+ => => transferring context: 3.55kB                                                                                0.0s
+ => [1/2] FROM docker.io/library/webrisc-v-app:latest@sha256:2a498bfbd721dfd971b406dc33abdc4513fa69c3d40fc07d9bf5  0.2s
+ => => resolve docker.io/library/webrisc-v-app:latest@sha256:2a498bfbd721dfd971b406dc33abdc4513fa69c3d40fc07d9bf5  0.0s
+ => [2/2] COPY init.php /var/www/html/src/init.php                                                                 0.0s
+ => exporting to image                                                                                             0.3s
+ => => exporting layers                                                                                            0.1s
+ => => exporting manifest sha256:cb61a0b1c27601b66faade1ece90055b8ff1a39aa0df79a13e741fc1c75297f6                  0.0s
+ => => exporting config sha256:eefcc76fe984d23498765273e88b8ab98730547b7c9b1a61ff572d9c544e6442                    0.0s
+ => => exporting attestation manifest sha256:00b9e3d0219bf2176941ce67552f41653c8b0d8f8f164927d06ce3d11c166e15      0.0s
+ => => exporting manifest list sha256:bedfc57641a210f150c5a70ecd046a980c67a3c03d288372644c1aec50c50491             0.0s
+ => => naming to docker.io/library/cp5-webriscv-diagnostic:1003457ac1a3                                            0.0s
+ => => unpacking to docker.io/library/cp5-webriscv-diagnostic:1003457ac1a3                                         0.0s
+
+ctBranchRes': 'flush'}, 'program_SHA256': 'cff755a4adf2f990c155ff317e2ee29440f894ceb0b08229eba4b93c9c48af20'}
+Equivalent: segment
+full-baseline {'cycles': 2433, 'retired': 1991, 'CPI': 1.2219989954796584, 'IPC': 0.8183312782572956, 'non_retirement': 442, 'last_W'
+: (2433, 'bne t1, a0, -272'), 'verified_outputs': 64, 'settings': {'selectArch': 'rv32im', 'selectForwarding': 'forwarding_true', 'se
+lectBranchRes': 'flush'}, 'program_SHA256': 'f0ec1ad6d6f513398db4a0470205ce52218d2e2af81aa710e6a8e9a492b0e861'}
+full-custom {'cycles': 2246, 'retired': 1838, 'CPI': 1.221980413492927, 'IPC': 0.8183437221727515, 'non_retirement': 408, 'last_W': (
+2246, 'bne t1, a0, -240'), 'verified_outputs': 64, 'settings': {'selectArch': 'rv32im', 'selectForwarding': 'forwarding_true', 'selec
+tBranchRes': 'flush'}, 'program_SHA256': 'bb021231e5baf9e641f98f109aa19fbca34567f59c805855605de3a31be2e0c8'}
+{'cycles': 187, 'retired': 153, 'CPI': 1.8581986731325273e-05, 'non_retirement': 34, 'speedup': 1.083259127337489, 'cycle_reduction_p
+ct': 7.685984381422113, 'retired_reduction_pct': 7.684580612757409, 'IPC_gain': 1.2443915455961907e-05}
+**********************
+Windows PowerShell 轉譯結束
+結束時間: 20261204200823
+**********************

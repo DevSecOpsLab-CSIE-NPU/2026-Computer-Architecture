@@ -1,0 +1,149 @@
+{
+  "calibration-2000": {
+    "cycles": 56,
+    "retired": 33,
+    "CPI": 1.696969696969697,
+    "IPC": 0.5892857142857143,
+    "non_retirement": 23,
+    "last_W": [
+      56,
+      "addi a2, a0, 5"
+    ],
+    "opcodes": {
+      "addi": 23,
+      "bne": 10
+    },
+    "first_loop_W": null,
+    "fetched_only": 9
+  },
+  "calibration-4096": {
+    "cycles": 56,
+    "retired": 33,
+    "CPI": 1.696969696969697,
+    "IPC": 0.5892857142857143,
+    "non_retirement": 23,
+    "last_W": [
+      56,
+      "addi a2, a0, 5"
+    ],
+    "opcodes": {
+      "addi": 23,
+      "bne": 10
+    },
+    "first_loop_W": null,
+    "fetched_only": 9
+  },
+  "segment-2000": {
+    "cycles": 1126,
+    "retired": 915,
+    "CPI": 1.2306010928961748,
+    "IPC": 0.8126110124333925,
+    "non_retirement": 211,
+    "last_W": [
+      1126,
+      "bne t1, a0, -240"
+    ],
+    "opcodes": {
+      "addi": 211,
+      "lw": 32,
+      "slli": 128,
+      "srai": 128,
+      "bge": 160,
+      "min": 96,
+      "andi": 64,
+      "or": 32,
+      "sw": 32,
+      "bne": 32
+    },
+    "first_loop_W": null,
+    "fetched_only": 80,
+    "verified_outputs": 32
+  },
+  "segment-4096": {
+    "cycles": 1126,
+    "retired": 915,
+    "CPI": 1.2306010928961748,
+    "IPC": 0.8126110124333925,
+    "non_retirement": 211,
+    "last_W": [
+      1126,
+      "bne t1, a0, -240"
+    ],
+    "opcodes": {
+      "addi": 211,
+      "lw": 32,
+      "slli": 128,
+      "srai": 128,
+      "bge": 160,
+      "min": 96,
+      "andi": 64,
+      "or": 32,
+      "sw": 32,
+      "bne": 32
+    },
+    "first_loop_W": null,
+    "fetched_only": 80,
+    "verified_outputs": 32
+  },
+  "full-baseline": {
+    "cycles": 2433,
+    "retired": 1991,
+    "CPI": 1.2219989954796584,
+    "IPC": 0.8183312782572956,
+    "non_retirement": 442,
+    "last_W": [
+      2433,
+      "bne t1, a0, -272"
+    ],
+    "opcodes": {
+      "addi": 583,
+      "lw": 64,
+      "slli": 256,
+      "srai": 256,
+      "bge": 512,
+      "andi": 128,
+      "or": 64,
+      "sw": 64,
+      "bne": 64
+    },
+    "first_loop_W": 45,
+    "fetched_only": 252,
+    "verified_outputs": 64
+  },
+  "full-custom": {
+    "cycles": 2246,
+    "retired": 1838,
+    "CPI": 1.221980413492927,
+    "IPC": 0.8183437221727515,
+    "non_retirement": 408,
+    "last_W": [
+      2246,
+      "bne t1, a0, -240"
+    ],
+    "opcodes": {
+      "addi": 430,
+      "lw": 64,
+      "slli": 256,
+      "srai": 256,
+      "bge": 320,
+      "min": 192,
+      "andi": 128,
+      "or": 64,
+      "sw": 64,
+      "bne": 64
+    },
+    "first_loop_W": 41,
+    "fetched_only": 149,
+    "verified_outputs": 64
+  },
+  "difference": {
+    "cycles": 187,
+    "retired": 153,
+    "non_retirement": 34,
+    "CPI_change": -1.8581986731325273e-05,
+    "IPC_gain": 1.2443915455961907e-05,
+    "cycle_reduction_pct": 7.685984381422117,
+    "retired_reduction_pct": 7.684580612757408,
+    "speedup": 1.083259127337489
+  }
+}

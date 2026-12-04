@@ -1,0 +1,76 @@
+[
+  {
+    "test": "rv32i-regression",
+    "expected": {
+      "a0": -4,
+      "a1": 7,
+      "a2": 3,
+      "a3": -11,
+      "a4": 1,
+      "a5": 5,
+      "a6": -11,
+      "a7": 19,
+      "t0": 5
+    },
+    "actual_bits": {
+      "a0": 4294967292,
+      "a1": 7,
+      "a2": 3,
+      "a3": 4294967285,
+      "a4": 1,
+      "a5": 5,
+      "a6": 4294967285,
+      "a7": 19,
+      "t0": 5
+    }
+  },
+  {
+    "test": "personal-baseline",
+    "verified_words": 32
+  },
+  {
+    "test": "edge-baseline",
+    "verified_words": 64
+  },
+  {
+    "test": "register-cases",
+    "expected": {
+      "x0": 0,
+      "a0": -9,
+      "a1": -9,
+      "a2": -9,
+      "a3": -9,
+      "a4": 0,
+      "a5": 3,
+      "a6": -6,
+      "a7": 12,
+      "t3": 1,
+      "t4": 7
+    },
+    "actual_bits": {
+      "x0": 0,
+      "a0": 4294967287,
+      "a1": 4294967287,
+      "a2": 4294967287,
+      "a3": 4294967287,
+      "a4": 0,
+      "a5": 3,
+      "a6": 4294967290,
+      "a7": 12,
+      "t3": 1,
+      "t4": 7
+    }
+  },
+  {
+    "test": "personal-custom",
+    "verified_words": 32
+  },
+  {
+    "test": "edge-custom",
+    "verified_words": 64
+  },
+  {
+    "test": "reject-threshold",
+    "rejected": true
+  }
+]

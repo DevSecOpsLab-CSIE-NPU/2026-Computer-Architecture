@@ -1,0 +1,29 @@
+--- top2-web-64.s
++++ top2-min-64.s
+@@ -97,23 +97,15 @@
+ pc_48:
+     addi a1, a3, 0
+ pc_4c:
+-    bge a6, a5, pc_54
+-pc_50:
+-    addi a5, a6, 0
++    min a5, a5, a6
+ pc_54:
+-    bge a3, a2, pc_5c
+-pc_58:
+-    addi a2, a3, 0
++    min a2, a2, a3
+ pc_5c:
+     bge a5, a2, pc_64
+ pc_60:
+     addi a5, a2, 0
+ pc_64:
+-    addi a3, a4, 0
+-pc_68:
+-    bge a1, a4, pc_70
+-pc_6c:
+-    addi a3, a1, 0
++    min a3, a4, a1
+ pc_70:
+     bge a5, a3, pc_78
+ pc_74:

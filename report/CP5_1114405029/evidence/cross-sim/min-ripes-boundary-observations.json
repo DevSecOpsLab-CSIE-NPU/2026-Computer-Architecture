@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Taipei",
+  "simulator": "Ripes 2.2.6",
+  "model": "RV32_5S (RV32I)",
+  "elf": "min-ripes-gui.elf",
+  "procedure": "Reloaded original ELF and reproduced 378/246; stepped backward to 372/242, then forward one cycle per observation. Values read from Windows accessibility control tree, with raw window screenshots.",
+  "samples": [
+    {
+      "cycle": 372,
+      "retired": 242,
+      "gui_cpi": "1.54",
+      "gui_ipc": "0.651",
+      "screenshot": "min-ripes-cycle-372.jpg",
+      "accessibility": [
+        "136 group (群組) (settable, string) Execution info",
+        "137 text field (編輯) Execution info Value: 242",
+        "138 text (文字) CPI:",
+        "139 text field (編輯) Execution info Value: 1.54",
+        "140 text (文字) IPC:",
+        "141 text (文字) Instrs. retired:",
+        "142 text field (編輯) Execution info Value: 372",
+        "143 text field (編輯) Execution info Value: 0.651",
+        "144 text (文字) Cycles:",
+        "146 text field (編輯) Execution info Value: -54.61 mHz"
+      ]
+    },
+    {
+      "cycle": 373,
+      "retired": 243,
+      "gui_cpi": "1.53",
+      "gui_ipc": "0.651",
+      "screenshot": "min-ripes-cycle-373.jpg",
+      "accessibility": [
+        "136 group (群組) (settable, string) Execution info",
+        "137 text field (編輯) Execution info Value: 243",
+        "138 text (文字) CPI:",
+        "139 text field (編輯) Execution info Value: 1.53",
+        "140 text (文字) IPC:",
+        "141 text (文字) Instrs. retired:",
+        "142 text field (編輯) Execution info Value: 373",
+        "143 text field (編輯) Execution info Value: 0.651",
+        "144 text (文字) Cycles:",
+        "146 text field (編輯) Execution info Value: 93.01 µHz"
+      ]
+    },
+    {
+      "cycle": 374,
+      "retired": 244,
+      "gui_cpi": "1.53",
+      "gui_ipc": "0.652",
+      "screenshot": "min-ripes-cycle-374.jpg",
+      "accessibility": [
+        "136 group (群組) (settable, string) Execution info",
+        "137 text field (編輯) Execution info Value: 244",
+        "138 text (文字) CPI:",
+        "139 text field (編輯) Execution info Value: 1.53",
+        "140 text (文字) IPC:",
+        "141 text (文字) Instrs. retired:",
+        "142 text field (編輯) Execution info Value: 374",
+        "143 text field (編輯) Execution info Value: 0.652",
+        "144 text (文字) Cycles:",
+        "146 text field (編輯) Execution info Value: 315.36 mHz"
+      ]
+    }
+  ]
+}

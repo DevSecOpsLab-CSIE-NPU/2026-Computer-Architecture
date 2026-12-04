@@ -1,0 +1,18 @@
+{
+  "cycles": 1126,
+  "retired": 915,
+  "CPI": 1.2306010928961748,
+  "IPC": 0.8126110124333925,
+  "non_retirement": 211,
+  "last_W": [
+    1126,
+    "bne t1, a0, -240"
+  ],
+  "verified_outputs": 32,
+  "settings": {
+    "selectArch": "rv32im",
+    "selectForwarding": "forwarding_true",
+    "selectBranchRes": "flush"
+  },
+  "program_SHA256": "cff755a4adf2f990c155ff317e2ee29440f894ceb0b08229eba4b93c9c48af20"
+}

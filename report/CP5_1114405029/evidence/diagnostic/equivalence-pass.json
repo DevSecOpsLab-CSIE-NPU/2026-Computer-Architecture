@@ -1,0 +1,11 @@
+{
+  "calibration": [
+    56,
+    33
+  ],
+  "segment": [
+    1126,
+    915
+  ],
+  "comparison": "Full pipeline events, W, registers, all writable memory, settings and program SHA-256 identical"
+}
