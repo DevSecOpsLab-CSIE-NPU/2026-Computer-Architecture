@@ -1,0 +1,8 @@
+{
+  "official_input_words": 64,
+  "matched": 64,
+  "edge_vectors": 2401,
+  "baseline_functional_instruction_count": 1991,
+  "custom_functional_instruction_count": 1838,
+  "timing_model": false
+}

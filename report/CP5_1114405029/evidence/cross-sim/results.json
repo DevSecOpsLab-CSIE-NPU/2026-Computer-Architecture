@@ -1,0 +1,25 @@
+{
+  "ripes_min": {
+    "cycles": 378,
+    "# instructions retired": 246,
+    "CPI": 1.5365853658536586,
+    "IPC": 0.6507936507936508
+  },
+  "top2_web_full": null,
+  "top2_web_chunk_0": {
+    "cycles": 1223,
+    "retired": 996,
+    "cpi": 1.2279116465863453,
+    "ipc": 0.8143908421913328,
+    "passed": 32,
+    "words": 32
+  },
+  "top2_web_chunk_32": {
+    "cycles": 1216,
+    "retired": 998,
+    "cpi": 1.218436873747495,
+    "ipc": 0.8207236842105263,
+    "passed": 32,
+    "words": 32
+  }
+}

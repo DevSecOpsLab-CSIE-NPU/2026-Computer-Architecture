@@ -1,0 +1,37 @@
+{
+  "elf_sha256": "29058d04a5826d437a14a2e94f7c7c3163c6c74ae074f3e72e8f5418c3a26b4e",
+  "web_body_machine_words_matched": 11,
+  "personal_outputs_verified": 32,
+  "retired_body": 243,
+  "retired_exit": 3,
+  "last_body_pc": "0x28",
+  "last_body_instruction": "bne t0,t2,loop",
+  "exit_pcs": [
+    "0x2c",
+    "0x30",
+    "0x34"
+  ],
+  "body_cycles": 373,
+  "body_cpi": 1.5349794238683128,
+  "body_ipc": 0.6514745308310992,
+  "web_body_cycles": 358,
+  "ripes_minus_web_body_cycles": 15,
+  "ripes_non_retirement_cycles": 130,
+  "web_non_retirement_cycles": 115,
+  "retirement_counts_by_pc": {
+    "0x0": 1,
+    "0x4": 1,
+    "0x8": 1,
+    "0xc": 32,
+    "0x10": 32,
+    "0x14": 32,
+    "0x1c": 32,
+    "0x20": 32,
+    "0x24": 32,
+    "0x28": 32,
+    "0x18": 16,
+    "0x2c": 1,
+    "0x30": 1,
+    "0x34": 1
+  }
+}

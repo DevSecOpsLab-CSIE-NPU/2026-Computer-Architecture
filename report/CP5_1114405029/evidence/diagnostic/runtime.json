@@ -1,0 +1,10 @@
+{
+    "maxCycle":  4096,
+    "original_image":  "sha256:2a498bfbd721dfd971b406dc33abdc4513fa69c3d40fc07d9bf51142a4ac667b",
+    "functions_sha256":  "e3ab7e25847dde55412161077ffdfe4970f0a442c700f5838eea4354d2f4c246",
+    "url":  "http://127.0.0.1:6573/",
+    "diagnostic_image":  "sha256:bedfc57641a210f150c5a70ecd046a980c67a3c03d288372644c1aec50c50491",
+    "port":  "6573",
+    "container":  "b23bf93f956da161e816eab537d56601f79ca3ec42d18f78235d59ee9fa015da",
+    "tag":  "cp5-webriscv-diagnostic:1003457ac1a3"
+}

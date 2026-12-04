@@ -1,0 +1,7 @@
+PASS rv32i-regression: 9 register checks
+PASS personal-baseline: 32 memory words
+PASS edge-baseline: 64 memory words
+PASS register-cases: 11 register checks
+PASS personal-custom: 32 memory words
+PASS edge-custom: 64 memory words
+PASS colliding THRESHOLD mnemonic rejected

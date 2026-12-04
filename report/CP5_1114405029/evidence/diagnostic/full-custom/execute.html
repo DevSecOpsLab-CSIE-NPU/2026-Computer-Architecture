@@ -1,0 +1,545 @@
+<html>
+<head>
+  <title>WebRISC-V - RISC-V PIPELINED DATAPATH SIMULATION ONLINE</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <link href="../css/main.css" rel="stylesheet" type="text/css">
+  <link href="../css/schema.css" rel="stylesheet" type="text/css">
+  <script language='JavaScript' type='text/JavaScript' src="../js/schema.js"></script>
+    <script language='JavaScript' type='text/JavaScript'>
+    window.onload = function() {
+      //RELOAD LEFT PANEL
+      var rFrame=top.frames[1];
+      if (rFrame)
+        rFrame.document.location.reload();
+      //SET/UNSET POPUPS
+      if (top.frames[0]) {
+        if (top.frames[0].document.getElementById('toggleHover') && top.frames[0].document.getElementById('toggleHover').checked) {
+          top.frames[2].popup_set();
+        }
+        else {
+          top.frames[2].popup_unset();
+        }
+      }
+    };
+  </script>
+    <meta name="robots" content="noindex">
+</head>
+<body id="schemaBody">
+<div>
+  <table cellpadding="0" cellspacing="0" style="position: absolute; left: 1px; top: 0px; width: 1196px; height: 20px; font-family: monospace; font-weight: bold; background: white; border: 1px solid;">
+    <tr>
+      <td id="ifLabel" align="center" style="width: 16%; border-right: 1px solid;">-</td>
+      <td style="min-width: 1px;"></td>
+      <td id="idLabel" align="center" style="width: 29%; border-left: 1px solid; border-right: 1px solid;">-</td>
+      <td style="min-width: 1px;"></td>
+      <td id="exLabel" align="center" style="width: 27%; border-left: 1px solid; border-right: 1px solid;">-</td>
+      <td style="min-width: 1px;"></td>
+      <td  id="memLabel"align="center" style="width: 14%; border-left: 1px solid; border-right: 1px solid;">-</td>
+      <td style="min-width: 1px;"></td>
+      <td id="wbLabel" align="center" style="width: 14%; border-left: 1px solid;">-</td>
+    </tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento and">
+    <tr><td valign="middle" align="center"><font size="1">AND</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento if_mux">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento if_som">
+    <tr><td valign="middle" align="center"><font size="1">+</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="pc">
+    <tr><td valign="middle" align="center" bgcolor="pink"><font size="1">PC</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento istruzioni">
+    <tr><td valign="top" align="center">
+        <font size="1"><b>INSTR<br>MEMORY</b>
+          <div align="left" style="position:absolute; top:42%;">ADDRESS</div>
+          <div align="right" style="position:absolute; right:1%; top:60%;">READ<br>INSTR</div>
+        </font>
+      </td></tr>
+  </table>
+
+  <div align="center" class="if_id if_id_latch">
+  <font size="1">IF/ID</font>
+  <table style="width:37px; height:282px;" cellpadding="0" cellspacing="0" border="0" bgcolor="red">
+    <tr>
+      <td><img src="../img/layout/x.gif"></td>
+    </tr>
+  </table>
+  </div>
+
+  <table cellpadding="0" cellspacing="0" class="elemento criticita">
+    <tr><td valign="middle" align="center">
+        <font size="1">HAZARD DETECTION UNIT<br></font>
+      </td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento controllo">
+    <tr><td valign="middle" align="center">
+        <font size="1">CONTROL<BR>UNIT<br></font>
+      </td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento immgen">
+    <tr><td valign="middle" align="center">
+        <font size="1">IMM<br>GEN<br></font>
+      </td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento sl1">
+    <tr><td valign="middle" align="center"><font size="1">SHIFT<br>LEFT 1</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento id_som1">
+    <tr><td valign="middle" align="center"><font size="1">+</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento id_som2">
+    <tr><td valign="middle" align="center"><font size="1">+</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento registri">
+    <tr><td valign="top" align="center">
+        <font size="1">
+          <div align="left" style="position:absolute; top:6%;">READ REG 1</div>
+          <div align="left" style="position:absolute; top:16%;">READ REG 2</div>
+          <div align="right" style="position:absolute; right:1%; top:32%;">READ DATA 1</div>
+          <div align="right" style="position:absolute; right:1%; top:42%;">READ DATA 2</div>
+          <div align="center" style="position:absolute; left:15%; top:61%;"><b>REGISTERS</b></div>
+          <div align="left" style="position:absolute; top:77%;">WRITE REG</div>
+          <div align="left" style="position:absolute; top:87%;">WRITE DATA</div>
+        </font>
+      </td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento or">
+    <tr><td valign="middle" align="center"><font size="1">OR</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento id_mux1">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento id_mux2">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento branch_cmp">
+    <tr><td valign="middle" align="center"><font size="1">BRANCH CMP</font></td></tr>
+  </table>
+
+  <div align="center" class="id_ex id_ex_latch">
+    <font size="1">ID/EX</font>
+    <table style="width:37px; height:35px;" cellpadding="0" cellspacing="0" border="0" background="../img/layout/bg_ID_EX.gif">
+      <tr>
+        <td valign="middle" align="center">
+          <font size="1">WB
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor="#666666" style="height: 5px"><img src="../img/layout/x.gif" width="1" height="1"></td></tr>
+    </table>
+    <table style="width:37px; height:35px;" cellpadding="0" cellspacing="0" border="0" background="../img/layout/bg_ID_EX.gif">
+      <tr>
+        <td valign="middle" align="center">
+          <font size="1">M
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor="#666666" style="height: 5px"><img src="../img/layout/x.gif" width="1" height="1"></td></tr>
+    </table>
+    <table style="width:37px; height:35px;" cellpadding="0" cellspacing="0" border="0" background="../img/layout/bg_ID_EX.gif">
+      <tr>
+        <td valign="middle" align="center">
+          <font size="1">EX
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor="#666666" style="height: 5px"><img src="../img/layout/x.gif" width="1" height="1"></td></tr>
+    </table>
+    <table style="width:37px; height:295px;" cellpadding="0" cellspacing="0" border="0" bgcolor="yellow">
+      <tr>
+        <td><img src="../img/layout/x.gif"></td>
+      </tr>
+    </table>
+  </div>
+
+  <span class="csr_label">CSR UNIT</span>
+  <table cellpadding="0" cellspacing="0" class="elemento cause">
+    <tr><td valign="middle" align="center"><font size="1">SCAUSE</font></td></tr>
+  </table>
+  <table cellpadding="0" cellspacing="0" class="elemento epc">
+    <tr><td valign="middle" align="center"><font size="1">SEPC</font></td></tr>
+  </table>
+  <span style="position:absolute; left:640px; top:225px; font-size:20px;">...</span>
+
+      <table cellpadding="0" cellspacing="0" class="elemento ex_mux3">
+      <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" class="elemento ex_mux4">
+      <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" class="elemento forward_alu">
+      <tr>
+        <td valign="middle" align="center">
+          <font size="1">FORWARDING UNIT ALU</font>
+        </td>
+      </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" class="elemento forward_branch">
+      <tr><td valign="middle" align="center"><font size="1">FORWARDING UNIT BRANCH</font></td></tr>
+    </table>
+  
+  <table cellpadding="0" cellspacing="0" class="elemento ex_mux5">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento ex_mux6">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento ex_mux1">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento ex_mux2">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento alu">
+    <tr><td valign="middle" align="center"><font size="1"><b>ALU</b></font></td></tr>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" class="elemento controlloalu">
+    <tr><td valign="middle" align="center">
+        <font size="1">ALU<br>CONTROL<br>UNIT</font></td></tr>
+  </table>
+
+  <div align="center" class="ex_mem ex_mem_latch">
+    <font size="1">EX/MEM</font>
+    <table style="width:37px; height:35px;" cellpadding="0" cellspacing="0" border="0" background="../img/layout/bg_EX_MEM.gif">
+      <tr>
+        <td valign="middle" align="center">
+          <font size="1">WB
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor="#666666" style="height: 5px"><img src="../img/layout/x.gif" width="1" height="1"></td></tr>
+    </table>
+    <table style="width:37px; height:35px;" cellpadding="0" cellspacing="0" border="0" background="../img/layout/bg_EX_MEM.gif">
+      <tr>
+        <td valign="middle" align="center">
+          <font size="1">M
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor="#666666" style="height: 5px"><img src="../img/layout/x.gif" width="1" height="1"></td></tr>
+    </table>
+    <table style="width:37px; height:295px;" cellpadding="0" cellspacing="0" border="0" bgcolor="blue">
+      <tr>
+        <td><img src="../img/layout/x.gif"></td>
+      </tr>
+    </table>
+  </div>
+
+  <table cellpadding="0" cellspacing="0" class="elemento memdati">
+    <tr><td valign="top" align="center">
+      <font size="1"><b>DATA<br>MEMORY</b>
+        <div align="left" style="position:absolute; top:43%;">ADDRESS</div>
+        <div align="right" style="position:absolute; right:1%; top:65%;">READ<br>DATA</div>
+        <div align="left" style="position:absolute; top:85%;">WRITE DATA</div>
+      </font>
+    </td></tr>
+  </table>
+
+  <div align="center" class="mem_wb mem_wb_latch">
+    <font size="1">MEM/WB</font>
+    <table style="width:37px; height:35px;" cellpadding="0" cellspacing="0" border="0" background="../img/layout/bg_MEM_WB.gif">
+      <tr>
+        <td valign="middle" align="center">
+          <font size="1">WB
+          </font>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor="#666666" style="height: 5px"><img src="../img/layout/x.gif" width="1" height="1"></td></tr>
+    </table>
+    <table style="width:37px; height:300px;" cellpadding="0" cellspacing="0" border="0" bgcolor="green">
+      <tr>
+        <td><img src="../img/layout/x.gif"></td>
+      </tr>
+    </table>
+  </div>
+
+  <table cellpadding="0" cellspacing="0" class="elemento wb_mux">
+    <tr><td valign="middle" align="center"><font size="1">M<br>U<br>X</font></td></tr>
+  </table>
+
+        <div class="datapath">
+        <img src="../img/content/data_signals_forwarding.gif">
+      </div>
+            <div class="ctrlpath">
+        <img src="../img/content/control_signals_forwarding.gif">
+      </div>
+      
+  <!--#### LINK TO ELEMENTS-->
+  <div style="z-index:2" class="istruzioni">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=istruzioni&PC=152&istr=00000000000000000000000000000000','','width=450,height=300');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="INSTRUCTION MEMORY">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="if_som">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=if_som&newPC=152&PCpiu4=156','','width=300,height=180');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ADDER 1">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="if_mux">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=if_mux&newPC=156&PCpiu4=156&salto=148&ctrl1=0&ctrl2=0','','width=440,height=315');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="INSTRUCTION FETCH MULTIPLEXER">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="and">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=and&ctrl1=1&ctrl2=0&ris=0','','width=300,height=260');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="LOGIC AND">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="pc">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=pc&newPC=156&PC=152&ctrl=0','','width=300,height=220');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="PROGRAM COUNTER">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="criticita">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=criticita&rl1=0&rl2=0&stallo=0&id_mem=00000&ex_mem=00000&wb=00&id_rd=0&ex_rd=0','','width=400,height=295');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="HAZARD DETECTION UNIT">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="controllo">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=controllo&istr=0000000000&salta=0&ecc=0&wb=00&mem=00000&ex=000000&if_scarta=0&id_scarta=0&ex_scarta=0&isbranch=0&isjalr=0','','width=450,height=280');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="CONTROL UNIT">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="id_mux1">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=id_mux1&ctrl=0&wb=00&mem=00000&ex=000000&wb2=00&mem2=00000&ex2=000000','','width=360,height=250');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="INSTRUCTION DECODE MULTIPLEXER">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="or">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=or&stallo=0&id_scarta=0','','width=300,height=265');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="LOGIC OR">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="registri">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=registri&DL1=0&DL2=0&RL1=0&RL2=0&RW=0&WBdata=0&RegWrite=0','','width=420,height=365');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="32 REGISTERS (32-BIT)">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="branch_cmp">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=branch_cmp&data1=0&data2=0&aludata=0&memdata=195295306&isbranch=0&funct3=0&mux1=00&mux2=00&out=1','','width=400,height=305');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EQUAL">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="immgen">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=immgen&dato=00000000000000000000000000000000&esteso=0','','width=420,height=220');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="IMMEDIATE GENERATOR INSTRUCTION TO XLEN BITS">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="cause">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=cause','','width=300,height=120');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="CAUSE">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="epc">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=epc','','width=300,height=120');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EPC">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="ex_mux1">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=ex_mux1&dato=00&ex_scarta=0','','width=350,height=225');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EXECUTE MULTIPLEXER 1">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="ex_mux5">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=ex_mux5&op1=0&op2=144&ris=0&ctrl=00','','width=400,height=225');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EXECUTE MULTIPLEXER 5">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="ex_mux6">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=ex_mux6&op1=0&op2=0&ris=0&ctrl=00','','width=400,height=225');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EXECUTE MULTIPLEXER 6">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="id_mux2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=id_mux2&op1=148&op2=0&ris=148&ctrl=0','','width=380,height=215');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EXECUTE MULTIPLEXER 5">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="ex_mux2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=ex_mux2&dato=00000&ex_scarta=0','','width=350,height=250');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EXECUTE MULTIPLEXER 2">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="alu">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=alu&valore1=0&valore2=0&ris=0&ctrl=00010','','width=350,height=270');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ARITHMETIC LOGIC UNIT">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="controlloalu">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=controlloalu&funct=000000&aluOp=00&ctrl=00010','','width=350,height=200');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ALU CONTROL UNIT">
+    </a>
+  </div>
+
+      <div style="z-index:2" class="ex_mux3">
+      <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=ex_mux3&DL1=0&mem_wb=0&ex_mem=0&ctrl=00&ris=0','','width=420,height=250');">
+      <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EXECUTE MULTIPLEXER 3">
+      </a>
+    </div>
+
+    <div style="z-index:2" class="ex_mux4">
+      <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=ex_mux4&DL1=0&mem_wb=0&ex_mem=0&ctrl=00&ris=0','','width=420,height=250');">
+      <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EXECUTE MULTIPLEXER 4">
+      </a>
+    </div>
+
+    <div style="z-index:2" class="forward_alu">
+      <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=forward_alu&rs1=0&rs2=0&mux1=00&mux2=00&regW1=0&regW2=0&mem1=0&mem2=0','','width=450,height=330');">
+      <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="FORWARDING UNIT ALU">
+      </a>
+    </div>
+
+    <div style="z-index:2" class="forward_branch">
+      <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=forward_branch&rs1=0&rs2=0&rd=0&regwr=0&memreg=0&mux1=00&mux2=00','','width=450,height=330');">
+      <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="FORWARDING UNIT BRANCH">
+      </a>
+    </div>
+  
+  <div style="z-index:2" class="memdati">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=memdati&memW=0&memR=0&ind=0&DS=0&DL=195295306','','width=350,height=365');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="DATA MEMORY">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="wb_mux">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=wb_mux&DL=195295306&DC=0&ctrl=0&WBdata=0','','width=400,height=225');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="WRITE BACK MULTIPLEXER">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="id_som1">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=id_som1&ifidPC=148&immsl=0&output=148','','width=300,height=180');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ADDER 2">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="id_som2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=id_som2&imm=0&rs1=0&output=0','','width=300,height=180');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ADDER 3">
+    </a>
+  </div>
+
+  <div style="z-index:2" class="sl1">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=sl1&input=00000000000000000000000000000000&output=00000000000000000000000000000000','','width=400,height=190');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="SHIFT LEFT 1">
+    </a>
+  </div>
+
+
+  <!--#### REGISTRI DELLA PIPELINE-->
+
+  <div class="if_id if_id_latch" style="width:40px; height:293px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=ifid','','width=350,height=110');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="IF/ID LATCHES">
+    </a>
+  </div>
+
+  <div class="id_ex id_ex_latch" style="width:40px; height:412px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=idex','','width=350,height=110');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ID/EX LATCHES">
+    </a>
+  </div>
+
+  <div class="ex_mem ex_mem_latch" style="width:40px; height:376px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=exmem','','width=350,height=110');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EX/MEM LATCHES">
+    </a>
+  </div>
+
+  <div class="mem_wb mem_wb_latch" style="width:40px; height:346px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=memwb','','width=350,height=110');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="MEM/WB LATCHES">
+    </a>
+  </div>
+
+  <div class="id_ex id_ex_wb" style="width:40px; height:35px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=idexwb&dataIn=00&dataOut=00','','width=290,height=165');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ID/EX.WB REGISTER">
+    </a>
+  </div>
+
+  <div class="id_ex id_ex_mem" style="width:40px; height:35px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=idexmem&dataIn=00000&dataOut=00000','','width=290,height=170');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ID/EX.MEM REGISTER">
+    </a>
+  </div>
+
+  <div class="id_ex id_ex_ex" style="width:40px; height:35px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=idexex&dataIn=000000&dataOut=000000','','width=290,height=165');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="ID/EX.EX REGISTER">
+    </a>
+  </div>
+
+  <div class="ex_mem ex_mem_wb" style="width:40px; height:35px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=exmemwb&dataIn=00&dataOut=00','','width=290,height=165');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EX/MEM.WB REGISTER">
+    </a>
+  </div>
+
+  <div class="ex_mem ex_mem_mem" style="width:40px; height:35px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=exmemmem&dataIn=00000&dataOut=00000','','width=290,height=170');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="EX/MEM.MEM REGISTER">
+    </a>
+  </div>
+
+  <div class="mem_wb mem_wb_wb" style="width:40px; height:35px; z-index:2">
+    <a href="javascript:void(0);" onclick="javascript:window.open('elements.php?el=memwbwb&dataIn=00&dataOut=00','','width=290,height=165');">
+    <img src="../img/layout/x.gif" width="100%" height="100%" border="0" alt="MEM/WB.WB REGISTER">
+    </a>
+  </div>
+</div>
+</body>
+</html>
+

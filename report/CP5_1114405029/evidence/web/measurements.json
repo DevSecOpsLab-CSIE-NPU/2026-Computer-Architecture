@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "architecture": "RV32IM",
+    "forwarding": "Activated",
+    "branch_handling": "Flush Instruction"
+  },
+  "baseline": {
+    "cycles": 358,
+    "retired": 243,
+    "cpi": 1.4732510288065843,
+    "ipc": 0.6787709497206704,
+    "last_w": [
+      358,
+      "bne t0, t2, -56"
+    ],
+    "min_instructions": 0,
+    "independent_retired": 243,
+    "verified_output_words": 32,
+    "registers": {
+      "x0": 0,
+      "t0": 1280,
+      "t1": 1408,
+      "t2": 1280,
+      "a0": 195295306,
+      "a1": 195295306
+    }
+  },
+  "custom": {
+    "cycles": 294,
+    "retired": 227,
+    "cpi": 1.2951541850220265,
+    "ipc": 0.7721088435374149,
+    "last_w": [
+      294,
+      "bne t0, t2, -48"
+    ],
+    "min_instructions": 32,
+    "independent_retired": 227,
+    "verified_output_words": 32,
+    "registers": {
+      "x0": 0,
+      "t0": 1280,
+      "t1": 1408,
+      "t2": 1280,
+      "a0": 195295306,
+      "a1": 195295306
+    }
+  },
+  "cycle_reduction": 64,
+  "cycle_reduction_fraction": 0.1787709497206704,
+  "instruction_reduction": 16,
+  "instruction_reduction_fraction": 0.06584362139917696,
+  "speedup": 1.217687074829932
+}

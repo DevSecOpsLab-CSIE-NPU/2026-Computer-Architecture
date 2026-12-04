@@ -1,0 +1,18 @@
+{
+  "cycles": 56,
+  "retired": 33,
+  "CPI": 1.696969696969697,
+  "IPC": 0.5892857142857143,
+  "registers": {
+    "a0": 10,
+    "a1": 0,
+    "a2": 15
+  },
+  "last_writeback": {
+    "instruction": "addi a2, a0, 5",
+    "cycle": 56
+  },
+  "architecture": "RV32IM",
+  "forwarding": true,
+  "branch_handling": "Flush Instruction"
+}

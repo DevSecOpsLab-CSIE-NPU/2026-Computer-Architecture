@@ -1,0 +1,11 @@
+--- a/www/src/init.php
++++ b/www/src/init.php
+@@ -10,7 +10,7 @@
+ $_SESSION['version']="1.8.6";
+ 
+ //BOUNDS
+-$_SESSION['maxCycle']=2000;
++$_SESSION['maxCycle']=4096;
+ $_SESSION['maxDynamicMem']=3072;  //byte amount, dword-aligned
+ $_SESSION['maxStaticMem']=1024;   //byte amount, dword-aligned
+ $_SESSION['maxTextMem']=1024;     //byte amount, word-aligned

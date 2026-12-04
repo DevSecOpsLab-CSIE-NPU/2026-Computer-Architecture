@@ -1,0 +1,90 @@
+diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..5193e9b 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -348,6 +348,20 @@ function ALU($controllo,$dato1,$dato2)
+       $risultato=$HI_val;
+       break;
+ 
++    case "01100": // CP5 group MIN (signed RV32)
++      $modulus = gmp_init('4294967296');
++      $sign = gmp_init('2147483648');
++      $left = gmp_mod($dato1, $modulus);
++      $right = gmp_mod($dato2, $modulus);
++      if (gmp_cmp($left, $sign) >= 0) {
++        $left = gmp_sub($left, $modulus);
++      }
++      if (gmp_cmp($right, $sign) >= 0) {
++        $right = gmp_sub($right, $modulus);
++      }
++      $risultato = gmp_strval(gmp_cmp($left, $right) <= 0 ? $left : $right);
++      break;
++
+     case "10101": //REMUW
+       $dato1=GMPToBin($dato1,64,0);
+       $dato1=BinToGMP(str_repeat($dato1[32],32).substr($dato1,32,32),0);
+@@ -495,6 +509,14 @@ function ctrlUnit($instruction)
+ 
+   switch ($op)
+   {
++    case 0x0B:
++      // Group CP5 encoding; the public allocation for MIN uses funct3=010.
++      $isMin = $funct3 == 0 && substr($instruction, 0, 7) === "0000000";
++      $ex = $isMin ? "100000" : "000000";
++      $mem = "00000";
++      $wb = $isMin ? "10" : "00";
++      break;
++
+     //type R
+     case hexdec(33):
+       $ex="100000";
+@@ -644,7 +666,10 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+       break;
+ 
+     case "10": //arithmetic
+-      if ($op==hexdec(33))
++      if ($op == 0x0B && $funct3 == 0 && $funct7 == 0) {
++        $function_ret = "01100";
++      }
++      else if ($op==hexdec(33))
+       {
+         switch($funct3)
+         {
+@@ -831,6 +856,17 @@ function decInstr($istr,$XLEN)
+ 
+   switch ($cmd)
+   {
++    case 'min':
++      if ($XLEN != 32 || substr_count($a, ',') != 2 || preg_match('/(^\s*,|,\s*,|,\s*$)/', $a)) {
++        return 'ERR';
++      }
++      $tipo = 'R';
++      $op = 0x0B;
++      $funct3 = 0;
++      $funct7 = 0;
++      decTypeR($a,$rd,$rs1,$rs2);
++      break;
++
+     case 'add':
+       $tipo='R';
+       $op=hexdec(33);
+@@ -2405,6 +2441,10 @@ function encRegister($reg)
+ //Identify instruction name
+ function instrName($op,$funct3,$funct7,$rs2)
+ {
++  if ($op == 0x0B) {
++    return ($funct3 == 0 && $funct7 == 0) ? 'min' : '';
++  }
++
+   $funct6=BinToGMP(substr(GMPToBin($funct7,7,1),0,6),1);
+   $function_ret='';
+ 
+@@ -2704,7 +2744,7 @@ function instrType($op)
+   $op=intval($op);
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==0x0B))
+   {
+     $type='R';
+   }

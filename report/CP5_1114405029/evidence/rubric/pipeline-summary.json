@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "first_w": 5,
+    "last_w": 358,
+    "non_w": 115,
+    "initial": 4,
+    "internal": 111,
+    "no_w_after_last": 0,
+    "last_fetch": 354,
+    "token_counts": {
+      "F": 259,
+      "D": 243,
+      "X": 243,
+      "M": 243,
+      "W": 243,
+      "-": 64
+    },
+    "fetched_rows_without_w": {
+      "F": 16
+    }
+  },
+  "custom": {
+    "first_w": 5,
+    "last_w": 294,
+    "non_w": 67,
+    "initial": 4,
+    "internal": 63,
+    "no_w_after_last": 0,
+    "last_fetch": 290,
+    "token_counts": {
+      "F": 227,
+      "D": 227,
+      "X": 227,
+      "M": 227,
+      "W": 227,
+      "-": 32
+    },
+    "fetched_rows_without_w": {}
+  },
+  "ripes": {
+    "trace_last_zero_based_column": 100,
+    "directly_aligned_retirements": 66,
+    "body_retired": 243,
+    "body_boundary_cycle": 373,
+    "exit_cycle": 378,
+    "exit_retired": 246,
+    "body_cpi": 1.5349794238683128,
+    "body_ipc": 0.6514745308310992,
+    "body_non_w_cycles": 130,
+    "body_ripes_minus_web_cycles": 15,
+    "boundary_evidence": "../cross-sim/min-ripes-boundary-observations.json"
+  },
+  "metrics": {
+    "cycles_reduced_fraction": "32/179",
+    "instructions_reduced_fraction": "16/243",
+    "cpi_abs_reduction": "9824/55161",
+    "cpi_rel_reduction": "4912/40633",
+    "ipc_abs_improvement": "2456/26313",
+    "ipc_rel_improvement": "4912/35721",
+    "cycle_speedup": "179/147"
+  }
+}
