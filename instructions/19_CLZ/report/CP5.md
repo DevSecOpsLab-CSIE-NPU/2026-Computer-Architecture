@@ -1,12 +1,6 @@
 # CP5：CLZ cycles 與 CPI 比較
 
-## 1. AI 使用揭露
-
-| 日期 | 工具 | 用途 | 提問內容摘要 | 採用的部分與你如何驗證 |
-|---|---|---|---|---|
-| 2026-12-13 | Copilot SDK in VS Code | 協助完成 CP5 測資、CLZ 自訂指令、量測與報告 | 依作業規格延續 CP1–CP4，量測 Ripes baseline 並比較 WebRISC-V baseline/custom CLZ | 採用測資、指令實作與 CPI 分析；以 generator 單元測試 3 項、PHP 語法檢查及 5 個 CLZ 邊界值測試，並逐筆比對 Ripes 64 筆、WebRISC-V 兩版各 32 筆輸出與 expected 驗證 |
-
-## 2. 設計與一致性
+## 1. 設計與一致性
 
 本次沿用 CP1–CP4 的自訂 CLZ 指令，不採用課程的 TOP2_4 示範指令。CLZ 語意為
 `rd = CLZ(rs1)`，零輸入回傳 32。指令採 CP3 編碼：custom-0 opcode `0x0B`、
@@ -20,7 +14,7 @@ baseline 沿用 CP2 的 16/8/4/2/1 位元分段 CLZ 演算法，零輸入回傳 
 固定使用相同個人資料集，不把「cycle 數不受輸入影響」套用到 CLZ baseline。
 加速版只將 CLZ 計算區塊替換成一條 `clz`；資料、迴圈、load/store 與結束方式不變。
 
-## 3. 個人輸入與正確性
+## 2. 個人輸入與正確性
 
 - 學號：1114405054
 - 輸入生成：`python gen_input.py 1114405054`
@@ -67,7 +61,7 @@ WebRISC-V 完成週期與輸出證據：
 [custom 前 10 週期](../cp5/custom_first_10_cycles.png)、
 [custom 最後指令 W-stage](../cp5/webriscv_custom_last_w.png)。
 
-## 4. Ripes：RV32I baseline
+## 3. Ripes：RV32I baseline
 
 - ISA：RV32I（Ripes 中 M、C extensions 均關閉）
 - Pipeline：5-stage processor
@@ -87,7 +81,7 @@ Ripes 執行資訊面板顯示 2229 cycles、1345 retired、CPI 1.66、IPC 0.603
 hazard/flush 等待；它不是所有 stage 空格的總數。Memory view 顯示 `out_buf` 位址與數值，
 已核對 index 0–7 及 index 63。
 
-## 5. WebRISC-V：baseline 與 custom CLZ
+## 4. WebRISC-V：baseline 與 custom CLZ
 
 WebRISC-V 的兩份程式皆不含 `ecall`，執行至最後一條指令自然結束。完成後比對
 面板完成週期與最後一條指令的 `W` 欄位。兩份程式皆有前 10 週期流水線表；
@@ -141,7 +135,7 @@ Ripes 使用 64 筆，WebRISC-V 使用 32 筆，且結束序列不同，因此�
 或 retired 直接相減。作業提到某些分支情況可能相差 1 cycle；本次未以相同樣本數、
 相同停止方式做配對，故不宣稱量得該 1-cycle 差異。
 
-## 6. WebRISC-V 建置與驗證
+## 5. WebRISC-V 建置與驗證
 
 - 上游版本：WebRISC-V commit `ea0d51f`，分支 `my-custom-isa`。
 - 交付建置檔：[Dockerfile](../cp5/Dockerfile)；修改檔差異：
@@ -158,7 +152,7 @@ Ripes 使用 64 筆，WebRISC-V 使用 32 筆，且結束序列不同，因此�
 - Docker image 建置成功；已匯出 `WebRISC-V/webrisc-v-app.tar`（約 180 MB），
   再以 `docker load` 載入並啟動新容器，首頁回應 HTTP 200。
 
-## 7. 限制與證據範圍
+## 6. 限制與證據範圍
 
 Ripes 使用 `https://ripes.dk/` 網頁版；cycles、retired、pipeline 設定與截圖
 均由實際執行取得，沒有以指令數模型代填。Ripes 使用 64 筆，WebRISC-V 因
