@@ -1,0 +1,48 @@
+.data
+in_buf:
+.word 1629493744
+.word 1604283302
+.word 4270923436
+.word 2755498484
+.word 3276131346
+.word 520319297
+.word 446951500
+.word 2721473769
+.word 3869908418
+.word 2985359318
+.word 2576572243
+.word 252333742
+.word 3900497463
+.word 3100095601
+.word 2999908816
+.word 3213030614
+.word 975378648
+.word 3393142826
+.word 2880705482
+.word 1534306351
+.word 262030165
+.word 349028924
+.word 1330346059
+.word 3130191839
+.word 3452130081
+.word 3699534828
+.word 2727368618
+.word 3949491327
+.word 930938760
+.word 1515982928
+.word 2297447218
+.word 3588563353
+out_buf:
+.space 128
+.text
+la s0, in_buf
+la s1, out_buf
+addi s2, zero, 32
+loop:
+lw a0, 0(s0)
+clz a0, a0
+sw a0, 0(s1)
+addi s0, s0, 4
+addi s1, s1, 4
+addi s2, s2, -1
+bne s2, zero, loop
