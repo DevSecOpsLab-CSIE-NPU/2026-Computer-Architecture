@@ -1,0 +1,24 @@
+
+accelerated.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	000015b7          	lui	a1,0x1
+   4:	04400613          	li	a2,68
+   8:	00000793          	li	a5,0
+   c:	0c458593          	add	a1,a1,196 # 10c4 <out_buf>
+  10:	02000513          	li	a0,32
+  14:	00062683          	lw	a3,0(a2)
+  18:	0006d68b          	.4byte	0x6d68b
+  1c:	00279713          	sll	a4,a5,0x2
+  20:	00e58733          	add	a4,a1,a4
+  24:	00d72023          	sw	a3,0(a4)
+  28:	00178793          	add	a5,a5,1
+  2c:	00460613          	add	a2,a2,4
+  30:	fea792e3          	bne	a5,a0,14 <_start+0x14>
+  34:	05d00893          	li	a7,93
+  38:	00000513          	li	a0,0
+  3c:	00000073          	ecall
+  40:	0000006f          	j	40 <_start+0x40>

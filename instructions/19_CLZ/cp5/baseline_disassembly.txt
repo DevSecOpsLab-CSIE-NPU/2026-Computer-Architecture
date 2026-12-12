@@ -1,0 +1,47 @@
+
+baseline.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	000015b7          	lui	a1,0x1
+   4:	0a000613          	li	a2,160
+   8:	00000713          	li	a4,0
+   c:	12058593          	add	a1,a1,288 # 1120 <out_buf>
+  10:	02000513          	li	a0,32
+  14:	00062783          	lw	a5,0(a2)
+  18:	04078e63          	beqz	a5,74 <_start+0x74>
+  1c:	00000693          	li	a3,0
+  20:	0107d813          	srl	a6,a5,0x10
+  24:	00081663          	bnez	a6,30 <_start+0x30>
+  28:	01068693          	add	a3,a3,16
+  2c:	01079793          	sll	a5,a5,0x10
+  30:	0187d813          	srl	a6,a5,0x18
+  34:	00081663          	bnez	a6,40 <_start+0x40>
+  38:	00868693          	add	a3,a3,8
+  3c:	00879793          	sll	a5,a5,0x8
+  40:	01c7d813          	srl	a6,a5,0x1c
+  44:	00081663          	bnez	a6,50 <_start+0x50>
+  48:	00468693          	add	a3,a3,4
+  4c:	00479793          	sll	a5,a5,0x4
+  50:	01e7d813          	srl	a6,a5,0x1e
+  54:	00081663          	bnez	a6,60 <_start+0x60>
+  58:	00268693          	add	a3,a3,2
+  5c:	00279793          	sll	a5,a5,0x2
+  60:	01f7d813          	srl	a6,a5,0x1f
+  64:	00081463          	bnez	a6,6c <_start+0x6c>
+  68:	00168693          	add	a3,a3,1
+  6c:	00068793          	mv	a5,a3
+  70:	0080006f          	j	78 <_start+0x78>
+  74:	02000793          	li	a5,32
+  78:	00271693          	sll	a3,a4,0x2
+  7c:	00d586b3          	add	a3,a1,a3
+  80:	00f6a023          	sw	a5,0(a3)
+  84:	00170713          	add	a4,a4,1
+  88:	00460613          	add	a2,a2,4
+  8c:	f8a714e3          	bne	a4,a0,14 <_start+0x14>
+  90:	05d00893          	li	a7,93
+  94:	00000513          	li	a0,0
+  98:	00000073          	ecall
+  9c:	0000006f          	j	9c <_start+0x9c>

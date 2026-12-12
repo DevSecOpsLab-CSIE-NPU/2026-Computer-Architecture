@@ -1,0 +1,97 @@
+﻿diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..8168e27 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -359,6 +359,11 @@ function ALU($controllo,$dato1,$dato2)
+       $risultato=$HI_val;
+       break;
+ 
++    case "11100": //CLZ
++      $bits=GMPToBin($dato1,32,0);
++      $risultato=strval(strspn($bits,'0'));
++      break;
++
+     default:
+       $risultato="0";
+       break;
+@@ -490,6 +495,12 @@ function ctrlUnit($instruction)
+   $op=substr($instruction,25,7);
+   $op=BinToGMP($op,1);
+ 
++  $funct7=substr($instruction,0,7);
++  $funct7=BinToGMP($funct7,1);
++
++  $rs2=substr($instruction,7,5);
++  $rs2=BinToGMP($rs2,1);
++
+   $funct3=substr($instruction,17,3);
+   $funct3=BinToGMP($funct3,1);
+ 
+@@ -507,6 +518,20 @@ function ctrlUnit($instruction)
+       $wb="10";
+       break;
+ 
++    //CLZ custom-0 R-type
++    case hexdec('0B'):
++      if ($funct3==hexdec(5) && $funct7==0 && $rs2==0) {
++        $ex="100000";
++        $mem="00000";
++        $wb="10";
++      }
++      else {
++        $ex="000000";
++        $mem="00000";
++        $wb="00";
++      }
++      break;
++
+     //type I
+     case hexdec(13):
+       $ex="100001";
+@@ -812,6 +837,10 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+             break;
+         }
+       }
++      else if ($op==hexdec('0B') && $funct3==hexdec(5) && $funct7==0)
++      {
++        $function_ret="11100"; //CLZ
++      }
+       break;
+   }
+ 
+@@ -839,6 +868,15 @@ function decInstr($istr,$XLEN)
+       decTypeR($a,$rd,$rs1,$rs2);
+       break;
+ 
++    case 'clz':
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(5);
++      $funct7=hexdec(0);
++      $a=trim($a).', x0';
++      decTypeR($a,$rd,$rs1,$rs2);
++      break;
++
+     case 'addw':
+       if ($XLEN==64) {
+         $tipo='R';
+@@ -2477,6 +2515,10 @@ function instrName($op,$funct3,$funct7,$rs2)
+         break;
+     }
+   }
++  else if ($op==hexdec('0B') && $funct3==hexdec(5) && $funct7==0 && $rs2==0)
++  {
++    $function_ret='clz';
++  }
+   else if ($op==hexdec('3B'))
+   {
+     switch ($funct3)
+@@ -2704,7 +2746,7 @@ function instrType($op)
+   $op=intval($op);
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
+     $type='R';
+   }
