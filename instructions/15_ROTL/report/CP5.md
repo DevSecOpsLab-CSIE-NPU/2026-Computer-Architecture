@@ -150,6 +150,7 @@ $$\text{out\_buf}[i] = \text{rotl32}(\text{in\_buf}[i],\ i)$$
   - 總週期：`1023 → 647`，減少 **376 cycles（`-36.75%`）**，加速比 **`1023 / 647 = 1.5811×`**。
   - 動態退休指令數：`826 → 452`，減少 **374 條（`-45.28%`）**。
   - 兩版 `EXECUTION COMPLETED IN N CLOCK CYCLES`（`1023`、`647`）皆與 `EXECUTION TABLE` 最後一條 `bne` 的 `W` 欄編號完全一致。
+- **跨模擬器對照提醒**：Ripes 的 `831` 條包含 `la` 展開（+2 條）與 `ecall` 結束序列（+3 條），不能直接與 WebRISC-V 的 `826` 條相減比較；扣除起訖界線後的純 64 輪主體（826 條指令）與分支 1-cycle 差異詳見第 5.3 節。
 
 ### 4.3 WebRISC-V Baseline 截圖（1023 cycles）
 
@@ -184,11 +185,11 @@ $$\text{out\_buf}[i] = \text{rotl32}(\text{in\_buf}[i],\ i)$$
 | 1–5 | 依序取入 4 條 `addi` 與第 1 輪 `lw t0, 0(s0)`；Cycle 5 第一條 `addi s0, x0, 1024` 到達 `W` | 與 Baseline 完全相同 |
 | 6 | `F`: `andi t1, s2, 31`；`D`: `lw t0, 0(s0)`（兩者無資料相依，無 load-use stall） | `F`: **`rotl t0, t0, s2`**；`D`: `lw t0, 0(s0)` |
 | 7 | `F`: `beq t1, x0, 48`；`D`: `andi t1, s2, 31` | **`rotl t0, t0, s2` 出現 1 週期 `-` stall**（因緊接在 `lw t0, 0(s0)` 後立即讀取 `t0`） |
-| 8 | **`beq t1, x0, 48` 出現 1 週期 `-` stall**（因讀取剛由 `andi` 寫入的 `t1`） | `rotl` 進入 `D`；`F`: `sw t0, 0(s1)` |
+| 8 | **`beq t1, x0, 48` 出現 1 週期 `-` stall**（因讀取剛由 `andi` 寫入的 `t1`，暫停取入下一條指令） | `rotl` 進入 `D`；`F`: `sw t0, 0(s1)` |
 | 9 | `beq` 進入 `D`；`F`: 預取 `addi t2, x0, 32`（第 0 輪 `n=0` 分支成立，下一週期遭 flush） | `rotl` 進入 `X` 完成循環左移；`D`: `sw`；`F`: `addi s0, s0, 4` |
-| 10 | `beq` 在 `X` 成立跳轉至 `skip_rot`，`F`: `sw t0, 0(s1)`（`addi t2` 遭沖刷） | `rotl` 進入 `M`；`sw` 進入 `X`；`D`: `addi s0`；`F`: `addi s1, s1, 4` |
+| 10 | `beq` 在 `X` 成立跳轉至 `skip_rot`，沖刷僅 1 條預取指令 `addi t2`，`F`: `sw t0, 0(s1)`（合計 **stall 1 + flush 1 = 2 週期**，非 3 週期） | `rotl` 進入 `M`；`sw` 進入 `X`；`D`: `addi s0`；`F`: `addi s1, s1, 4` |
 
-可見在第 10 週期結束時，Baseline 才剛把 `sw t0, 0(s1)` 送進 `F`，而 Custom `ROTL` 的 `sw` 已推進到 `X`、連兩個指標遞增 `addi s0` 與 `addi s1` 也都進入流水線；從第 1 輪（`n=1..31`）起，Baseline 還需額外執行 `addi 32 / sub / sll / srl / or` 共 5 條指令，差距迅速拉大。
+可見在第 10 週期結束時，Baseline 才剛把 `sw t0, 0(s1)` 送進 `F`（`beq` 於 Cycle 7 取入、`sw` 於 Cycle 10 取入，中間隔 2 個額外週期 = Cycle 8 的 RAW stall 1 週期 + Cycle 9 預取 `addi t2` 於 Cycle 10 被沖刷 1 週期；與課程 `CALIBRATION.md` 所記 `WebRISC-V 跳轉代價 = stall 1 + flush 1 = 2` 完全一致）。而 Custom `ROTL` 的 `sw` 已推進到 `X`、連兩個指標遞增 `addi s0` 與 `addi s1` 也都進入流水線；從第 1 輪（`n=1..31`）起，Baseline 還需額外執行 `addi 32 / sub / sll / srl / or` 共 5 條指令，差距迅速拉大。
 
 ### 5.2 CPI 變化來源拆解（為何 CPI 上升但總週期大降 36.75%）
 在單發射 5 級流水線中，每個週期最多退休 1 條指令，因此：
@@ -197,15 +198,15 @@ $$\text{Cycles} = \text{instrs.retired} + (\text{Cycles} - \text{instrs.retired}
 將 WebRISC-V 兩版的「非退休週期（`Cycles − instrs.retired`）」精確拆解：
 - **Baseline（`1023 = 826 + 197`）**：
   - 流水線初始填滿（Pipeline Fill）：`4` cycles
-  - `beq t1, x0, skip_rot` 成立（$i = 0, 32$ 共 2 次，每次 2 週期代價）：`2 × 2 = 4` cycles
+  - `beq t1, x0, skip_rot` 成立（$i = 0, 32$ 共 2 次，每次 `stall 1 + flush 1 = 2` 週期代價）：`2 × 2 = 4` cycles
   - `beq t1, x0, skip_rot` 不成立但緊接 `andi t1, s2, 31`（62 次，WebRISC-V 每次 stall 1 週期）：`62 × 1 = 62` cycles
-  - 迴圈尾端 `bne s2, s3, loop` 成立（63 次，每次 2 週期代價）：`63 × 2 = 126` cycles
+  - 迴圈尾端 `bne s2, s3, loop` 成立（63 次，每次 `stall 1 + flush 1 = 2` 週期代價）：`63 × 2 = 126` cycles
   - 最後一次 `bne s2, s3, loop` 不成立但緊接 `addi s2, s2, 1`（1 次，WebRISC-V stall 1 週期）：`1` cycle
   - 合計：`4 + 4 + 62 + 126 + 1 = 197` 非退休週期（`CPI = 1 + 197/826 = 1.2385`）。
 - **Custom `ROTL`（`647 = 452 + 195`）**：
   - 流水線初始填滿：`4` cycles
   - 每輪 `lw t0, 0(s0)` → `rotl t0, t0, s2` 之 1 週期停頓（64 輪）：`64 × 1 = 64` cycles
-  - 迴圈尾端 `bne s2, s3, loop` 成立（63 次）：`63 × 2 = 126` cycles
+  - 迴圈尾端 `bne s2, s3, loop` 成立（63 次，每次 `stall 1 + flush 1 = 2` 週期代價）：`63 × 2 = 126` cycles
   - 最後一次 `bne` 不成立（1 次）：`1` cycle
   - 合計：`4 + 64 + 126 + 1 = 195` 非退休週期（`CPI = 1 + 195/452 = 1.4314`）。
 
