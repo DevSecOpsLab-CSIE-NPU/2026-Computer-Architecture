@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Generate CP5 ROTL personal inputs, golden outputs, and Ripes/WebRISC-V programs.
+
+Uses the exact same PRNG seed and 64-word generation algorithm as
+top2_4_demo/ripes/gen_input.py (`random.Random(int(student_id))`).
+"""
+import random
+import sys
+from pathlib import Path
+
+N = 64
+
+
+def rotl32(x: int, s: int) -> int:
+    x &= 0xFFFFFFFF
+    n = s & 31
+    if n == 0:
+        return x
+    return ((x << n) | (x >> (32 - n))) & 0xFFFFFFFF
+
+
+def to_signed32(w: int) -> int:
+    w &= 0xFFFFFFFF
+    return w - 0x100000000 if (w & 0x80000000) else w
+
+
+def make_webriscv_data(words: list[int]) -> str:
+    lines = [".data", "in_buf:"]
+    for i in range(0, len(words), 4):
+        chunk = ", ".join(str(to_signed32(w)) for w in words[i : i + 4])
+        lines.append(f".word {chunk}")
+    lines.append("out_buf:")
+    lines.append(f".space {len(words) * 4}")
+    return "\n".join(lines)
+
+
+def make_webriscv_baseline(words: list[int]) -> str:
+    data = make_webriscv_data(words)
+    code = """.text
+addi s0, x0, 1024
+addi s1, x0, 1280
+addi s2, x0, 0
+addi s3, x0, 64
+loop:
+lw t0, 0(s0)
+andi t1, s2, 31
+beq t1, x0, skip_rot
+addi t2, x0, 32
+sub t2, t2, t1
+sll t3, t0, t1
+srl t4, t0, t2
+or t0, t3, t4
+skip_rot:
+sw t0, 0(s1)
+addi s0, s0, 4
+addi s1, s1, 4
+addi s2, s2, 1
+bne s2, s3, loop
+"""
+    return data + "\n\n" + code
+
+
+def make_webriscv_custom(words: list[int]) -> str:
+    data = make_webriscv_data(words)
+    code = """.text
+addi s0, x0, 1024
+addi s1, x0, 1280
+addi s2, x0, 0
+addi s3, x0, 64
+loop:
+lw t0, 0(s0)
+rotl t0, t0, s2
+sw t0, 0(s1)
+addi s0, s0, 4
+addi s1, s1, 4
+addi s2, s2, 1
+bne s2, s3, loop
+"""
+    return data + "\n\n" + code
+
+
+def make_ripes_baseline_asm(words: list[int], include_ecall: bool = True) -> str:
+    """RV32I assembly for Ripes (identical loop body; .data at 0x400 via linker or Ripes)."""
+    lines = [
+        "/* CP5 ROTL RV32I baseline for Ripes (identical body to WebRISC-V) */",
+        ".section .data",
+        ".align 2",
+        ".globl in_buf",
+        "in_buf:",
+    ]
+    for i in range(0, len(words), 4):
+        chunk = ", ".join(f"0x{w:08X}" for w in words[i : i + 4])
+        lines.append(f"    .word {chunk}")
+    lines.extend([
+        ".globl out_buf",
+        "out_buf:",
+        f"    .space {len(words) * 4}",
+        "",
+        ".section .text",
+        ".globl _start",
+        "_start:",
+        "    addi s0, x0, 1024",
+        "    addi s1, x0, 1280",
+        "    addi s2, x0, 0",
+        "    addi s3, x0, 64",
+        "loop:",
+        "    lw   t0, 0(s0)",
+        "    andi t1, s2, 31",
+        "    beq  t1, x0, skip_rot",
+        "    addi t2, x0, 32",
+        "    sub  t2, t2, t1",
+        "    sll  t3, t0, t1",
+        "    srl  t4, t0, t2",
+        "    or   t0, t3, t4",
+        "skip_rot:",
+        "    sw   t0, 0(s1)",
+        "    addi s0, s0, 4",
+        "    addi s1, s1, 4",
+        "    addi s2, s2, 1",
+        "    bne  s2, s3, loop",
+    ])
+    if include_ecall:
+        lines.extend([
+            "    addi a7, x0, 93",
+            "    addi a0, x0, 0",
+            "    ecall",
+        ])
+    lines.append("")
+    return "\n".join(lines)
+
+
+def make_ripes_web_asm(words: list[int]) -> str:
+    """Self-contained Ripes web/editor .s using la (or .org) so it runs directly in Ripes Editor."""
+    lines = [
+        "# CP5 ROTL RV32I baseline for Ripes Editor (64 words, student input)",
+        ".data",
+        "in_buf:",
+    ]
+    for i in range(0, len(words), 4):
+        chunk = ", ".join(f"0x{w:08X}" for w in words[i : i + 4])
+        lines.append(f"    .word {chunk}")
+    lines.extend([
+        "out_buf:",
+        f"    .zero {len(words) * 4}",
+        "",
+        ".text",
+        "main:",
+        "    la   s0, in_buf",
+        "    la   s1, out_buf",
+        "    addi s2, x0, 0",
+        "    addi s3, x0, 64",
+        "loop:",
+        "    lw   t0, 0(s0)",
+        "    andi t1, s2, 31",
+        "    beq  t1, x0, skip_rot",
+        "    addi t2, x0, 32",
+        "    sub  t2, t2, t1",
+        "    sll  t3, t0, t1",
+        "    srl  t4, t0, t2",
+        "    or   t0, t3, t4",
+        "skip_rot:",
+        "    sw   t0, 0(s1)",
+        "    addi s0, s0, 4",
+        "    addi s1, s1, 4",
+        "    addi s2, s2, 1",
+        "    bne  s2, s3, loop",
+        "    addi a7, x0, 93",
+        "    addi a0, x0, 0",
+        "    ecall",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main() -> None:
+    if len(sys.argv) != 2 or not sys.argv[1].isdigit():
+        sys.exit("usage: gen_cp5_rotl.py <student_id>")
+    sid = sys.argv[1]
+    rng = random.Random(int(sid))
+    words = [rng.getrandbits(32) for _ in range(N)]
+
+    here = Path(__file__).resolve().parent
+
+    # 1. Verify or write in_buf_<sid>.h (identical to top2_4_demo/ripes/gen_input.py)
+    body = ",\n".join(f"    0x{w:08X}u" for w in words)
+    in_buf_content = (
+        f"/* generated by gen_input.py, student {sid} */\n"
+        f"unsigned int in_buf[{N}] = {{\n{body}\n}};\n"
+    )
+    in_buf_path = here / f"in_buf_{sid}.h"
+    if in_buf_path.exists():
+        assert in_buf_path.read_text(encoding="utf-8") == in_buf_content, (
+            "in_buf mismatch with official gen_input.py!"
+        )
+    else:
+        in_buf_path.write_text(in_buf_content, encoding="utf-8")
+
+    # 2. Write ROTL expected_<sid>.txt
+    exp_lines = ["index\tinput\tshift_n\texpected_out_buf"]
+    for i, w in enumerate(words):
+        out = rotl32(w, i)
+        exp_lines.append(f"{i}\t0x{w:08X}\t{i & 31}\t0x{out:08X}")
+    (here / f"expected_{sid}.txt").write_text(
+        "\n".join(exp_lines) + "\n", encoding="utf-8"
+    )
+
+    # 3. Write WebRISC-V baseline & custom programs
+    (here / f"baseline_webriscv_{sid}.txt").write_text(
+        make_webriscv_baseline(words), encoding="utf-8"
+    )
+    (here / f"custom_webriscv_{sid}.txt").write_text(
+        make_webriscv_custom(words), encoding="utf-8"
+    )
+
+    # 4. Write Ripes ELF assembly (0x400/0x500 exact address match) & Ripes Web .s
+    (here / f"baseline_ripes_{sid}.S").write_text(
+        make_ripes_baseline_asm(words, include_ecall=True), encoding="utf-8"
+    )
+    (here / f"baseline_ripes_web_{sid}.s").write_text(
+        make_ripes_web_asm(words), encoding="utf-8"
+    )
+
+    print(f"Generated CP5 ROTL files for student {sid} in {here}")
+
+
+if __name__ == "__main__":
+    main()
