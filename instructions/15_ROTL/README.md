@@ -10,13 +10,13 @@
 
 正式語意與測試向量見 [HOMEWORK.md 第六節](../../HOMEWORK.md#六題目語意規格)。
 
-![Claude 吉祥物把 funct7、rs2、rs1、funct3、rd、opcode 六個欄位搬進 32-bit 指令,組出 rotl a0, a1, a2 的機器碼 0x00C5850B](demo/media/rotl_encode.gif)
+![Claude 吉祥物把 funct7、rs2、rs1、funct3、rd、opcode 六個欄位搬進 32-bit 指令的 CP3 示範動畫（錄製於 CP3 舊編碼 0x00C5850B；CP5 已對齊上游更新為 funct3=101 / 0x00C5D50B）](demo/media/rotl_encode.gif)
 
 ```
 rotl rd, rs1, rs2      n = rs2 & 31;  rd = n == 0 ? rs1 : (rs1 << n) | (rs1 >> (32 − n))
 ```
 
-R-type,custom-0(`0001011`)。funct3 / funct7 依課程公告為 `000` / `0000000`(見 [`spec/rotl_isa.h`](spec/rotl_isa.h))。
+R-type,custom-0(`0001011`)。funct3 / funct7 依課程上游 `before-mid-term/custom0_encoding_plan.csv` 權威編碼表為 `101` / `0000000`（`rotl a0, a1, a2` = `0x00C5D50B`，見 [`spec/rotl_isa.h`](spec/rotl_isa.h)；上方動畫錄製於 CP3 時期，當時使用舊公告 `funct3=000` / `0x00C5850B`）。
 
 > 本目錄的內容與 commit 歷史由 [Underiger/rotl](https://github.com/Underiger/rotl) 搬移而來,原本的檔案依本目錄的範本拆到 `src/c_baseline/`、`src/rv32im/`、`spec/`、`tests/`、`references/`。CP1 已於 2026-10-13 在 Underiger/rotl 打 tag [`cp1-submit`](https://github.com/Underiger/rotl/releases/tag/cp1-submit)。
 
@@ -44,8 +44,9 @@ instructions/15_ROTL/
 ├── tools/                    黃金模型、RV32IM 模擬器、量測腳本、Python 測試
 ├── experiments/              效能驗證:IC 交叉驗證、5 級 pipeline 模型、ARM64 實機量測
 ├── demo/                     簡報 Demo:Claude 吉祥物桌寵、動畫影片(media/)
+├── cp5/                      CP5:個人輸入與預期輸出、Ripes/WebRISC-V 組語、functions.php.diff、Dockerfile 與截圖
 └── report/
-    ├── CP1.md  CP2.md  CP3.md
+    ├── CP1.md  CP2.md  CP3.md  CP5.md
     └── figures/              make counts 產生的數據表
 ```
 
