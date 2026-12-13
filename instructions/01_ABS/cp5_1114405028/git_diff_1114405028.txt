@@ -1,0 +1,54 @@
+diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..3ad50fd 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -155,2 +155,8 @@ function ALU($controllo,$dato1,$dato2)
+   {
++    case "11111": // ABS (32-bit signed abs)
++      $v = gmp_and(gmp_init($dato1), "0xffffffff");
++      if (gmp_cmp($v, "0x80000000") > 0) { $v = gmp_sub("0x100000000", $v); }
++      $risultato = gmp_strval($v);
++      break;
++
+     case "00000": //AND
+@@ -508,2 +514,7 @@ function ctrlUnit($instruction)
+       break;
++    case hexdec('0B'): // custom-0 (ABS)
++      $ex="100000";
++      $mem="00000";
++      $wb="10";
++      break;
+ 
+@@ -646,2 +657,7 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+     case "10": //arithmetic
++      if ($op==hexdec('0B'))
++      {
++        if ($funct3==hexdec(1) && $funct7==hexdec(2)) // abs
++          $function_ret="11111";
++      }
+       if ($op==hexdec(33))
+@@ -833,2 +849,11 @@ function decInstr($istr,$XLEN)
+   {
++    case 'abs':
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(1);
++      $funct7=hexdec(2);
++      $a_with_rs2 = trim($a) . ", x0";
++      decTypeR($a_with_rs2,$rd,$rs1,$rs2);
++      break;
++
+     case 'add':
+@@ -2410,2 +2435,7 @@ function instrName($op,$funct3,$funct7,$rs2)
+ 
++  if ($op==hexdec('0B'))
++  {
++    if ($funct3==hexdec(1) && $funct7==hexdec(2))
++      $function_ret='abs';
++  }
+   if ($op==hexdec(33))
+@@ -2706,3 +2736,3 @@ function instrType($op)
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
