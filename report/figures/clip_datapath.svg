@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" font-family="Segoe UI, Microsoft JhengHei, sans-serif">
+  <defs>
+    <marker id="arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-new" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-ctrl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-idle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="640" fill="#f8fafc" rx="12"/>
+
+  <!-- Title -->
+  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">
+    10_CLIP (clip rd, rs1) — Single-Cycle RISC-V Datapath 與控制訊號路徑圖
+  </text>
+  <text x="560" y="56" text-anchor="middle" font-size="13" fill="#475569">
+    語意: rd = min(max(rs1, -128), 127)  |  opcode = 0001011 (custom-0), rs2 = 00000
+  </text>
+
+  <!-- Legend -->
+  <g transform="translate(40, 72)" font-size="12">
+    <rect x="0" y="0" width="16" height="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" rx="3"/>
+    <text x="24" y="13" fill="#1e293b">重用既有元件 (Active)</text>
+
+    <rect x="180" y="0" width="16" height="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="3"/>
+    <text x="204" y="13" fill="#1e293b">新增 / 修改硬體 (New for CLIP)</text>
+
+    <rect x="405" y="0" width="16" height="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" rx="3"/>
+    <text x="429" y="13" fill="#64748b">CLIP 執行時未使用 (Idle / Bypass)</text>
+
+    <line x1="650" y1="8" x2="682" y2="8" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-ctrl)"/>
+    <text x="690" y="13" fill="#0f766e">Control Signals</text>
+  </g>
+
+  <!-- Stage Labels -->
+  <g font-size="13" font-weight="bold" fill="#64748b">
+    <text x="135" y="122" text-anchor="middle">IF (Instruction Fetch)</text>
+    <text x="385" y="122" text-anchor="middle">ID (Decode &amp; Reg Read)</text>
+    <text x="665" y="122" text-anchor="middle">EX (Execute / CLIP Unit)</text>
+    <text x="900" y="122" text-anchor="middle">MEM (Unused)</text>
+    <text x="1035" y="122" text-anchor="middle">WB</text>
+  </g>
+
+  <!-- Stage Dividers -->
+  <g stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,6">
+    <line x1="255" y1="130" x2="255" y2="595"/>
+    <line x1="515" y1="130" x2="515" y2="595"/>
+    <line x1="815" y1="130" x2="815" y2="595"/>
+    <line x1="980" y1="130" x2="980" y2="595"/>
+  </g>
+
+  <!-- IF: PC -->
+  <rect x="40" y="295" width="54" height="90" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" rx="6"/>
+  <text x="67" y="345" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">PC</text>
+
+  <!-- IF: PC+4 Adder -->
+  <rect x="115" y="165" width="76" height="54" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" rx="6"/>
+  <text x="153" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">PC + 4</text>
+  <text x="153" y="207" text-anchor="middle" font-size="11" fill="#1e40af">Adder</text>
+
+  <!-- IF: Instruction Memory -->
+  <rect x="125" y="285" width="110" height="115" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" rx="6"/>
+  <text x="180" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Instruction</text>
+  <text x="180" y="350" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Memory</text>
+  <text x="180" y="375" text-anchor="middle" font-size="11" fill="#1e40af">讀取 32-bit 指令</text>
+
+  <!-- ID: Control Unit -->
+  <rect x="305" y="145" width="175" height="96" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" rx="8"/>
+  <text x="392" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">Control Unit (擴充解碼)</text>
+  <text x="392" y="190" text-anchor="middle" font-size="11" fill="#7f1d1d">opcode = 0001011 (0x0B)</text>
+  <text x="392" y="207" text-anchor="middle" font-size="11" fill="#0f766e">RegWrite=1, MemRead=0, MemWrite=0</text>
+  <text x="392" y="224" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">Branch=0, ClipEn=1 (或 ResultSrc=10)</text>
+
+  <!-- ID: Register File -->
+  <rect x="315" y="285" width="155" height="135" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" rx="6"/>
+  <text x="392" y="313" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Register File</text>
+  <text x="325" y="340" font-size="11" fill="#1d4ed8" font-weight="bold">Read Reg 1 (rs1)</text>
+  <text x="325" y="362" font-size="11" fill="#94a3b8">Read Reg 2 (rs2=x0 不用)</text>
+  <text x="325" y="384" font-size="11" fill="#1d4ed8" font-weight="bold">Write Reg (rd)</text>
+  <text x="325" y="405" font-size="11" fill="#1d4ed8" font-weight="bold">Write Data (WB)</text>
+
+  <!-- ID: ImmGen (Unused) -->
+  <rect x="330" y="465" width="125" height="58" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" rx="6"/>
+  <text x="392" y="491" text-anchor="middle" font-size="13" fill="#64748b">ImmGen</text>
+  <text x="392" y="509" text-anchor="middle" font-size="11" fill="#94a3b8">(CLIP 未使用)</text>
+
+  <!-- EX: Standard ALU (Idle) -->
+  <rect x="550" y="275" width="150" height="82" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" rx="6"/>
+  <text x="625" y="310" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">Standard ALU</text>
+  <text x="625" y="330" text-anchor="middle" font-size="11" fill="#94a3b8">(CLIP 執行時旁路/閒置)</text>
+
+  <!-- EX: NEW CLIP Functional Unit -->
+  <rect x="540" y="390" width="175" height="128" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" rx="8"/>
+  <text x="627" y="414" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">CLIP Functional Unit</text>
+  <text x="627" y="434" text-anchor="middle" font-size="11" fill="#7f1d1d">• Signed Comp1: rs1 &gt; 127</text>
+  <text x="627" y="452" text-anchor="middle" font-size="11" fill="#7f1d1d">• Signed Comp2: rs1 &lt; -128</text>
+  <text x="627" y="470" text-anchor="middle" font-size="11" fill="#7f1d1d">• 2-Stage / 3-to-1 MUX:</text>
+  <text x="627" y="488" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">{ 127, -128, rs1 }</text>
+  <text x="627" y="506" text-anchor="middle" font-size="10" fill="#b91c1c">(純組合邏輯，1 Cycle 完成)</text>
+
+  <!-- EX: NEW EX Output MUX -->
+  <polygon points="750,330 792,352 792,438 750,460" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="771" y="388" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">EX</text>
+  <text x="771" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">MUX</text>
+  <text x="758" y="352" font-size="10" fill="#64748b">0</text>
+  <text x="758" y="446" font-size="10" font-weight="bold" fill="#dc2626">1</text>
+
+  <!-- MEM: Data Memory (Unused) -->
+  <rect x="840" y="290" width="120" height="115" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" rx="6"/>
+  <text x="900" y="335" text-anchor="middle" font-size="14" fill="#64748b">Data Memory</text>
+  <text x="900" y="356" text-anchor="middle" font-size="11" fill="#94a3b8">MemRead = 0</text>
+  <text x="900" y="374" text-anchor="middle" font-size="11" fill="#94a3b8">MemWrite = 0</text>
+
+  <!-- WB: MemToReg / ResultSrc MUX -->
+  <polygon points="1008,335 1052,357 1052,438 1008,460" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="1030" y="392" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">WB</text>
+  <text x="1030" y="409" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">MUX</text>
+  <text x="1016" y="362" font-size="10" fill="#64748b">1</text>
+  <text x="1016" y="440" font-size="10" font-weight="bold" fill="#1d4ed8">0</text>
+
+  <!-- Data Flow Arrows -->
+  <!-- PC -> Inst Mem -->
+  <line x1="94" y1="340" x2="123" y2="340" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-active)"/>
+  <!-- PC -> PC+4 -> PC loop -->
+  <path d="M 105 340 L 105 192 L 113 192" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-active)"/>
+  <path d="M 191 192 L 210 192 L 210 140 L 67 140 L 67 293" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-active)"/>
+
+  <!-- Inst Mem -> Control Unit & RegFile -->
+  <line x1="235" y1="340" x2="313" y2="340" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-active)"/>
+  <path d="M 275 340 L 275 192 L 303 192" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-new)"/>
+  <text x="278" y="268" font-size="10" fill="#dc2626">opcode / funct3 / funct7</text>
+
+  <!-- Inst Mem -> rd -->
+  <path d="M 275 340 L 275 380 L 313 380" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-active)"/>
+  <!-- Inst Mem -> ImmGen (idle) -->
+  <path d="M 275 380 L 275 494 L 328 494" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-idle)"/>
+
+  <!-- RegFile Read Data 1 (rs1) -> CLIP Unit (active/new) & ALU (idle) -->
+  <path d="M 470 335 L 502 335 L 502 454 L 538 454" fill="none" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrow-new)"/>
+  <text x="480" y="446" font-size="11" font-weight="bold" fill="#dc2626">rs1</text>
+  <path d="M 470 335 L 502 335 L 502 308 L 548 308" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-idle)"/>
+
+  <!-- Standard ALU -> EX MUX (idle) -->
+  <path d="M 700 316 L 724 316 L 724 352 L 748 352" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-idle)"/>
+
+  <!-- CLIP Unit -> EX MUX (active/new) -->
+  <path d="M 715 446 L 748 446" fill="none" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrow-new)"/>
+
+  <!-- EX MUX -> Bypass Data Mem -> WB MUX -->
+  <path d="M 792 395 L 826 395 L 826 436 L 1006 436" fill="none" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrow-new)"/>
+  <text x="900" y="452" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">Bypass MEM (CLIP Result)</text>
+
+  <!-- Data Mem -> WB MUX (idle) -->
+  <path d="M 960 356 L 1006 356" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-idle)"/>
+
+  <!-- WB MUX -> Register File Write Data -->
+  <path d="M 1052 398 L 1082 398 L 1082 570 L 292 570 L 292 402 L 313 402" fill="none" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#arrow-active)"/>
+  <text x="690" y="562" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">Writeback Path → 寫回 Register File[rd] (RegWrite = 1)</text>
+
+  <!-- Control Signal Dashed Lines -->
+  <!-- Control -> RegFile (RegWrite=1) -->
+  <path d="M 392 241 L 392 283" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-ctrl)"/>
+  <text x="400" y="268" font-size="11" font-weight="bold" fill="#0f766e">RegWrite=1</text>
+
+  <!-- Control -> EX MUX (ClipEn=1) -->
+  <path d="M 480 185 L 771 185 L 771 338" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-ctrl)"/>
+  <text x="645" y="178" font-size="11" font-weight="bold" fill="#dc2626">新增 ClipEn = 1</text>
+
+  <!-- Control -> WB MUX (MemToReg=0) -->
+  <path d="M 771 185 L 1030 185 L 1030 344" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-ctrl)"/>
+  <text x="920" y="178" font-size="11" font-weight="bold" fill="#0f766e">MemToReg = 0</text>
+</svg>
