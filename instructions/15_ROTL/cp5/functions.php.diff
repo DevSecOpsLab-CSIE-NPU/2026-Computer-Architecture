@@ -1,0 +1,98 @@
+diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..0de9b0a 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -236,6 +236,19 @@ function ALU($controllo,$dato1,$dato2)
+       $risultato=$HI_val;
+       break;
+ 
++    case "01100": //ROTL (32-bit rotate left, n = rs2 & 31)
++      $val_bin=GMPToBin($dato1,32,0);
++      $sh_bin=GMPToBin($dato2,32,0);
++      $n=intval(BinToGMP(substr($sh_bin,27,5),1));
++      if ($n>0) {
++        $rot_bin=substr($val_bin,$n).substr($val_bin,0,$n);
++      }
++      else {
++        $rot_bin=$val_bin;
++      }
++      $risultato=BinToGMP($rot_bin,0);
++      break;
++
+     case "01101": //SLL
+       $risultato=GMPToBin($dato1,$_SESSION['XLEN'],0);
+       $risultato=substr($risultato,$dato2).str_repeat('0',$dato2);
+@@ -506,6 +519,11 @@ function ctrlUnit($instruction)
+       $mem="00000";
+       $wb="10";
+       break;
++    case hexdec('0B'): //custom-0 (ROTL)
++      $ex="100000";
++      $mem="00000";
++      $wb="10";
++      break;
+ 
+     //type I
+     case hexdec(13):
+@@ -709,6 +727,16 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+             break;
+         }
+       }
++      else if ($op==hexdec('0B'))
++      {
++        switch($funct3)
++        {
++          case hexdec(5):
++            if ($funct7==hexdec(0)) //rotl
++              $function_ret="01100";
++            break;
++        }
++      }
+       else if ($op==hexdec('3B'))
+       {
+         switch($funct3)
+@@ -839,6 +867,14 @@ function decInstr($istr,$XLEN)
+       decTypeR($a,$rd,$rs1,$rs2);
+       break;
+ 
++    case 'rotl':
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(5);
++      $funct7=hexdec(0);
++      decTypeR($a,$rd,$rs1,$rs2);
++      break;
++
+     case 'addw':
+       if ($XLEN==64) {
+         $tipo='R';
+@@ -2477,6 +2513,20 @@ function instrName($op,$funct3,$funct7,$rs2)
+         break;
+     }
+   }
++  else if ($op==hexdec('0B'))
++  {
++    switch ($funct3)
++    {
++      case hexdec(5):
++        if ($funct7==hexdec(0))
++          $function_ret='rotl';
++        break;
++
++      default:
++        $function_ret='';
++        break;
++    }
++  }
+   else if ($op==hexdec('3B'))
+   {
+     switch ($funct3)
+@@ -2704,7 +2754,7 @@ function instrType($op)
+   $op=intval($op);
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
+     $type='R';
+   }
