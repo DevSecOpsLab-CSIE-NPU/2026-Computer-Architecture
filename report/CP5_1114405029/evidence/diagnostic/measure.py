@@ -5,7 +5,6 @@ from urllib.parse import urlencode
 from urllib.request import build_opener, ProxyHandler, HTTPCookieProcessor
 from bs4 import BeautifulSoup
 root=Path(__file__).resolve().parent
-delivery=root.parents[1]
 
 settings=dict(selectArch='rv32im',selectForwarding='forwarding_true',selectBranchRes='flush')
 experiment=root
@@ -112,19 +111,13 @@ def main():
     (parent/'equivalence-pass.json').write_text(json.dumps({'calibration':[56,33],'segment':[1126,915],
         'comparison':'Full pipeline events, W, registers, all writable memory, settings and program SHA-256 identical'},indent=2))
     reference=json.loads((experiment/'reference.json').read_text())
-    cases=[('full-baseline',delivery/'evidence/cross-sim/top2-web-64.s','baseline_functional_instruction_count'),
+    cases=[('full-baseline',root/'full-baseline/program.s','baseline_functional_instruction_count'),
            ('full-custom',root/'full-custom/program.s','custom_functional_instruction_count')]
     results={}
     for name,path,counter in cases:
-        result,jar=run(diagnostic,parent,name,path,list(range(1280,1536,4)))
+        result,_=run(diagnostic,parent,name,path,list(range(1280,1536,4)))
         assert result['retired']==reference[counter],(result,reference[counter])
         results[name]=result
-        try:
-            from screenshots import capture
-            capture(diagnostic,parent/name,jar,result)
-        except Exception as e:
-            (parent/name/'screenshot-error.txt').write_text(repr(e))
-            print('Screenshot blocked:',repr(e),flush=True)
     b,c=(results[n] for n in ('full-baseline','full-custom'))
     delta={k:b[k]-c[k] for k in ('cycles','retired','CPI','non_retirement')}
     delta.update(speedup=b['cycles']/c['cycles'],cycle_reduction_pct=100*delta['cycles']/b['cycles'],
