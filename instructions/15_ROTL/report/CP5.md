@@ -10,9 +10,9 @@
 
 | 日期 | 工具 | 用途 | 提問內容摘要 | 採用的部分與你如何驗證 |
 |---|---|---|---|---|
-| 2026-12-13 | Antigravity (Gemini) | 盤點 CP5 規範與他組 PR 結構 | 查詢課程 repo 的 `ASSIGNMENT.md`、`CALIBRATION.md`、編碼表與既有 CP5 PR 交付項目 | 採用作業檢核清單與上游 `custom0_encoding_plan.csv` 權威編碼（`ROTL` `funct3=101`）。以 `gh api` 直接核對 `top2_4_demo/ripes/ASSIGNMENT.md`、`README.md` 與 `before-mid-term/custom0_encoding_plan.csv` 原文，並執行 `make test` 與 `make encode` 確認 22 項單元測試全數通過且 `rotl a0, a1, a2` 機器碼為 `0x00C5D50B`。 |
+| 2026-12-13 | Antigravity (Gemini) | 盤點 CP5 規範與他組 PR 結構 | 查詢課程 repo 的 `ASSIGNMENT.md`、`CALIBRATION.md`、編碼表與既有 CP5 PR 交付項目 | 採用作業檢核清單並依課程公告（2026/10/27，供後續拉電路統一使用）確認 `ROTL` 採用 `funct3=000`、`funct7=0000000`。以 `gh api` 核對 `top2_4_demo/ripes/ASSIGNMENT.md` 原文，並執行 `make test` 與 `make encode` 確認 22 項單元測試全數通過且 `rotl a0, a1, a2` 機器碼為 `0x00C5850B`。 |
 | 2026-12-13 | Antigravity (Gemini) | 產生個人測資腳本與 Ripes / WebRISC-V 測試組語 | 依 `gen_input.py 1114405019` 產生 64 筆個人輸入，設計 Ripes 與 WebRISC-V 共用迴圈主體的 ROTL baseline 與 custom 組語 | 採用 [`gen_cp5_rotl.py`](../cp5/gen_cp5_rotl.py) 與 `rotl_branch` 無零移位錯誤的 RV32I baseline。驗證方式：程式內建 `assert` 核對 `in_buf_1114405019.h` 與官方 `top2_4_demo/ripes/gen_input.py 1114405019` 位元完全一致；以 `riscv64-elf-gcc` 編譯並 `objdump -d` 逐條確認指令序列；在 Ripes (`https://ripes.dk/`) 實測執行至 `exit code 0`，於 Memory 檢視逐筆核對 `out_buf[0..7]`（`0x10000100–0x1000011C`）與 `out_buf[63]`（`0x100001FC`）皆與 `expected_1114405019.txt` 相符。 |
-| 2026-12-13 | Antigravity (Gemini) | 實作 WebRISC-V `functions.php` 與 `Dockerfile` | 固定上游 `Mariotti94/WebRISC-V` 於 `ea0d51f`，在 `www/src/functions.php` 六處加入 `rotl`，撰寫含 `gmp` 與 `COPY www/` 的 `Dockerfile` | 採用六個函式修改與 `Dockerfile`。驗證方式：以 `diff -r` 確認修改前與 `top2_4_demo/webriscv/www/src` 無差異；在容器內執行 `php -l /var/www/html/src/functions.php` 無語法錯誤；以 PHP CLI 測試 `decInstr("rotl a0, a1, a2", 32) == 0x00C5D50B`、`encInstr()` 反組譯、`ctrlUnit()` / `ctrlAlu()` 回傳值，以及 9 組邊界向量（含 `n=0`、`n=32`、`n=33`、負數移位量）全數通過；於本機 `http://localhost/` 實際跑完 64 筆並逐筆驗證 64/64 `out_buf` 一致，亦以 `calib_webriscv.txt` 確認 `56 cycles / 33 retired` 未影響原版時序，最後以 `docker load -i webrisc-v-app.tar` 驗證匯出映像檔可正常載入。 |
+| 2026-12-13 | Antigravity (Gemini) | 實作 WebRISC-V `functions.php` 與 `Dockerfile` | 固定上游 `Mariotti94/WebRISC-V` 於 `ea0d51f`，在 `www/src/functions.php` 六處加入 `rotl`，撰寫含 `gmp` 與 `COPY www/` 的 `Dockerfile` | 採用六個函式修改與 `Dockerfile`。驗證方式：以 `diff -r` 確認修改前與 `top2_4_demo/webriscv/www/src` 無差異；在容器內執行 `php -l /var/www/html/src/functions.php` 無語法錯誤；以 PHP CLI 測試 `decInstr("rotl a0, a1, a2", 32) == 0x00C5850B`、`encInstr()` 反組譯、`ctrlUnit()` / `ctrlAlu()` 回傳值，以及 9 組邊界向量（含 `n=0`、`n=32`、`n=33`、負數移位量）全數通過；於本機 `http://localhost/` 實際跑完 64 筆並逐筆驗證 64/64 `out_buf` 一致，亦以 `calib_webriscv.txt` 確認 `56 cycles / 33 retired` 未影響原版時序，最後以 `docker load -i webrisc-v-app.tar` 驗證匯出映像檔可正常載入。 |
 | 2026-12-13 | Antigravity (Gemini) | 數據整理、週期拆解與報告撰寫 | 整理 Ripes 與 WebRISC-V 實測數值、拆解前 10 週期與非退休週期來源，並對照兩模擬器分支週期差距 | 採用報告架構與公式拆解。驗證方式：逐項對照 12 張實測截圖（Ripes 4 張、WebRISC-V 8 張）之 `Cycles`、`Instrs. retired`、`EXECUTION COMPLETED IN N CLOCK CYCLES`、流水線表前 10 週期及最後一列 `W` 欄位編號（`1023` 與 `647`），確認文字敘述與截圖數字完全吻合。 |
 
 ---
@@ -22,11 +22,11 @@
 ### 1.1 `ROTL` 指令語意與編碼對齊
 - **語意**：`rotl rd, rs1, rs2` 計算 32-bit 無號循環左移，移位量取 `rs2` 低 5 位元 `n = rs2 & 31`：
   $$\text{rd} = \begin{cases} \text{rs1}, & n = 0 \\ (\text{rs1} \ll n) \mid (\text{rs1} \gg_u (32 - n)), & 1 \le n \le 31 \end{cases}$$
-- **編碼對齊說明**：CP3 初期 [`spec/rotl_isa.h`](../spec/rotl_isa.h) 原採 `funct3 = 000`（`0x00C5850B`）。課程上游在 PR #46 更新的 `before-mid-term/custom0_encoding_plan.csv` 與根目錄 `README.md` 權威編碼表中，已將 `ROTL` 統一配置為 **`funct3 = 101`**。本次 CP5 已將 `spec/rotl_isa.h` 與 WebRISC-V 實作同步對齊上游權威編碼，並通過全部 22 項既有測試：
+- **編碼說明**：依課程 2026/10/27 公告「`funct3`、`funct7` 都用 `000` / `0000000`，之後拉電路時要用到」，本組 CP3 與 CP5 的 [`spec/rotl_isa.h`](../spec/rotl_isa.h) 與 WebRISC-V 實作皆統一採用 **`funct3 = 000`**、**`funct7 = 0000000`**（`rotl a0, a1, a2` 機器碼為 `0x00C5850B`，與既有 CP3 規格、動畫與全部 22 項單元測試完全一致；課程上游 `custom0_encoding_plan.csv` 表格雖曾列 `101`，本組依課堂公告以全零為準）：
 
 | 格式 | `funct7` `[31:25]` | `rs2` `[24:20]` | `rs1` `[19:15]` | `funct3` `[14:12]` | `rd` `[11:7]` | `opcode` `[6:0]` | ALU 控制碼（WebRISC-V） | 範例機器碼（`rotl a0, a1, a2`） |
 |---|---|---|---|---|---|---|---|---|
-| R-type | `0000000` (`0x00`) | `rs2` | `rs1` | `101` (`0x5`) | `rd` | `0001011` (`0x0B`) | `01100` | `0x00C5D50B` |
+| R-type | `0000000` (`0x00`) | `rs2` | `rs1` | `000` (`0x0`) | `rd` | `0001011` (`0x0B`) | `01100` | `0x00C5850B` |
 
 ### 1.2 實驗程式主體與計數規則
 本實驗沿用課程 `top2_4_demo/ripes/gen_input.py 1114405019` 產生的 **64 筆 32-bit 個人輸入陣列** `in_buf[0..63]`，對每個索引 $i \in [0, 63]$ 計算：
@@ -129,11 +129,11 @@ $$\text{out\_buf}[i] = \text{rotl32}(\text{in\_buf}[i],\ i)$$
 2. 僅修改 `www/src/functions.php` 六處函式（完整 diff 見附錄與 [`functions.php.diff`](../cp5/functions.php.diff)）：
    - `ALU()`：新增控制碼 `"01100"` 實作 32-bit 循環左移（以 `GMPToBin(..., 32, 0)` 取低 5 位元 `n = rs2[4:0]`，妥善處理 `n = 0` 與負數 `rs2`）。
    - `ctrlUnit()`：新增 `case hexdec('0B')`（R-type：`ex="100000"`, `mem="00000"`, `wb="10"`）。
-   - `ctrlAlu()`：當 `op == 0x0B`、`funct3 == 5`、`funct7 == 0` 時輸出 ALU 控制碼 `"01100"`。
+   - `ctrlAlu()`：當 `op == 0x0B`、`funct3 == 0`、`funct7 == 0` 時輸出 ALU 控制碼 `"01100"`。
    - `decInstr()`：新增 `case 'rotl'` 呼叫 `decTypeR()` 產生 32-bit 機器碼。
-   - `instrName()`：反組譯 `op == 0x0B, funct3 == 5, funct7 == 0` 為 `'rotl'`。
+   - `instrName()`：反組譯 `op == 0x0B, funct3 == 0, funct7 == 0` 為 `'rotl'`。
    - `instrType()`：將 `hexdec('0B')` 加入 `'R'` 型別判斷。
-3. 透過 [`Dockerfile`](../cp5/Dockerfile) 建置 `webrisc-v-app:latest` 並匯出本機 `webrisc-v-app.tar`（SHA-256：`68063d18ddbd3822b23a8e1e5d2eddaeefc2d5fac328a93e2caadb12828a52ae`，已以 `docker load -i webrisc-v-app.tar` 驗證可載入；依課程規定映像檔不納入 Git repo）。
+3. 透過 [`Dockerfile`](../cp5/Dockerfile) 建置 `webrisc-v-app:latest` 並匯出本機 `webrisc-v-app.tar`（SHA-256：`95c86d33bfee91729dead0c7ee71fdb03813a9f1ec1c99d2a3d128a13f005549`，已以 `docker load -i webrisc-v-app.tar` 驗證可載入；依課程規定映像檔不納入 Git repo）。
 4. 模擬器設定：32-bit `RV32IM`（Registers 欄位顯示 `Binary Value (32 bit)`；程式僅使用 RV32I + 自訂 `rotl`）、`Forwarding: Activated`、`Branch Hazard Handling: Flush Instruction`，無 `ecall` 自然結束。
    - （備註：WebRISC-V 1.8.6 網頁上方下拉選單在部分頁面切換後視覺上會顯示預設文字 `RV64IM`，但實際 session 狀態可由左側暫存器表標頭 `Binary Value (32 bit)` 確認為 32-bit 模式。）
 
@@ -230,7 +230,7 @@ $$\text{Cycles} = \text{instrs.retired} + (\text{Cycles} - \text{instrs.retired}
 
 ```diff
 diff --git a/www/src/functions.php b/www/src/functions.php
-index baa2df0..0de9b0a 100644
+index baa2df0..b9a5a3a 100644
 --- a/www/src/functions.php
 +++ b/www/src/functions.php
 @@ -236,6 +236,19 @@ function ALU($controllo,$dato1,$dato2)
@@ -273,7 +273,7 @@ index baa2df0..0de9b0a 100644
 +      {
 +        switch($funct3)
 +        {
-+          case hexdec(5):
++          case hexdec(0):
 +            if ($funct7==hexdec(0)) //rotl
 +              $function_ret="01100";
 +            break;
@@ -289,7 +289,7 @@ index baa2df0..0de9b0a 100644
 +    case 'rotl':
 +      $tipo='R';
 +      $op=hexdec('0B');
-+      $funct3=hexdec(5);
++      $funct3=hexdec(0);
 +      $funct7=hexdec(0);
 +      decTypeR($a,$rd,$rs1,$rs2);
 +      break;
@@ -305,7 +305,7 @@ index baa2df0..0de9b0a 100644
 +  {
 +    switch ($funct3)
 +    {
-+      case hexdec(5):
++      case hexdec(0):
 +        if ($funct7==hexdec(0))
 +          $function_ret='rotl';
 +        break;

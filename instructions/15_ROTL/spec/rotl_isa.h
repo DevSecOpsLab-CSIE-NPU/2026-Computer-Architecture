@@ -6,13 +6,13 @@
  *
  *   rotl rd, rs1, rs2      rd = rs1 循環左移 (rs2 & 31) 位
  *
- * funct3 / funct7 依課程上游 before-mid-term/custom0_encoding_plan.csv
- * 與 README.md 權威編碼表為 101 / 0000000(rotl a0, a1, a2 = 0x00C5D50B)。
+ * funct3 / funct7 依課程公告(2026/10/27,供後續拉電路使用)為 000 / 0000000
+ * (rotl a0, a1, a2 = 0x00C5850B)。
  * C、組合語言與 Python 工具都會讀這個檔案。
  */
 #define ROTL_OPCODE 0x0B /* custom-0 = 0001011 */
-#define ROTL_FUNCT3 0x5  /* 101,依上游 custom0_encoding_plan.csv */
-#define ROTL_FUNCT7 0x00 /* 0000000 */
+#define ROTL_FUNCT3 0x0  /* 000,依課程公告(全為 0) */
+#define ROTL_FUNCT7 0x00 /* 0000000,依課程公告(全為 0) */
 
 #define ROTL_STR_(x) #x
 #define ROTL_STR(x) ROTL_STR_(x)

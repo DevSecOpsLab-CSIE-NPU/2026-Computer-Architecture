@@ -1,5 +1,5 @@
 diff --git a/www/src/functions.php b/www/src/functions.php
-index baa2df0..0de9b0a 100644
+index baa2df0..b9a5a3a 100644
 --- a/www/src/functions.php
 +++ b/www/src/functions.php
 @@ -236,6 +236,19 @@ function ALU($controllo,$dato1,$dato2)
@@ -42,7 +42,7 @@ index baa2df0..0de9b0a 100644
 +      {
 +        switch($funct3)
 +        {
-+          case hexdec(5):
++          case hexdec(0):
 +            if ($funct7==hexdec(0)) //rotl
 +              $function_ret="01100";
 +            break;
@@ -58,7 +58,7 @@ index baa2df0..0de9b0a 100644
 +    case 'rotl':
 +      $tipo='R';
 +      $op=hexdec('0B');
-+      $funct3=hexdec(5);
++      $funct3=hexdec(0);
 +      $funct7=hexdec(0);
 +      decTypeR($a,$rd,$rs1,$rs2);
 +      break;
@@ -74,7 +74,7 @@ index baa2df0..0de9b0a 100644
 +  {
 +    switch ($funct3)
 +    {
-+      case hexdec(5):
++      case hexdec(0):
 +        if ($funct7==hexdec(0))
 +          $function_ret='rotl';
 +        break;
