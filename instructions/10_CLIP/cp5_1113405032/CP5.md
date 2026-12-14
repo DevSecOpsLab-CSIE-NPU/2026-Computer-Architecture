@@ -10,6 +10,7 @@
 | 2026-12-14 | Claude（Claude Code） | 產生 baseline 與 CLIP 組合語言、編譯 `baseline.elf` | 用本組 CP2 的 `clip_slt_mask` 當對照組 | 驗證：WebRISC-V 的 `out_buf` 兩版都是 64/64 正確；`baseline.elf` 的輸出與 `expected_1113405032.txt` 64/64 相同 |
 | 2026-12-14 | Claude（Claude Code） | 量測、分析流水線、寫報告初稿 | 統計 stall 與 flush 的次數 | 驗證：1157 + 4 + 127 = 1288、453 + 4 + 191 = 648，與 WebRISC-V 顯示一致 |
 | 2026-12-14 | Claude（Claude Code） | 指導 Ripes 與 WebRISC-V 的操作、檢查截圖 | 問每一步要按哪裡、要截什麼圖 | 我自己操作並截圖。驗證：Ripes 的 out_buf[0]–[7] 與 [63] 和 expected 檔逐一比對相同；兩版 WebRISC-V 的 out_buf 相同 |
+| 2026-12-14 | Claude（Claude Code） | 在我的電腦上建置、匯出映像檔，並上傳與開 PR | 請它依課程的 Dockerfile 建置並上傳 | 驗證：刪除原映像檔，用 `docker load` 載回 tar 再執行，週期仍是 1288 與 648，輸出 64/64 正確 |
 
 ## 第 1 段：Ripes
 
@@ -97,6 +98,14 @@ CPI 從 1.113 升到 1.430，不代表變慢。停頓的次數差不多，但指
 ![baseline 在 Ripes 的數值](figures/ripes_clipbaseline_stats.jpg)
 
 差異：WebRISC-V 多 1 週期，出現在最後一次「不跳轉」的 `bne`。WebRISC-V 的 `bne` 會等前一條 `addi` 的結果，不跳轉也停 1 週期（圖中最後一列的 `-`），Ripes 不會。這和課程 CALIBRATION.md 的結果相同。兩版的迴圈尾端相同，所以這個差距不影響結論。
+
+## 映像檔
+
+`webrisc-v-app.tar` 超過 GitHub 單檔 100 MB 上限，所以放在 [Release](https://github.com/kelejun610-hue/2026-Computer-Architecture/releases/download/cp5-1113405032-docker/webrisc-v-app.tar)。
+
+- 大小：179,523,072 bytes
+- SHA-256：`b0345f9566bcaea9fc88063d42eba51b0b415309ab10ead77254e94d09e6a069`
+- 使用：`docker load -i webrisc-v-app.tar`，再執行 `docker run -d -p 80:80 webrisc-v-app:latest`
 
 ## 限制
 
