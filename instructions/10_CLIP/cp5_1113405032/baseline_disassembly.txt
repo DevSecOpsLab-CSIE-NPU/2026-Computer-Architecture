@@ -1,0 +1,54 @@
+
+baseline.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00001837          	lui	a6,0x1
+   4:	0bc80813          	addi	a6,a6,188 # 10bc <in_buf>
+   8:	000018b7          	lui	a7,0x1
+   c:	10080313          	addi	t1,a6,256
+  10:	1bc88893          	addi	a7,a7,444 # 11bc <out_buf>
+  14:	00082603          	lw	a2,0(a6)
+  18:	00865593          	srli	a1,a2,0x8
+  1c:	01861793          	slli	a5,a2,0x18
+  20:	01065693          	srli	a3,a2,0x10
+  24:	01859593          	slli	a1,a1,0x18
+  28:	4187d793          	srai	a5,a5,0x18
+  2c:	01869693          	slli	a3,a3,0x18
+  30:	4185d593          	srai	a1,a1,0x18
+  34:	4186d693          	srai	a3,a3,0x18
+  38:	00078713          	mv	a4,a5
+  3c:	41865613          	srai	a2,a2,0x18
+  40:	00b7d463          	bge	a5,a1,48 <_start+0x48>
+  44:	00058713          	mv	a4,a1
+  48:	00068513          	mv	a0,a3
+  4c:	00c6d463          	bge	a3,a2,54 <_start+0x54>
+  50:	00060513          	mv	a0,a2
+  54:	00f5d463          	bge	a1,a5,5c <_start+0x5c>
+  58:	00058793          	mv	a5,a1
+  5c:	00d65463          	bge	a2,a3,64 <_start+0x64>
+  60:	00060693          	mv	a3,a2
+  64:	00d7d463          	bge	a5,a3,6c <_start+0x6c>
+  68:	00068793          	mv	a5,a3
+  6c:	00070693          	mv	a3,a4
+  70:	00e55463          	bge	a0,a4,78 <_start+0x78>
+  74:	00050693          	mv	a3,a0
+  78:	00d7d463          	bge	a5,a3,80 <_start+0x80>
+  7c:	00068793          	mv	a5,a3
+  80:	00879793          	slli	a5,a5,0x8
+  84:	01079793          	slli	a5,a5,0x10
+  88:	0107d793          	srli	a5,a5,0x10
+  8c:	00a75463          	bge	a4,a0,94 <_start+0x94>
+  90:	00050713          	mv	a4,a0
+  94:	0ff77713          	zext.b	a4,a4
+  98:	00e7e7b3          	or	a5,a5,a4
+  9c:	00f8a023          	sw	a5,0(a7)
+  a0:	00480813          	addi	a6,a6,4
+  a4:	00488893          	addi	a7,a7,4
+  a8:	f70316e3          	bne	t1,a6,14 <_start+0x14>
+  ac:	05d00893          	li	a7,93
+  b0:	00000513          	li	a0,0
+  b4:	00000073          	ecall
+  b8:	0000006f          	j	b8 <_start+0xb8>

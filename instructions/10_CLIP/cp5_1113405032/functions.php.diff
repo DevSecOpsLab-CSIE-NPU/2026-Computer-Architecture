@@ -1,0 +1,82 @@
+diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..88151d7 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -183,6 +183,16 @@ function ALU($controllo,$dato1,$dato2)
+       $risultato=(gmp_cmp($dato1,$dato2)<0)?"1":"0";
+       break;
+ 
++    case "10111": //CLIP (custom-0): rd = min(max(rs1,-128),127)
++      $dato1=BinToGMP(GMPToBin($dato1,$_SESSION['XLEN'],0),0);
++      if (gmp_cmp($dato1,"127")>0)
++        $risultato="127";
++      else if (gmp_cmp($dato1,"-128")<0)
++        $risultato="-128";
++      else
++        $risultato=gmp_strval($dato1);
++      break;
++
+     case "01000": //MUL
+       $HILO=gmp_strval(gmp_mul($dato1,$dato2));
+       $HILO_bin=GMPToBin($HILO,2*$_SESSION['XLEN'],0);
+@@ -506,6 +516,11 @@ function ctrlUnit($instruction)
+       $mem="00000";
+       $wb="10";
+       break;
++    case hexdec('0B'): //custom-0 (CLIP)
++      $ex="100000";
++      $mem="00000";
++      $wb="10";
++      break;
+ 
+     //type I
+     case hexdec(13):
+@@ -752,6 +767,11 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+             break;
+         }
+       }
++      else if ($op==hexdec('0B'))
++      {
++        if ($funct3==hexdec(0) && $funct7==hexdec(1)) //clip
++          $function_ret="10111";
++      }
+       else if ($op==hexdec(13))
+       {
+         switch ($funct3)
+@@ -831,6 +851,15 @@ function decInstr($istr,$XLEN)
+ 
+   switch ($cmd)
+   {
++    case 'clip': //clip rd, rs1 (rs2 = x0)
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(0);
++      $funct7=hexdec(1);
++      $a=$a.', x0';
++      decTypeR($a,$rd,$rs1,$rs2);
++      break;
++
+     case 'add':
+       $tipo='R';
+       $op=hexdec(33);
+@@ -2671,6 +2700,11 @@ function instrName($op,$funct3,$funct7,$rs2)
+         break;
+     }
+   }
++  else if ($op==hexdec('0B'))
++  {
++    if ($funct3==hexdec(0) && $funct7==hexdec(1))
++      $function_ret='clip';
++  }
+   else if ($op==hexdec('6F'))
+   {
+     $function_ret='jal';
+@@ -2704,7 +2738,7 @@ function instrType($op)
+   $op=intval($op);
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
+     $type='R';
+   }
