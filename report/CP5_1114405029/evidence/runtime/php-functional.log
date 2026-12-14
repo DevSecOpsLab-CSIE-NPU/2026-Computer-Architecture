@@ -1,0 +1,5 @@
+PASS ALU vectors: 194
+PASS encoding and dispatch checks: 17
+PASS invalid/unsupported checks: 15
+PASS RV32I checks: 9
+TOTAL PASS: 235
