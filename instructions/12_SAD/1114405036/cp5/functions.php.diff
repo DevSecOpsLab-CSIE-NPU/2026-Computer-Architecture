@@ -1,0 +1,183 @@
+﻿diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..08fdd7c 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -146,7 +146,7 @@ function twoComplement($str)
+ //################### FUNCTIONS: ARCHITECTURAL ELEMENTS #######################
+ 
+ //#############################################################################
+-function ALU($controllo,$dato1,$dato2)
++function ALU($controllo,$dato1,$dato2,$dato3=null)
+ {
+   $dato1=strval($dato1);
+   $dato2=strval($dato2);
+@@ -359,6 +359,56 @@ function ALU($controllo,$dato1,$dato2)
+       $risultato=$HI_val;
+       break;
+ 
++    case "01100": //SAD: rd = (rd_old + |signed32(rs1) - signed32(rs2)|) mod 2^32
++      $mask32=gmp_init('0xFFFFFFFF',16);
++      $sign32=gmp_init('0x80000000',16);
++      $mod32=gmp_init('0x100000000',16);
++      $u1=gmp_and(gmp_init($dato1),$mask32);
++      $s1=(gmp_cmp($u1,$sign32)>=0)?gmp_sub($u1,$mod32):$u1;
++      $u2=gmp_and(gmp_init($dato2),$mask32);
++      $s2=(gmp_cmp($u2,$sign32)>=0)?gmp_sub($u2,$mod32):$u2;
++      $diff=gmp_abs(gmp_sub($s1,$s2));
++      if ($dato3!==null) {
++        $rd_old=strval($dato3);
++      } else {
++        $rd_old="0";
++        if (isset($GLOBALS['ID_EX_RD'])) {
++          $rd_idx=intval($GLOBALS['ID_EX_RD']);
++          if ($rd_idx!=0) {
++            if (isset($_SESSION['forwarding']) && $_SESSION['forwarding']==1) {
++              if (isset($GLOBALS['EX_MEM_RegW']) && $GLOBALS['EX_MEM_RegW']==$rd_idx && isset($GLOBALS['EX_MEM_WB']) && substr($GLOBALS['EX_MEM_WB'],0,1)=="1") {
++                $rd_old=strval($GLOBALS['EX_MEM_RIS']);
++              } else if (isset($GLOBALS['MEM_WB_RegW']) && $GLOBALS['MEM_WB_RegW']==$rd_idx && isset($GLOBALS['MEM_WB_WB']) && substr($GLOBALS['MEM_WB_WB'],0,1)=="1") {
++                $rd_old=strval($GLOBALS['WBdata']);
++              } else if (isset($GLOBALS['registri'][$rd_idx])) {
++                $rd_old=strval($GLOBALS['registri'][$rd_idx]);
++              }
++            } else if (isset($GLOBALS['registri'][$rd_idx])) {
++              $rd_old=strval($GLOBALS['registri'][$rd_idx]);
++            }
++          }
++        }
++      }
++      $u_acc=gmp_and(gmp_init($rd_old),$mask32);
++      $sum32=gmp_and(gmp_add($u_acc,$diff),$mask32);
++      $res=(gmp_cmp($sum32,$sign32)>=0)?gmp_sub($sum32,$mod32):$sum32;
++      $risultato=gmp_strval($res);
++      break;
++
++    case "11100": //TOP2_4: rd = {second[7:0], max[7:0]} from 4 signed int8 lanes of rs1
++      $u32=gmp_and(gmp_init($dato1),gmp_init('0xFFFFFFFF',16));
++      $lanes=array();
++      for ($i=0; $i<4; $i++) {
++        $b=gmp_intval(gmp_and(gmp_div_q($u32,gmp_pow("2",8*$i)),gmp_init('0xFF',16)));
++        if ($b>=128) $b-=256;
++        $lanes[]=$b;
++      }
++      rsort($lanes,SORT_NUMERIC);
++      $mx=$lanes[0]&0xFF;
++      $sec=$lanes[1]&0xFF;
++      $risultato=strval(($sec<<8)|$mx);
++      break;
++
+     default:
+       $risultato="0";
+       break;
+@@ -506,6 +556,11 @@ function ctrlUnit($instruction)
+       $mem="00000";
+       $wb="10";
+       break;
++    case hexdec('0B'): //custom-0 (SAD, TOP2_4)
++      $ex="100000";
++      $mem="00000";
++      $wb="10";
++      break;
+ 
+     //type I
+     case hexdec(13):
+@@ -812,6 +867,21 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+             break;
+         }
+       }
++      else if ($op==hexdec('0B'))
++      {
++        switch ($funct3)
++        {
++          case hexdec(4):
++            if ($funct7==hexdec(0)) //sad
++              $function_ret="01100";
++            break;
++
++          case hexdec(6):
++            if ($funct7==hexdec(0)) //top2_4
++              $function_ret="11100";
++            break;
++        }
++      }
+       break;
+   }
+ 
+@@ -1379,6 +1449,33 @@ function decInstr($istr,$XLEN)
+       decTypeI($a,$rd,$rs1,$imm);
+       break;
+ 
++    case 'sad':
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(4);
++      $funct7=hexdec(0);
++      decTypeR($a,$rd,$rs1,$rs2);
++      break;
++
++    case 'top2_4':
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(6);
++      $funct7=hexdec(0);
++      $parts=array_map('trim',explode(',',$a));
++      if (count($parts)==2 && $parts[0]!=='' && $parts[1]!=='') {
++        $rd=$parts[0];
++        $rs1=$parts[1];
++        $rs2='x0';
++      } else if (count($parts)==3) {
++        decTypeR($a,$rd,$rs1,$rs2);
++      } else {
++        $rd='ERR';
++        $rs1='ERR';
++        $rs2='ERR';
++      }
++      break;
++
+     case 'j':
+       $tipo='UJ';
+       $op=hexdec('6F');
+@@ -2692,6 +2789,23 @@ function instrName($op,$funct3,$funct7,$rs2)
+   {
+     $function_ret='lui';
+   }
++  else if ($op==hexdec('0B'))
++  {
++    switch ($funct3)
++    {
++      case hexdec(4):
++        if ($funct7==hexdec(0))
++          $function_ret='sad';
++        break;
++      case hexdec(6):
++        if ($funct7==hexdec(0))
++          $function_ret='top2_4';
++        break;
++      default:
++        $function_ret='';
++        break;
++    }
++  }
+ 
+   return $function_ret;
+ }
+@@ -2704,7 +2818,7 @@ function instrType($op)
+   $op=intval($op);
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
+     $type='R';
+   }
+@@ -2751,7 +2865,10 @@ function encInstr($a) {
+     $rd=substr($a,20,5);
+     $rs1=substr($a,12,5);
+     $rs2=substr($a,7,5);
+-    $istruzione=$oper." ".encRegister(BinToGMP($rd,1)).", ".encRegister(BinToGMP($rs1,1)).", ".encRegister(BinToGMP($rs2,1));
++    if ($oper=="top2_4")
++      $istruzione=$oper." ".encRegister(BinToGMP($rd,1)).", ".encRegister(BinToGMP($rs1,1));
++    else
++      $istruzione=$oper." ".encRegister(BinToGMP($rd,1)).", ".encRegister(BinToGMP($rs1,1)).", ".encRegister(BinToGMP($rs2,1));
+   }
+   else if ($tipo=="I")
+   {
