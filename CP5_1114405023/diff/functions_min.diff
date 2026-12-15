@@ -1,0 +1,77 @@
+diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..75d9927 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -153,6 +153,12 @@ function ALU($controllo,$dato1,$dato2)
+ 
+   switch ($controllo)
+   {
++    case "00111": //CUSTOM MIN
++      $dato1=BinToGMP(GMPToBin($dato1,32,0),0);
++      $dato2=BinToGMP(GMPToBin($dato2,32,0),0);
++      $risultato=(gmp_cmp($dato1,$dato2)<0)?$dato1:$dato2;
++      break;
++
+     case "00000": //AND
+       $risultato=gmp_strval(gmp_and($dato1,$dato2));
+       break;
+@@ -496,6 +502,7 @@ function ctrlUnit($instruction)
+   switch ($op)
+   {
+     //type R
++    case hexdec('0B'): //CUSTOM MIN
+     case hexdec(33):
+       $ex="100000";
+       $mem="00000";
+@@ -644,7 +651,11 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+       break;
+ 
+     case "10": //arithmetic
+-      if ($op==hexdec(33))
++      if ($op==hexdec('0B')) {
++        if ($funct7==0 && $funct3==2)
++          $function_ret="00111";
++      }
++      else if ($op==hexdec(33))
+       {
+         switch($funct3)
+         {
+@@ -831,6 +842,19 @@ function decInstr($istr,$XLEN)
+ 
+   switch ($cmd)
+   {
++    case 'min':
++      if ($XLEN!=32) {
++        $tipo='ERR';
++        $function_ret='ERR';
++        break;
++      }
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=2;
++      $funct7=0;
++      decTypeR($a,$rd,$rs1,$rs2);
++      break;
++
+     case 'add':
+       $tipo='R';
+       $op=hexdec(33);
+@@ -2405,6 +2429,9 @@ function encRegister($reg)
+ //Identify instruction name
+ function instrName($op,$funct3,$funct7,$rs2)
+ {
++  if ($op==hexdec('0B') && $funct3==2 && $funct7==0)
++    return 'min';
++
+   $funct6=BinToGMP(substr(GMPToBin($funct7,7,1),0,6),1);
+   $function_ret='';
+ 
+@@ -2704,7 +2731,7 @@ function instrType($op)
+   $op=intval($op);
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
+     $type='R';
+   }
