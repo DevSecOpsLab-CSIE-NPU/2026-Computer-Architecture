@@ -1,0 +1,58 @@
+diff --git a/www/src/functions.php b/www/src/functions.php
+index 38a5926..4f8dd39 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -623,7 +623,7 @@ function ctrlUnit($instruction)
+       $wb="10";
+       break;
+ 
+-    case hexdec(123): //bitrev (custom opcode)
++    case hexdec('0B'): //bitrev (custom-0 opcode)
+       $ex="100000";
+       $mem="00000";
+       $wb="10";
+@@ -824,7 +824,7 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+             break;
+         }
+       }
+-      else if ($op==hexdec(123))
++      else if ($op==hexdec('0B'))
+       {
+         // bitrev custom instruction
+         $function_ret="11100"; // bitrev ALU operation
+@@ -1534,10 +1534,11 @@ function decInstr($istr,$XLEN)
+ 
+     case 'bitrev':
+       $tipo='R';
+-      $op=hexdec(123);
+-      $funct3=hexdec(0);
+-      $funct7=hexdec(0);
++      $op=hexdec('0B');
++      $funct3=hexdec(1);
++      $funct7=hexdec(1);
+       decTypeR($a,$rd,$rs1,$rs2);
++      if ($rs2==='ERR') $rs2='x0';
+       break;
+ 
+     default:
+@@ -2433,6 +2434,11 @@ function instrName($op,$funct3,$funct7,$rs2)
+   $funct6=BinToGMP(substr(GMPToBin($funct7,7,1),0,6),1);
+   $function_ret='';
+ 
++  if ($op==hexdec('0B'))
++  {
++    $function_ret='bitrev';
++  }
++
+   if ($op==hexdec(33))
+   {
+     switch ($funct3)
+@@ -2729,7 +2735,7 @@ function instrType($op)
+   $op=intval($op);
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
+     $type='R';
+   }
