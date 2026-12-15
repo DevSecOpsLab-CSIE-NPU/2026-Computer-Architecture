@@ -1,0 +1,1 @@
+Ripes.exe --mode cli --src group17_BITREV/src/cp5/ripes_baseline_bitrev_1114405020.s -t asm --proc RV32_5S --timeout 30000 --regs --cycles --iret --cpi --ipc --reginit 17=93 --output group17_BITREV/report/cp5/ripes-baseline-same-source.txt
