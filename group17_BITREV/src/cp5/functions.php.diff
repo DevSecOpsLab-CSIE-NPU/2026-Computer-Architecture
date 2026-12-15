@@ -1,0 +1,111 @@
+diff --git a/Dockerfile b/Dockerfile
+index df43bb2..04caf8b 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -1,5 +1,7 @@
+ FROM php:8.0-apache
+ 
+ RUN apt-get update && \
+-    apt-get -y install libgmp-dev && \
++    apt-get -y install libgmp-dev && \
+     docker-php-ext-install gmp
++
++COPY www/ /var/www/html/
+diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..fb81641 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -161,6 +161,11 @@ function ALU($controllo,$dato1,$dato2)
+       $risultato=gmp_strval(gmp_xor($dato1,$dato2));
+       break;
+ 
++    case "11100": //BITREV: reverse the 32 bits of dato1
++      $bits=GMPToBin($dato1,32,0);
++      $risultato=BinToGMP(strrev($bits),0);
++      break;
++
+     case "00001": //OR
+       $risultato=gmp_strval(gmp_or($dato1,$dato2));
+       break;
+@@ -507,6 +512,22 @@ function ctrlUnit($instruction)
+       $wb="10";
+       break;
+ 
++    // Custom-0 BITREV (teacher allocation: funct7=0000001, funct3=001, rs2=x0)
++    case hexdec('0B'):
++      $funct7=BinToGMP(substr($instruction,0,7),1);
++      $rs2=BinToGMP(substr($instruction,7,5),1);
++      if ($funct3==hexdec(1) && $funct7==hexdec(1) && $rs2==0) {
++        $ex="100000";
++        $mem="00000";
++        $wb="10";
++      }
++      else {
++        $ex="000000";
++        $mem="00000";
++        $wb="00";
++      }
++      break;
++
+     //type I
+     case hexdec(13):
+       $ex="100001";
+@@ -812,6 +833,12 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
+             break;
+         }
+       }
++      else if ($op==hexdec('0B'))
++      {
++        if ($funct3==hexdec(1) && $funct7==hexdec(1)) {
++          $function_ret="11100"; //BITREV
++        }
++      }
+       break;
+   }
+@@ -839,6 +866,23 @@ function decInstr($istr,$XLEN)
+       decTypeR($a,$rd,$rs1,$rs2);
+       break;
+ 
++    case 'bitrev':
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(1);
++      $funct7=hexdec(1);
++      $operands=explode(',', $a);
++      if (count($operands)==2) {
++        $a=trim($a).', x0';
++        decTypeR($a,$rd,$rs1,$rs2);
++      }
++      else {
++        $rd='ERR';
++        $rs1='ERR';
++        $rs2='ERR';
++      }
++      break;
++
+     case 'addw':
+       if ($XLEN==64) {
+         $tipo='R';
+@@ -2675,6 +2719,11 @@ function instrName($op,$funct3,$funct7,$rs2)
+   {
+     $function_ret='jal';
+   }
++  else if ($op==hexdec('0B'))
++  {
++    if ($funct3==hexdec(1) && $funct7==hexdec(1) && $rs2==0)
++      $function_ret='bitrev';
++  }
+   else if ($op==hexdec(73))
+   {
+     if ($rs2==0)
+@@ -2704,7 +2753,7 @@ function instrType($op)
+   $type='';
+ 
+-  if (($op==hexdec(33))||($op==hexdec('3B')))
++  if (($op==hexdec(33))||($op==hexdec('3B'))||($op==hexdec('0B')))
+   {
+     $type='R';
+   }
+
+Source checkout: WebRISC-V commit `ea0d51f9142775d56925bd46160734771f7aadc9`, branch `my-custom-isa`.
+Full modified file: `group17_BITREV/src/cp5/WebRISC-V/www/src/functions.php`.
