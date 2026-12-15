@@ -1,0 +1,51 @@
+diff --git a/www/src/functions.php b/www/src/functions.php
+index baa2df0..8a4c17b 100644
+--- a/www/src/functions.php
++++ b/www/src/functions.php
+@@ -238,0 +239,8 @@ function ALU($controllo,$dato1,$dato2)
++    case "11100": //BITREV (CP5 custom)
++      $u32=gmp_mod(gmp_init($dato1),gmp_init("4294967296"));
++      if (gmp_cmp($u32,gmp_init("2147483648"))>=0)
++        $u32=gmp_sub($u32,gmp_init("4294967296"));
++      $val=GMPToBin(gmp_strval($u32),32,0);
++      $risultato=BinToGMP(strrev($val),0);
++      break;
++
+@@ -619,0 +628,6 @@ function ctrlUnit($instruction)
++    case hexdec('0B'): //BITREV custom-0 (CP5)
++      $ex="100000";
++      $mem="00000";
++      $wb="10";
++      break;
++
+@@ -646,0 +661,5 @@ function ctrlAlu($ctrl,$funct7,$funct3,$op)
++      if ($op==hexdec('0B'))
++      {
++        if (($funct3==hexdec(1)) && ($funct7==hexdec(1))) //bitrev
++          $function_ret="11100";
++      }
+@@ -961,0 +981,13 @@ function decInstr($istr,$XLEN)
++    case 'bitrev': // CP5 custom: bitrev rd, rs1
++      $tipo='R';
++      $op=hexdec('0B');
++      $funct3=hexdec(1);
++      $funct7=hexdec(1);
++      $rd=strtok($a,',');
++      $a=substr($a,strlen($a)-(strlen($a)-(strlen($rd)+1)));
++      $rd=trim($rd);
++      $rs1=strtok($a,PHP_EOL);
++      $rs1=trim($rs1);
++      $rs2='x0';
++      break;
++
+@@ -2694,0 +2727,5 @@ function instrName($op,$funct3,$funct7,$rs2)
++  else if ($op==hexdec('0B'))
++  {
++    if (($funct3==hexdec(1)) && ($funct7==hexdec(1)))
++      $function_ret='bitrev';
++  }
+@@ -2710,0 +2748,4 @@ function instrType($op)
++  if ($op==hexdec('0B'))
++  {
++    $type='R';
++  }

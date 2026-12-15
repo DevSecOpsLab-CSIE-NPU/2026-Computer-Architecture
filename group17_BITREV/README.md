@@ -29,12 +29,14 @@ group17_BITREV/
 │       └── README.md              # 指令語意與說明
 ├── report/
 │   ├── README.md
-│   ├── CP1.md  CP2.md  CP3.md     # 各 Checkpoint 報告（六段式）
-│   └── figures/                   # 報告用圖表
+│   ├── CP1.md  CP2.md  CP3.md     # 各 Checkpoint 報告
+│   ├── CP5.md                     # cycles / CPI 比較報告
+│   └── figures/                   # 報告用圖表與模擬截圖
 └── src/
     ├── README.md
     ├── c_baseline/                # CP1：C 參考實作、測資、測試、Makefile
-    └── rv32im/                    # CP2：RV32IM 組合語言與指令統計
+    ├── rv32im/                    # CP2：RV32IM 組合語言與指令統計
+    └── cp5/                       # CP5：WebRISC-V baseline 與加速版組語
 ```
 
 ## CP ↔ 目錄 對照（PR 分界）
@@ -44,6 +46,7 @@ group17_BITREV/
 | **CP1** C baseline | `src/c_baseline/` + `report/CP1.md` | `cp1-submit` |
 | **CP2** RV32IM 實作 | `src/rv32im/` + `report/CP2.md` | `cp2-submit` |
 | **CP3** 指令規格與編碼 | [主報告](report/CP3.md)、[語意與虛擬碼](instructions/BITREV/README.md)、[B：編碼及驗證](report/cp3-b/README.md)、[C：指令數比較](report/cp3-c/README.md)、[圖表](report/figures/README.md) | `cp3-submit`（預定提交tag，非已完成聲明） |
+| **CP5** cycles 與 CPI 比較 | [報告](report/CP5.md)、`src/cp5/`、`report/cp5/`、`report/figures/cp5/` | `dev/1114405020` |
 
 ## 繳交流程
 
@@ -58,5 +61,5 @@ group17_BITREV/
 |---|---|
 | `instructions/BITREV/README.md` | BITREV 語意與說明 |
 | `src/c_baseline/README.md` | CP1 成品說明與使用方式 |
-| [CP1](report/CP1.md)、[CP2](report/CP2.md)、[CP3](report/CP3.md) | 各 Checkpoint 六段式報告 |
+| [CP1](report/CP1.md)、[CP2](report/CP2.md)、[CP3](report/CP3.md)、[CP5](report/CP5.md) | 各 Checkpoint 報告 |
 | `CONTRIBUTIONS.md` | 個人貢獻聲明（每人至少 15%，加總 100%） |

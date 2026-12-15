@@ -1,0 +1,5 @@
+platform,program,cycles,instrs_retired,cpi,ipc,notes
+Ripes,RV32I baseline (C-ELF course flags),52436,37260,1.41,0.711,5-stage w/ forwarding; out_buf verified at 0x11F8
+WebRISC-V,RV32I baseline (.s),21129,16966,1.25,0.803,RV32IM + Forwarding Activated
+WebRISC-V,BITREV accel,649,454,1.43,0.700,RV32IM + Forwarding Activated; speedup 32.6x
+WebRISC-V,BITREV accel (fwd OFF),909,454,2.00,0.500,reference only: forwarding effect
