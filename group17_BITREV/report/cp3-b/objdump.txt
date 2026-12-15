@@ -1,0 +1,10 @@
+
+insn-test.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <.text>:
+   0:	0205150b          	.insn	4, 0x0205150b
+   4:	0205928b          	.insn	4, 0x0205928b
+   8:	0209148b          	.insn	4, 0x0209148b
