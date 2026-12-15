@@ -1,0 +1,24 @@
+WebRISC-V corrected-encoding validation
+========================================
+Source version: Mariotti94/WebRISC-V ea0d51f
+Architecture: RV32IM (XLEN=32)
+Forwarding: Activated
+Docker image: webrisc-v-app:cp5-1114405020
+
+Decoder/ALU checks in PHP 8.0 container:
+- php -l www/src/functions.php: no syntax errors
+- decInstr("bitrev a1, a0", 32): 00000010000001010001010110001011 (0x0205158B)
+- ctrlAlu("10", 1, 1, 11): 11100
+- instrName(11, 1, 1, 0): bitrev
+- ALU("11100", 1, 0): -2147483648 (0x80000000)
+- ALU("11100", 15, 0): -268435456 (0xF0000000)
+- ALU("11100", 305419896, 0): 510274632 (0x1E6A2C48)
+
+Full WebRISC-V runs using the checked-in programs:
+- Baseline: 21,129 displayed cycles; 16,966 dynamic instructions
+- BITREV accelerated: 649 displayed cycles; 454 dynamic instructions
+- Each program wrote 64 output words; all 64 matched expected_1114405020.txt
+
+Exported image archive:
+- webrisc-v-app.tar SHA-256: e02f161eba9f55ab5bb7ac2752771e94ad4493ff372328c8e33074138bc6ab8a
+- GitHub storage uses two parts; concatenate them in the documented order before `docker load`.
