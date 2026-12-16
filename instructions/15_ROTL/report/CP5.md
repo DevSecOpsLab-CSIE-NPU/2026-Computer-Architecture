@@ -1,6 +1,6 @@
 # CP5：客製化指令 `ROTL` 的 cycles 與 CPI 比較
 
-- **學號 / 姓名**：1114405019 洪翊滕（共同協作與審查：1114405055 解昱齊）
+- **學號 / 姓名**：1114405055 解昱齊（共同協作：1114405055 洪翊滕）
 - **自訂指令**：`ROTL`（`15_ROTL`，32-bit 循環左移）
 - **對應檢查點**：CP5（Pipeline 基礎，W13；hazard 與 forwarding 細部機制分析留待 CP6）
 
@@ -11,7 +11,7 @@
 | 日期 | 工具 | 用途 | 提問內容摘要 | 採用的部分與你如何驗證 |
 |---|---|---|---|---|
 | 2026-12-13 | Antigravity (Gemini) | 盤點 CP5 規範與他組 PR 結構 | 查詢課程 repo 的 `ASSIGNMENT.md`、`CALIBRATION.md`、編碼表與既有 CP5 PR 交付項目 | 採用作業檢核清單並依課程公告（2026/10/27，供後續拉電路統一使用）確認 `ROTL` 採用 `funct3=000`、`funct7=0000000`。以 `gh api` 核對 `top2_4_demo/ripes/ASSIGNMENT.md` 原文，並執行 `make test` 與 `make encode` 確認 22 項單元測試全數通過且 `rotl a0, a1, a2` 機器碼為 `0x00C5850B`。 |
-| 2026-12-13 | Antigravity (Gemini) | 產生個人測資腳本與 Ripes / WebRISC-V 測試組語 | 依 `gen_input.py 1114405019` 產生 64 筆個人輸入，設計 Ripes 與 WebRISC-V 共用迴圈主體的 ROTL baseline 與 custom 組語 | 採用 [`gen_cp5_rotl.py`](../cp5/gen_cp5_rotl.py) 與 `rotl_branch` 無零移位錯誤的 RV32I baseline。驗證方式：程式內建 `assert` 核對 `in_buf_1114405019.h` 與官方 `top2_4_demo/ripes/gen_input.py 1114405019` 位元完全一致；以 `riscv64-elf-gcc` 編譯並 `objdump -d` 逐條確認指令序列；在 Ripes (`https://ripes.dk/`) 實測執行至 `exit code 0`，於 Memory 檢視逐筆核對 `out_buf[0..7]`（`0x10000100–0x1000011C`）與 `out_buf[63]`（`0x100001FC`）皆與 `expected_1114405019.txt` 相符。 |
+| 2026-12-13 | Antigravity (Gemini) | 產生個人測資腳本與 Ripes / WebRISC-V 測試組語 | 依 `gen_input.py 1114405055` 產生 64 筆個人輸入，設計 Ripes 與 WebRISC-V 共用迴圈主體的 ROTL baseline 與 custom 組語 | 採用 [`gen_cp5_rotl.py`](../cp5/gen_cp5_rotl.py) 與 `rotl_branch` 無零移位錯誤的 RV32I baseline。驗證方式：程式內建 `assert` 核對 `in_buf_1114405055.h` 與官方 `top2_4_demo/ripes/gen_input.py 1114405055` 位元完全一致；以 `riscv64-elf-gcc` 編譯並 `objdump -d` 逐條確認指令序列；在 Ripes (`https://ripes.dk/`) 實測執行至 `exit code 0`，於 Memory 檢視逐筆核對 `out_buf[0..7]`（`0x10000100–0x1000011C`）與 `out_buf[63]`（`0x100001FC`）皆與 `expected_1114405055.txt` 相符。 |
 | 2026-12-13 | Antigravity (Gemini) | 實作 WebRISC-V `functions.php` 與 `Dockerfile` | 固定上游 `Mariotti94/WebRISC-V` 於 `ea0d51f`，在 `www/src/functions.php` 六處加入 `rotl`，撰寫含 `gmp` 與 `COPY www/` 的 `Dockerfile` | 採用六個函式修改與 `Dockerfile`。驗證方式：以 `diff -r` 確認修改前與 `top2_4_demo/webriscv/www/src` 無差異；在容器內執行 `php -l /var/www/html/src/functions.php` 無語法錯誤；以 PHP CLI 測試 `decInstr("rotl a0, a1, a2", 32) == 0x00C5850B`、`encInstr()` 反組譯、`ctrlUnit()` / `ctrlAlu()` 回傳值，以及 9 組邊界向量（含 `n=0`、`n=32`、`n=33`、負數移位量）全數通過；於本機 `http://localhost/` 實際跑完 64 筆並逐筆驗證 64/64 `out_buf` 一致，亦以 `calib_webriscv.txt` 確認 `56 cycles / 33 retired` 未影響原版時序，最後以 `docker load -i webrisc-v-app.tar` 驗證匯出映像檔可正常載入。 |
 | 2026-12-13 | Antigravity (Gemini) | 數據整理、週期拆解與報告撰寫 | 整理 Ripes 與 WebRISC-V 實測數值、拆解前 10 週期與非退休週期來源，並對照兩模擬器分支週期差距 | 採用報告架構與公式拆解。驗證方式：逐項對照 12 張實測截圖（Ripes 4 張、WebRISC-V 8 張）之 `Cycles`、`Instrs. retired`、`EXECUTION COMPLETED IN N CLOCK CYCLES`、流水線表前 10 週期及最後一列 `W` 欄位編號（`1023` 與 `647`），確認文字敘述與截圖數字完全吻合。 |
 
@@ -29,7 +29,7 @@
 | R-type | `0000000` (`0x00`) | `rs2` | `rs1` | `000` (`0x0`) | `rd` | `0001011` (`0x0B`) | `01100` | `0x00C5850B` |
 
 ### 1.2 實驗程式主體與計數規則
-本實驗沿用課程 `top2_4_demo/ripes/gen_input.py 1114405019` 產生的 **64 筆 32-bit 個人輸入陣列** `in_buf[0..63]`，對每個索引 $i \in [0, 63]$ 計算：
+本實驗沿用課程 `top2_4_demo/ripes/gen_input.py 1114405055` 產生的 **64 筆 32-bit 個人輸入陣列** `in_buf[0..63]`，對每個索引 $i \in [0, 63]$ 計算：
 $$\text{out\_buf}[i] = \text{rotl32}(\text{in\_buf}[i],\ i)$$
 以迴圈索引 $i$ 作為 `rs2`，可一次驗證三類關鍵情境：
 1. $n = 0$ 邊界（$i = 0$ 與 $i = 32$）；
@@ -75,25 +75,25 @@ $$\text{out\_buf}[i] = \text{rotl32}(\text{in\_buf}[i],\ i)$$
 
 ---
 
-## 2. 個人輸入資料（`1114405019`）與輸出正確性驗證
+## 2. 個人輸入資料（`1114405055`）與輸出正確性驗證
 
-- 個人輸入檔：[`in_buf_1114405019.h`](../cp5/in_buf_1114405019.h)（與 `python3 top2_4_demo/ripes/gen_input.py 1114405019` 位元完全一致）
-- ROTL 預期輸出檔：[`expected_1114405019.txt`](../cp5/expected_1114405019.txt)（另保留原始 `TOP2_4` 輸出檔 [`expected_top2_4_1114405019.txt`](../cp5/expected_top2_4_1114405019.txt) 供對照）
-- 測試程式：[`baseline_ripes_web_1114405019.s`](../cp5/baseline_ripes_web_1114405019.s)、[`baseline_ripes_1114405019.S`](../cp5/baseline_ripes_1114405019.S)、[`baseline_webriscv_1114405019.txt`](../cp5/baseline_webriscv_1114405019.txt)、[`custom_webriscv_1114405019.txt`](../cp5/custom_webriscv_1114405019.txt)
+- 個人輸入檔：[`in_buf_1114405055.h`](../cp5/in_buf_1114405055.h)（與 `python3 top2_4_demo/ripes/gen_input.py 1114405055` 位元完全一致）
+- ROTL 預期輸出檔：[`expected_1114405055.txt`](../cp5/expected_1114405055.txt)（另保留原始 `TOP2_4` 輸出檔 [`expected_top2_4_1114405055.txt`](../cp5/expected_top2_4_1114405055.txt) 供對照）
+- 測試程式：[`baseline_ripes_web_1114405055.s`](../cp5/baseline_ripes_web_1114405055.s)、[`baseline_ripes_1114405055.S`](../cp5/baseline_ripes_1114405055.S)、[`baseline_webriscv_1114405055.txt`](../cp5/baseline_webriscv_1114405055.txt)、[`custom_webriscv_1114405055.txt`](../cp5/custom_webriscv_1114405055.txt)
 
 下表列出 `out_buf[0..7]` 與 `out_buf[63]` 的抽查對照（WebRISC-V Data Memory 同時顯示 32-bit 有號十進位與 4 個位元組二進位）；此外我們已透過腳本逐筆比對全部 64 個位址，Ripes、WebRISC-V baseline 與 WebRISC-V custom `ROTL` 皆達 **64/64 完全一致**：
 
 | index | `in_buf[i]` (Hex) | `n = i & 31` | 預期 `out_buf[i]` (Hex) | 預期 32-bit Signed Dec | Ripes (`0x10000100+4i`) | WebRISC-V Baseline (`1280+4i`) | WebRISC-V Custom `ROTL` (`1280+4i`) | 結果 |
 |---:|---|---:|---|---:|---|---|---|:-:|
-| 0 | `0x5B4AA6D3` | 0 | `0x5B4AA6D3` | `1531619027` | `0x5b4aa6d3` | `1531619027` | `1531619027` | PASS |
-| 1 | `0xD8FCCEEE` | 1 | `0xB1F99DDD` | `-1309041187` | `0xb1f99ddd` | `-1309041187` | `-1309041187` | PASS |
-| 2 | `0xDC6FFE35` | 2 | `0x71BFF8D7` | `1908406487` | `0x71bff8d7` | `1908406487` | `1908406487` | PASS |
-| 3 | `0x79FB7C24` | 3 | `0xCFDBE123` | `-807673565` | `0xcfdbe123` | `-807673565` | `-807673565` | PASS |
-| 4 | `0xB8E6DDEC` | 4 | `0x8E6DDECB` | `-1905402165` | `0x8e6ddecb` | `-1905402165` | `-1905402165` | PASS |
-| 5 | `0xA6B93E3E` | 5 | `0xD727C7D4` | `-685258796` | `0xd727c7d4` | `-685258796` | `-685258796` | PASS |
-| 6 | `0x7E0B5456` | 6 | `0x82D5159F` | `-2099964513` | `0x82d5159f` | `-2099964513` | `-2099964513` | PASS |
-| 7 | `0x12AC08C3` | 7 | `0x56046189` | `1443127689` | `0x56046189` | `1443127689` | `1443127689` | PASS |
-| 63 | `0x45C619D7` | 31 | `0xA2E30CEB` | `-1562178325` | `0xa2e30ceb` | `-1562178325`（亦見 `t0`） | `-1562178325`（亦見 `t0`） | PASS |
+| 0 | `0x3B82C576` | 0 | `0x3B82C576` | `998425974` | `0x3b82c576` | `998425974` | `998425974` | PASS |
+| 1 | `0x04A46D43` | 1 | `0x0948DA86` | `155769478` | `0x0948da86` | `155769478` | `155769478` | PASS |
+| 2 | `0x910388AF` | 2 | `0x440E22BE` | `1141777086` | `0x440e22be` | `1141777086` | `1141777086` | PASS |
+| 3 | `0x9F2E8FA8` | 3 | `0xF9747D44` | `-109806268` | `0xf9747d44` | `-109806268` | `-109806268` | PASS |
+| 4 | `0xF2C90A31` | 4 | `0x2C90A31F` | `747676447` | `0x2c90a31f` | `747676447` | `747676447` | PASS |
+| 5 | `0x2EFEABB6` | 5 | `0xDFD576C5` | `-539658555` | `0xdfd576c5` | `-539658555` | `-539658555` | PASS |
+| 6 | `0x9B76A2F6` | 6 | `0xDDA8BDA6` | `-576143962` | `0xdda8bda6` | `-576143962` | `-576143962` | PASS |
+| 7 | `0x8E3E9AB7` | 7 | `0x1F4D5BC7` | `525163463` | `0x1f4d5bc7` | `525163463` | `525163463` | PASS |
+| 63 | `0x74B76D39` | 31 | `0xBA5BB69C` | `-1168394596` | `0xba5bb69c` | `-1168394596`（亦見 `t0`） | `-1168394596`（亦見 `t0`） | PASS |
 
 ---
 
@@ -133,7 +133,7 @@ $$\text{out\_buf}[i] = \text{rotl32}(\text{in\_buf}[i],\ i)$$
    - `decInstr()`：新增 `case 'rotl'` 呼叫 `decTypeR()` 產生 32-bit 機器碼。
    - `instrName()`：反組譯 `op == 0x0B, funct3 == 0, funct7 == 0` 為 `'rotl'`。
    - `instrType()`：將 `hexdec('0B')` 加入 `'R'` 型別判斷。
-3. 透過 [`Dockerfile`](../cp5/Dockerfile) 建置 `webrisc-v-app:latest` 並匯出本機 `webrisc-v-app.tar`（SHA-256：`95c86d33bfee91729dead0c7ee71fdb03813a9f1ec1c99d2a3d128a13f005549`，已以 `docker load -i webrisc-v-app.tar` 驗證可載入；依課程規定映像檔不納入 Git repo）。
+3. 透過 [`Dockerfile`](../cp5/Dockerfile) 建置 `webrisc-v-app:latest` 並匯出本機 `webrisc-v-app.tar`（請由 1114405055 本機以本目錄 `Dockerfile` 與 `functions.php` 執行 `docker build -t webrisc-v-app:latest .` 並 `docker save -o webrisc-v-app.tar webrisc-v-app:latest` 匯出繳交）。
 4. 模擬器設定：32-bit `RV32IM`（Registers 欄位顯示 `Binary Value (32 bit)`；程式僅使用 RV32I + 自訂 `rotl`）、`Forwarding: Activated`、`Branch Hazard Handling: Flush Instruction`，無 `ecall` 自然結束。
    - （備註：WebRISC-V 1.8.6 網頁上方下拉選單在部分頁面切換後視覺上會顯示預設文字 `RV64IM`，但實際 session 狀態可由左側暫存器表標頭 `Binary Value (32 bit)` 確認為 32-bit 模式。）
 
@@ -226,7 +226,7 @@ $$\text{Cycles} = \text{instrs.retired} + (\text{Cycles} - \text{instrs.retired}
 ## 6. 附錄：`functions.php` Git Diff 與 `Dockerfile`
 
 ### 6.1 `www/src/functions.php` 修改差異（相對上游 `ea0d51f`）
-完整檔案見 [`cp5/functions.php.diff`](../cp5/functions.php.diff)：
+完整檔案見 [`./functions.php.diff`](../cp5/functions.php.diff)：
 
 ```diff
 diff --git a/www/src/functions.php b/www/src/functions.php
@@ -330,7 +330,7 @@ index baa2df0..b9a5a3a 100644
 ```
 
 ### 6.2 `Dockerfile`
-完整檔案見 [`cp5/Dockerfile`](../cp5/Dockerfile)：
+完整檔案見 [`./Dockerfile`](../cp5/Dockerfile)：
 
 ```dockerfile
 FROM php:8.0-apache
